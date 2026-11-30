@@ -20,14 +20,9 @@
   const desktop = matchMedia('(min-width:992px)');
 
   function initRelated() {
-    if (typeof window.Swiper !== 'function') return;
-    document.querySelectorAll('.catalog-related-slider').forEach(el => {
-      if (el.swiper) return;
-      const columns = Number.parseInt(getComputedStyle(el.closest('.catalog-facet-layout')).getPropertyValue('--catalog-columns'),10) === 3 ? 3 : 4;
-      const wrapper = el.closest('.related_prod');
-      new window.Swiper(el,{slidesPerView:1,slidesPerGroup:1,watchOverflow:true,spaceBetween:16,breakpoints:{576:{slidesPerView:2},992:{slidesPerView:3},1400:{slidesPerView:columns}},navigation:{nextEl:wrapper?.querySelector('.swiper-button-next-2'),prevEl:wrapper?.querySelector('.swiper-button-prev-2')}});
-    });
+    if (window.ITSNativeWidgets) window.ITSNativeWidgets.init();
   }
+
   function init(saved) {
     const root = document.querySelector('[data-facets]');
     if (!root) {current = null; return;}
@@ -105,7 +100,7 @@
       const scroll = window.scrollY;
       const saved = {open:current.root.classList.contains('is-open'), panelScroll:current.root.querySelector('.catalog-facets__body').scrollTop, groups:[...current.root.querySelectorAll('details')].map(group => ({id:group.querySelector('fieldset').id,open:group.open,expanded:group.querySelector('.catalog-facets__more').getAttribute('aria-expanded') === 'true'}))};
       current.close(false);
-      old.querySelectorAll('.swiper-container').forEach(el => {if (el.swiper) el.swiper.destroy(true,true);});
+      if (window.ITSNativeWidgets) window.ITSNativeWidgets.destroy(old);
       replacement.querySelectorAll('script:not([type="application/ld+json"])').forEach(el => el.remove());
       old.replaceWith(document.importNode(replacement,true));
       document.title = page.title;

@@ -1,42 +1,47 @@
 {
-  "public/js/product-late-assets.js": {
+  "public/js/native-widgets.js": {
     "before": null,
     "before_lf": null,
-    "after": "136eb120dd31b81d65c29e7359cbff5e09f50aeefebcd17a5cf48a4d8820a6d3"
+    "after": "830fcde3c5ff1ce3684de6367b05cde384a91daba4699556c2bae854ea3355f9"
   },
-  "public/js/fancybox-4.0.31.umd.js": {
+  "public/css/native-widgets.css": {
     "before": null,
     "before_lf": null,
-    "after": "d1a7f655b0b8be63ec6bc38b04028198ba32b8aab86c194a2b628e80c59aca2a"
-  },
-  "public/js/fancybox-4.0.31.LICENSE.txt": {
-    "before": null,
-    "before_lf": null,
-    "after": "bf656ef54bed68b7f3ceb121fd14caa09f4c4615040c437e8f06d82b7646a89f"
+    "after": "a6d60b66342417a729190e9ae3f4d9f9a0414869ba2fc99cfa4b8cae546964bf"
   },
   "public/js/main.js": {
-    "before": "54f66e4fefa8f29348a1ef734daf80b3ea1d13b5101c828c34e5f101b331b049",
-    "before_lf": "54f66e4fefa8f29348a1ef734daf80b3ea1d13b5101c828c34e5f101b331b049",
-    "after": "cf509d0f190b4b2e10bec7fc1054eee89a701ab44cd017f46633943c0ad981d8"
+    "before": "cf509d0f190b4b2e10bec7fc1054eee89a701ab44cd017f46633943c0ad981d8",
+    "before_lf": "cf509d0f190b4b2e10bec7fc1054eee89a701ab44cd017f46633943c0ad981d8",
+    "after": "a46d9f5192d0b650337a768a8e4ede2d7888aec4c88e0eeb0f92c12bede3f4d5"
+  },
+  "public/js/product-late-assets.js": {
+    "before": "136eb120dd31b81d65c29e7359cbff5e09f50aeefebcd17a5cf48a4d8820a6d3",
+    "before_lf": "1e7c05b14400932e0f2132386ef3feb31b04a98e85d2da14e245e219bad75b60",
+    "after": "d539fca6f3a8aa14e3559b72e0eacb5ab0ef118cd08a6c8e1ca534f94f43f002"
+  },
+  "public/js/catalog-facets.js": {
+    "before": "145be0f1168ab0ed3ea66a6ece4c0b539dd424eaaa86334a7c138c3bdf64456a",
+    "before_lf": "145be0f1168ab0ed3ea66a6ece4c0b539dd424eaaa86334a7c138c3bdf64456a",
+    "after": "9b190d9c42d00f6ec0a4cc8e39f65a0a5384be8991c986f87ce249d84a17cef7"
+  },
+  "public/js/home.js": {
+    "before": "3c29f384b33390e817cfc9a52466eff8af5100374ac0fd28fd9a41106e6390d6",
+    "before_lf": "2de711bae8d5f888e57bc2fb208b7e32818bcbdebdd3c02524cd7c276873e52c",
+    "after": "864ad32f266be71a4713a2c1bb16bdc6d0b726aa2170ef55992aee57a1d36a66"
+  },
+  "public/css/catalog-facets.css": {
+    "before": "893342e7e192ec5a3687a3f61837bdf52e6198056297a6154c0a2cf83b65a926",
+    "before_lf": "9ded079e27c6b01dc2d6ae7d7cc49349a2d1a4c0cb21bea1e305c7b939abeaaa",
+    "after": "853f7a0a5b70ccf82c163b3db31508af3039373a0cec070ac23fe931d00f5ab1"
   },
   "app/views/itscenter/layouts/watches.php": {
-    "before": "5697a83eb2fb6792860cddf5cc31b04acfb2a941c24843252a6bbb27417397d3",
-    "before_lf": "5697a83eb2fb6792860cddf5cc31b04acfb2a941c24843252a6bbb27417397d3",
-    "after": "d79e079257aa769415c55fa581a52942144be5b80ad58301d2d185ca59e9b65f"
+    "before": "d79e079257aa769415c55fa581a52942144be5b80ad58301d2d185ca59e9b65f",
+    "before_lf": "d79e079257aa769415c55fa581a52942144be5b80ad58301d2d185ca59e9b65f",
+    "after": "937f864f36adb8fb43873bf6189963b9fe18c17131e3da00e3829b212993f223"
   },
-  "app/views/itscenter/partials/b2b-block.php": {
-    "before": "f2142f242b4e1927a5276236b09bb06793166e8d243531d04271a8257bca41e0",
-    "before_lf": "f2142f242b4e1927a5276236b09bb06793166e8d243531d04271a8257bca41e0",
-    "after": "8605b2041c2b0578f74f3cdbda7f9b66295f051b033961ea7199ba15a38e56d4"
-  },
-  "app/views/itscenter/partials/decide-block.php": {
-    "before": "d8732c25200b2aac9a44adee73bd3911ae542332e55fe74a0f7c283a0663c465",
-    "before_lf": "d8732c25200b2aac9a44adee73bd3911ae542332e55fe74a0f7c283a0663c465",
-    "after": "d660033535539cb220d34deee1b0f4bc3012450386ee004fc7cd1cb068253323"
-  },
-  "app/views/itscenter/Product/view.php": {
-    "before": "de821fc8d496439e29f4bdfe61516b6d26b6bdee3d6d2e8e08b27652f188659f",
-    "before_lf": "de821fc8d496439e29f4bdfe61516b6d26b6bdee3d6d2e8e08b27652f188659f",
-    "after": "d59c726f5b0e36bf8dba6076216b12c310b5a3ee7cf3901a706f811e8ba899f6"
+  "app/views/itscenter/Category/view.php": {
+    "before": "d7b8c8fbfc626a6ae7482b9fa21a6c97b6ae43ef6c0f29d6df326dd761d9b4b1",
+    "before_lf": "d7b8c8fbfc626a6ae7482b9fa21a6c97b6ae43ef6c0f29d6df326dd761d9b4b1",
+    "after": "88dfb2fd8e24febf441cf8ba1c7677650b56e354abc5f952de1035e423501f28"
   }
 }

@@ -163,14 +163,10 @@
 	</style>
 	<?php endif; ?>
 	<?php if($controller==='Category'): ?>
-	<link rel="stylesheet" href="/css/catalog-facets.css?v=20261112h">
+	<link rel="stylesheet" href="/css/catalog-facets.css?v=<?= (int)filemtime(WWW.'/css/catalog-facets.css') ?>">
 	<link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b">
 	<?php endif; ?>
-	<?php if (!empty($needFancybox)): ?>
-	<?php if($useProductCritical): ?><style><?= file_get_contents(WWW.'/css/fancybox-4.0.31.min.css') ?></style><?php else: ?>
-	<link rel="stylesheet" href="/css/fancybox-4.0.31.min.css?v=<?= (int)filemtime(WWW . '/css/fancybox-4.0.31.min.css') ?>"/>
-	<?php endif; ?>
-	<?php endif; ?>
+	<style id="native-widgets-css"><?= file_get_contents(WWW.'/css/native-widgets.css') ?></style>
 	<?php if($controller==='Product'): ?>
 	<?php foreach(['checkout-account','product-badges','product-fulfilment','product-gallery','stock-notify'] as $productStyle): if(is_file(WWW.'/css/'.$productStyle.'.css')): ?>
 	<?php if($useProductCritical): ?><style data-product-style="<?= $productStyle ?>"><?= file_get_contents(WWW.'/css/'.$productStyle.'.css') ?></style><?php else: ?>
@@ -336,6 +332,7 @@
 <?php $curr = \ishop\App::$app->getProperty('currency'); ?>
 
 <script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
+<script defer src="/js/native-widgets.js?v=<?= (int)filemtime(WWW.'/js/native-widgets.js') ?>"></script>
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
 <?php if($controller==='Product'): ?>
 <script type="application/json" id="product-core-assets"><?= json_encode([
@@ -352,10 +349,8 @@
 <script src="/public/adminlte/plugins/select2/js/select2.full.min.js"></script>
 <script src="/js/typeahead.bundle.js"></script>
 <script defer src="/js/jquery.flexslider.js"></script>
-<script src="/js/swiper-bundle.min.js"></script>
-<?php if (!empty($needFancybox)): ?>
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
-<?php endif; ?>
+
+
 <?php endif; ?>
 <script>
 window.APP_CONFIG = {

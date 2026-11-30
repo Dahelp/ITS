@@ -172,8 +172,8 @@ $currValue = !empty($curr['value']) ? (float)$curr['value'] : 1.0;
       </div>
     <?php endif; ?>
 
-    <link rel="stylesheet" href="/css/catalog-facets.css?v=20261112h">
-    <script src="/js/catalog-facets.js?v=stage7-20261113" defer></script>
+    <link rel="stylesheet" href="/css/catalog-facets.css?v=<?= (int)filemtime(WWW.'/css/catalog-facets.css') ?>">
+    <script src="/js/catalog-facets.js?v=<?= (int)filemtime(WWW.'/js/catalog-facets.js') ?>" defer></script>
     <?php $catalogDisplay = (new \app\services\CatalogDisplay(\R::getPDO()))->read((int)$category->id); ?>
     <div class="catalog-facet-layout" style="--catalog-columns: <?=$catalogDisplay['columns']?>">
       <?php require APP.'/views/itscenter/partials/catalog-facets.php'; ?>

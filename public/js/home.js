@@ -3,24 +3,6 @@
   function init(){
     var root = document.querySelector('.hp-catalog');
     if (!root) return;
-    function fitPhoneHits(){
-      var element = document.querySelector('.hits-swiper');
-      var slider = element && element.swiper;
-      if (!slider || window.innerWidth > 767) return;
-      [slider.params, slider.originalParams].forEach(function(params){
-        params.slidesOffsetBefore = 0; params.slidesOffsetAfter = 0;
-        Object.keys(params.breakpoints || {}).forEach(function(key){
-          if (Number(key) <= 767) {
-            params.breakpoints[key].slidesOffsetBefore = 0;
-            params.breakpoints[key].slidesOffsetAfter = 0;
-          }
-        });
-      });
-      slider.update(); slider.slideTo(slider.activeIndex, 0, false);
-    }
-    if (document.readyState === 'complete') fitPhoneHits();
-    else window.addEventListener('load', fitPhoneHits, {once:true});
-    window.addEventListener('resize', fitPhoneHits);
     var tabs = Array.from(root.querySelectorAll('[data-hp-tab]'));
     var sectionLinks = root.querySelectorAll('[data-hp-section-link]');
     function activate(tab, focus){

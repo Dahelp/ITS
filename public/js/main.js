@@ -2183,62 +2183,7 @@ itsWhenDocumentReady(function () {
      6. Swipers
   ========================= */
   function initSwipers() {
-    if (typeof Swiper === 'undefined') {
-      if (window.ITSProductAssets) {
-        window.ITSProductAssets.whenVisible('.swiper1, .swiper2, .swiper3', '/js/swiper-bundle.min.js', initSwipers);
-      }
-      return;
-    }
-
-    function initSimpleSwiper(selector, nextBtn, prevBtn) {
-      if (!document.querySelector(selector)) return;
-
-      new Swiper(selector, {
-        slidesPerGroup: 1,
-        speed: 500,
-        watchOverflow: true,
-        navigation: {
-          nextEl: nextBtn,
-          prevEl: prevBtn
-        },
-        breakpoints: {
-          0: {
-            slidesPerView: 1,
-            spaceBetween: 12,
-            slidesOffsetBefore: 0,
-            slidesOffsetAfter: 0
-          },
-          481: {
-            slidesPerView: 2,
-            spaceBetween: 14,
-            slidesOffsetBefore: 0,
-            slidesOffsetAfter: 0
-          },
-          640: {
-            slidesPerView: 3,
-            spaceBetween: 16,
-            slidesOffsetBefore: 12,
-            slidesOffsetAfter: 12
-          },
-          1024: {
-            slidesPerView: 4,
-            spaceBetween: 14,
-            slidesOffsetBefore: 12,
-            slidesOffsetAfter: 12
-          },
-          1281: {
-            slidesPerView: 5,
-            spaceBetween: 12,
-            slidesOffsetBefore: 0,
-            slidesOffsetAfter: 0
-          }
-        }
-      });
-    }
-
-    initSimpleSwiper('.swiper1', '.swiper-button-next-1', '.swiper-button-prev-1');
-    initSimpleSwiper('.swiper2', '.swiper-button-next-2', '.swiper-button-prev-2');
-    initSimpleSwiper('.swiper3', '.swiper-button-next-3', '.swiper-button-prev-3');
+    if (window.ITSNativeWidgets) window.ITSNativeWidgets.init();
   }
 
   /* =========================

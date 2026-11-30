@@ -67,49 +67,4 @@
       .finally(function () { queued.delete(target); });
   }, true);
 
-  var watching = false;
-  window.ITSProductAssets = {
-    whenVisible: function (selector, src, initialize) {
-      if (watching) return;
-      var targets = document.querySelectorAll(selector);
-      if (!targets.length) return;
-      watching = true;
-      var loading = false, observer;
-      function load() {
-        if (loading) return;
-        loading = true;
-        script(src).then(function () {
-          if (observer) observer.disconnect();
-          initialize();
-        }).catch(function (error) {
-          loading = false;
-          console.warn(error);
-        });
-      }
-      if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver(function (entries) {
-          if (entries.some(function (entry) { return entry.isIntersecting; })) load();
-        }, { rootMargin: '100px 0px' });
-        Array.prototype.forEach.call(targets, function (target) { observer.observe(target); });
-      } else load();
-    }
-  };
-
-  var fancyboxLoading = false;
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest && event.target.closest('a[data-fancybox]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    loadFullCSS();
-    if (fancyboxLoading) return;
-    fancyboxLoading = true;
-    script('/js/fancybox-4.0.31.umd.js').then(function () {
-      var group = link.getAttribute('data-fancybox');
-      var links = group ? Array.prototype.filter.call(document.querySelectorAll('a[data-fancybox]'), function (item) {
-        return item.getAttribute('data-fancybox') === group;
-      }) : [link];
-      window.Fancybox.show(links.map(function (item) { return { src: item.href, type: 'image' }; }), { startIndex: links.indexOf(link) });
-    }).catch(function () { window.location.assign(link.href); }).finally(function () { fancyboxLoading = false; });
-  }, true);
 })();

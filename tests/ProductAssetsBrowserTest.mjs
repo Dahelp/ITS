@@ -26,11 +26,16 @@ let browser;try{
  if(base.startsWith('http://localhost')){
   await page.click('#wishlist-1119');await page.waitForFunction(()=>document.querySelector('#wishlist-1119').classList.contains('is-active'));await page.click('#wishlist-1119');await page.waitForFunction(()=>!document.querySelector('#wishlist-1119').classList.contains('is-active'));
  }
- await page.evaluate(()=>document.querySelector('.swiper1').scrollIntoView());await page.waitForFunction(()=>!!document.querySelector('.swiper1').swiper?.initialized,{timeout:15000}).catch(async e=>{console.log('SWIPER DIAGNOSTIC',await page.evaluate(()=>({ready:document.readyState,swiper:typeof Swiper,assets:!!window.ITSProductAssets,rect:document.querySelector('.swiper1').getBoundingClientRect().toJSON(),scripts:Array.from(document.scripts).filter(s=>s.src).map(s=>s.src)})),errors,requests.filter(u=>u.includes('swiper')));throw e;});assert.equal(requests.filter(u=>u.includes('swiper-bundle.min.js')).length,1);
+ await page.evaluate(()=>document.querySelector('.swiper1').scrollIntoView());await page.waitForSelector('.swiper1.native-carousel');
+ const snap=await page.$eval('.swiper1',el=>({snap:getComputedStyle(el).scrollSnapType,width:el.clientWidth,total:el.scrollWidth}));assert(snap.snap.includes('x'));assert(snap.total>snap.width);
+ await page.$eval('.swiper1',el=>{el.focus();el.scrollLeft=0;});await page.keyboard.press('ArrowRight');await page.waitForFunction(()=>document.querySelector('.swiper1').scrollLeft>100);
+ await page.keyboard.press('Home');await page.waitForFunction(()=>document.querySelector('.swiper1').scrollLeft<2);
+ await page.$eval('.swiper-button-next-1',el=>el.click());await page.waitForFunction(()=>document.querySelector('.swiper1').scrollLeft>100);
+ assert(!requests.some(u=>u.includes('swiper-bundle')));
  // DOM-only fixture exercises the review lightbox without creating a review or changing server data.
  await page.evaluate(()=>{const a=document.createElement('a');a.id='qa-review-photo';a.href=document.querySelector('.pg-photo img').src;a.dataset.fancybox='qa-review';a.textContent='QA photo';a.style.cssText='position:fixed;top:45%;left:30%;z-index:2147483647;padding:12px;background:white;color:black';document.body.prepend(a);});
- await page.click('#qa-review-photo');await page.waitForSelector('.fancybox__container',{visible:true,timeout:15000}).catch(async e=>{console.log('Lightbox diagnostic',page.url(),errors,requests.filter(u=>u.includes('fancybox')));throw e;});await page.keyboard.press('Escape');await page.waitForSelector('.fancybox__container',{hidden:true});
- assert(requests.some(u=>u.includes('/js/fancybox-4.0.31.umd.js')));assert(!requests.some(u=>u.includes('cdn.jsdelivr.net')));assert.deepEqual(errors,[]);
+ await page.click('#qa-review-photo');await page.waitForSelector('.native-lightbox[open]',{visible:true,timeout:15000}).catch(async e=>{console.log('Lightbox diagnostic',page.url(),errors,requests.filter(u=>u.includes('fancybox')));throw e;});await page.keyboard.press('Escape');await page.waitForSelector('.native-lightbox[open]',{hidden:true});
+ assert(!requests.some(u=>/fancybox.*\.js/.test(u)));assert(!requests.some(u=>u.includes('cdn.jsdelivr.net')));assert.deepEqual(errors,[]);
  // Replay a first-screen click exactly once while core requests are deliberately slow.
  const early=await browser.newPage();await early.bringToFront();await early.setRequestInterception(true);
  early.on('request',request=>{if(/\/(?:jquery-1\.11|bootstrap\.bundle|typeahead\.bundle|guest-favorites|main\.js)/.test(request.url()))setTimeout(()=>request.continue(),500);else request.continue();});
@@ -41,6 +46,6 @@ let browser;try{
  const noJS=await browser.newPage();await noJS.bringToFront();await noJS.setJavaScriptEnabled(false);
  await noJS.goto(base+'/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika',{waitUntil:'networkidle0'});
  assert(await noJS.evaluate(()=>document.querySelector('.pg-photo img').complete&&Array.from(document.styleSheets).some(s=>s.href&&s.href.includes('site.bundle'))),'No-JS CSS fallback failed');await noJS.close();
- const result={base,timing,checks:['no initial unused libraries','CSS/core after paint','collapsed image on demand','gallery','tabs','review lightbox fixture','swiper on visibility','early click replay once','no-JS fallback','no Roboto requests','no JS errors'],requests:requests.length};
+ const result={base,timing,checks:['no initial unused libraries','CSS/core after paint','collapsed image on demand','gallery','tabs','review lightbox fixture','native scroll snap and keyboard/buttons','early click replay once','no-JS fallback','no Roboto requests','no JS errors'],requests:requests.length};
  fs.writeFileSync('tmp/lcp-cli/ui-'+(base.startsWith('https')?'production':'local')+'.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
 }finally{if(browser)await browser.disconnect();await chrome.kill();}
