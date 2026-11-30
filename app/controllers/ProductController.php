@@ -16,6 +16,34 @@ class ProductController extends AppController
 {
     public function viewAction()
     {
+        // PDF images are public catalogue data, loaded only after the PDF button is used.
+        if (array_key_exists('pdf_assets', $_GET)) {
+            header('Content-Type: application/json; charset=UTF-8');
+            header('X-Content-Type-Options: nosniff');
+            header('X-Robots-Tag: noindex, nofollow');
+            header('Cache-Control: public, max-age=300');
+            if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || $_GET['pdf_assets'] !== '1') {
+                http_response_code(400);
+                echo '{"error":"Invalid asset request"}';
+                exit;
+            }
+            $pdfProduct = \R::findOne('product', 'alias = ? AND hide = ?', [$this->route['alias'] ?? '', 'show']);
+            if (!$pdfProduct) {
+                http_response_code(404);
+                echo '{"error":"Product not found"}';
+                exit;
+            }
+            $pdfCache = \ishop\Cache::instance();
+            $pdfKey = 'product_pdf_images_v1_' . (int)$pdfProduct->id;
+            $pdfImages = $pdfCache->get($pdfKey);
+            if (!is_array($pdfImages)) {
+                $pdfImages = \app\helpers\PdfAssets::imagesFor($pdfProduct);
+                $pdfCache->set($pdfKey, $pdfImages, 3600);
+            }
+            echo json_encode(['images' => $pdfImages], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            exit;
+        }
+
         $post = $_POST ?? [];
         $dtmd = md5(date('Y-m-d'));
 

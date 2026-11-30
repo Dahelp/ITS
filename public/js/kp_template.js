@@ -125,6 +125,30 @@
       var btn = document.querySelector(btnSelector);
       if (!btn) return;
 
+      var imagesPromise = null;
+      function loadImages() {
+        if (!data.imagesUrl) return Promise.resolve(data);
+        if (imagesPromise) return imagesPromise;
+        imagesPromise = Promise.resolve().then(function () {
+          var url = new URL(data.imagesUrl, window.location.href);
+          if (url.origin !== window.location.origin) throw new Error('Invalid PDF image origin');
+          return fetch(url.href, { credentials: 'omit', headers: { Accept: 'application/json' } });
+        }).then(function (response) {
+          if (!response.ok) throw new Error('PDF images: ' + response.status);
+          return response.json();
+        }).then(function (result) {
+          if (!result || !result.images) throw new Error('Invalid PDF images');
+          ['logo', 'logos', 'product'].forEach(function (key) {
+            var value = result.images[key];
+            if (typeof value !== 'string' || (value !== '' && !/^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/=\r\n]+$/.test(value))) {
+              throw new Error('Invalid PDF image: ' + key);
+            }
+          });
+          return Object.assign({}, data, { images: result.images });
+        }).catch(function (error) { imagesPromise = null; throw error; });
+        return imagesPromise;
+      }
+
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
 
@@ -137,9 +161,9 @@
         btn.setAttribute('aria-busy', 'true');
         btn.textContent = 'Формируем…';
 
-        loadPdfMake()
-          .then(function () {
-            openPdfFromDoc(buildDocDefinition(data), fileName, pdfWindow);
+        Promise.all([loadPdfMake(), loadImages()])
+          .then(function (results) {
+            openPdfFromDoc(buildDocDefinition(results[1]), fileName, pdfWindow);
           })
           .catch(function (error) {
             pdfWindow.close();

@@ -1721,14 +1721,6 @@ $rwcount = (int)($reviewStat['cnt'] ?? 0);
 
 
 <?php
-use app\helpers\PdfAssets;
-
-$IMG   = PdfAssets::imagesFor($product);
-$logo  = $IMG['logo'];
-$logos = $IMG['logos'];
-$images= $IMG['product'];
-echo "\n<!-- PDFIMG Product: topLogo=".($logo?'ok':'no')." bottomLogo=".($logos?'ok':'no')." product=".($images?'ok':'no')." -->\n";
-
 $attrsBody = [];
 if (!empty($attribute_group)) {
     foreach ($attribute_group as $group) {
@@ -1781,14 +1773,15 @@ $kpData = [
     'discountBadge' => $discountBadge,
     'hasDiscount'   => $hasDiscount,
     'attrsBody'     => $attrsBody,
-    'images'        => ['logo' => $logo, 'logos' => $logos, 'product' => $images],
+    'images'        => ['logo' => '', 'logos' => '', 'product' => ''],
+    'imagesUrl'     => PATH . '/product/' . rawurlencode((string)$product->alias) . '?pdf_assets=1',
 ];
 ?>
 <script id="kp-data-<?= (int)$product->id ?>" type="application/json">
 <?= json_encode($kpData, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) ?>
 </script>
 
-<script defer src="/js/kp_template.js"></script>
+<script defer src="/js/kp_template.js?v=<?= (int)filemtime(WWW.'/js/kp_template.js') ?>"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function(){
     var dataEl = document.getElementById('kp-data-<?= (int)$product->id ?>');

@@ -1,27 +1,17 @@
 {
-  "app/views/itscenter/layouts/watches.php": {
-    "before": "1852abc5a3131c1799e5a93d6ad4567b1f370b90293f03550c681cfa94b5a628",
-    "before_lf": "1852abc5a3131c1799e5a93d6ad4567b1f370b90293f03550c681cfa94b5a628",
-    "after": "d0245b33f319ae3a8b037ab28ef2f4fa074811f14db404522f7d1b89788aad27"
+  "app/controllers/ProductController.php": {
+    "before": "6ee364a31968a05daa8153c920f4ab8ee41fec807c3d832d117e39ad80fef888",
+    "before_lf": "6ee364a31968a05daa8153c920f4ab8ee41fec807c3d832d117e39ad80fef888",
+    "after": "b6135d72c4a550bbc120c35ad66b2fe96fe709bc28a847c9679bb3553929afa1"
   },
   "app/views/itscenter/Product/view.php": {
-    "before": "dcce1b6cf9534402940345b6874506fa9acf06024861626f58c852ac14f22944",
-    "before_lf": "dcce1b6cf9534402940345b6874506fa9acf06024861626f58c852ac14f22944",
-    "after": "01f21ff920916626e058f0598dc09ab591a201f2b2d67eae54a86c99b20919f0"
+    "before": "01f21ff920916626e058f0598dc09ab591a201f2b2d67eae54a86c99b20919f0",
+    "before_lf": "01f21ff920916626e058f0598dc09ab591a201f2b2d67eae54a86c99b20919f0",
+    "after": "de821fc8d496439e29f4bdfe61516b6d26b6bdee3d6d2e8e08b27652f188659f"
   },
-  "app/views/itscenter/partials/checkout-resume.php": {
-    "before": "673e4e2f703204d265ce366d176a8651ca61880f6672d30d50d7b9cc404b94d4",
-    "before_lf": "673e4e2f703204d265ce366d176a8651ca61880f6672d30d50d7b9cc404b94d4",
-    "after": "a2a306f88e0d9df58e925230391aaf4118c886f0342c0b6bf5ce0d0632bf821e"
-  },
-  "app/views/itscenter/partials/product-gallery.php": {
-    "before": "6bc12fa686d53b0b6626a1833fcd172080afac83138e9bb961d906ba3739f808",
-    "before_lf": "6bc12fa686d53b0b6626a1833fcd172080afac83138e9bb961d906ba3739f808",
-    "after": "f81333ac4241fc6b6011900befa7e0e6996c68dd406c1d082b4da81d772592da"
-  },
-  "app/views/itscenter/partials/modals.php": {
-    "before": "f2dd7e314dd4b96f1a2ce761821eb3f5d003a14ab410d0a85637e187f2ae135f",
-    "before_lf": "f2dd7e314dd4b96f1a2ce761821eb3f5d003a14ab410d0a85637e187f2ae135f",
-    "after": "3fd1f419313c4607286d8d2c42023adf85e89be4e6310fb7444dea0c6ed4ece8"
+  "public/js/kp_template.js": {
+    "before": "34b005f816e76b44a63ca54c66150ae632126cfd703694285068622f7bd9e39b",
+    "before_lf": "34b005f816e76b44a63ca54c66150ae632126cfd703694285068622f7bd9e39b",
+    "after": "087844ab24313b309ed7f49b62ff65fa81fc7e8b53235cc83afcfbfc05945866"
   }
 }
