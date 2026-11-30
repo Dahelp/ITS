@@ -143,7 +143,18 @@
 		}
 	</style>
 
+	<?php
+	$productCritical = WWW.'/css/product.critical.css';
+	$useProductCritical = $controller==='Product' && is_file($productCritical)
+		&& hash_file('sha256', WWW.'/css/site.bundle.min.css')==='665d9b29f3a91a4e649392d66a37e2b4df0a2069ee1e0e220871178f168f095e';
+	?>
+	<?php if($useProductCritical): ?>
+	<style id="product-critical"><?= file_get_contents($productCritical) ?></style>
+	<link rel="stylesheet" media="print" onload="this.media='all'" href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>">
+	<noscript><link rel="stylesheet" href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>"></noscript>
+	<?php else: ?>
 	<link rel="stylesheet" href="/css/site.bundle.min.css?v=<?= (int) @filemtime(WWW . '/css/site.bundle.min.css') ?>">
+	<?php endif; ?>
 	<?php if($controller==='Category'): ?>
 	<link rel="stylesheet" href="/css/catalog-facets.css?v=20261112h">
 	<link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b">
