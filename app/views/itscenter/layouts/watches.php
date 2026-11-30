@@ -108,9 +108,6 @@
 	</script>
 	<?php if($controller==='Product' && !empty($product)): ?>
 	<?= \app\services\ProductImagePreload::render(\app\helpers\Img::productPicture('base',$product->img??'', '', ['eager'=>true])); ?>
-	<?php foreach(['product-gallery','product-badges','product-fulfilment'] as $criticalStyle): if(is_file(WWW.'/css/'.$criticalStyle.'.css')): ?>
-	<link rel="preload" as="style" href="/css/<?= $criticalStyle ?>.css?v=<?= (int)filemtime(WWW.'/css/'.$criticalStyle.'.css') ?>">
-	<?php endif; endforeach; ?>
 	<?php endif; ?>
 
 	<link rel="preconnect" href="https://mc.yandex.ru" crossorigin>
@@ -153,6 +150,11 @@
 	<?php endif; ?>
 	<?php if (!empty($needFancybox)): ?>
 	<link rel="stylesheet" href="/css/fancybox-4.0.31.min.css?v=<?= (int)filemtime(WWW . '/css/fancybox-4.0.31.min.css') ?>"/>
+	<?php endif; ?>
+	<?php if($controller==='Product'): ?>
+	<?php foreach(['checkout-account','product-badges','product-fulfilment','product-gallery','stock-notify'] as $productStyle): if(is_file(WWW.'/css/'.$productStyle.'.css')): ?>
+	<link rel="stylesheet" href="/css/<?= $productStyle ?>.css?v=<?= (int)filemtime(WWW.'/css/'.$productStyle.'.css') ?>">
+	<?php endif; endforeach; ?>
 	<?php endif; ?>
 	<meta name="geo.placename" content="ул. Комунальная, 26, стр. 2, Климовск, Московская область, Россия, 142184" />
 	<meta name="geo.position" content="55.360413;37.562371" />
@@ -311,16 +313,16 @@
 
 <?php $curr = \ishop\App::$app->getProperty('currency'); ?>
 
-<script src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
-<script src="/js/jquery-1.11.0.min.js"></script>
-<script src="/js/bootstrap.bundle.min.js"></script>
-<script src="/public/adminlte/plugins/select2/js/select2.full.min.js"></script>
-<script src="/js/typeahead.bundle.js"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/jquery-1.11.0.min.js"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/bootstrap.bundle.min.js"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/public/adminlte/plugins/select2/js/select2.full.min.js"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/typeahead.bundle.js"></script>
 <script defer src="/js/jquery.flexslider.js"></script>
-<script src="/js/swiper-bundle.min.js"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/swiper-bundle.min.js"></script>
 <?php if (!empty($needFancybox)): ?>
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
 <?php endif; ?>
 <script>
 window.APP_CONFIG = {
@@ -334,8 +336,8 @@ window.APP_PATH = window.APP_CONFIG.path;
 </script>
 
 <?php require __DIR__ . '/../partials/catalog-menu-shell.php'; ?>
-<script src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
-<script src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
+<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
 
 </body>
 </html>

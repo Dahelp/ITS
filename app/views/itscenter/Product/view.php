@@ -1790,12 +1790,12 @@ $kpData = [
 <?= json_encode($kpData, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) ?>
 </script>
 
-<script src="/js/kp_template.js"></script>
+<script defer src="/js/kp_template.js"></script>
 <script>
-  (function(){
+  document.addEventListener('DOMContentLoaded', function(){
     var dataEl = document.getElementById('kp-data-<?= (int)$product->id ?>');
     if (!dataEl) return;
     var data = JSON.parse(dataEl.textContent || '{}');
     KPTemplate.attach('#btnpdf', data, 'KP_<?= addslashes($product->alias) ?>.pdf');
-  })();
+  });
 </script>

@@ -1,17 +1,12 @@
 {
   "app/views/itscenter/layouts/watches.php": {
-    "before": "6c35f57cc1aaf84db7dea411c711df005e945815239ec0a387086d8a9d5d7bf0",
-    "before_lf": "6c35f57cc1aaf84db7dea411c711df005e945815239ec0a387086d8a9d5d7bf0",
-    "after": "4536589b2ded1a8f3680ea229acd664b9de7513278d341c76da5513311db83f5"
+    "before": "4536589b2ded1a8f3680ea229acd664b9de7513278d341c76da5513311db83f5",
+    "before_lf": "4536589b2ded1a8f3680ea229acd664b9de7513278d341c76da5513311db83f5",
+    "after": "935c0fe89ca0fad72f9825325e21bfae8c9cf853dd26760d222ccc52853e6bdf"
   },
-  "public/css/fonts-override.css": {
-    "before": "7265834c6da1e15e9fa4d8ebf72c3f06f7f7a5dbaeef229c9aaf8ffd31b88a06",
-    "before_lf": "7265834c6da1e15e9fa4d8ebf72c3f06f7f7a5dbaeef229c9aaf8ffd31b88a06",
-    "after": "8542187afb3edd689ac2588623b4043acbdc631a32c2b98b8981d4ba879d509c"
-  },
-  "public/css/site.bundle.min.css": {
-    "before": "48bee2054613d6c717248bf704ba6c97071cbf57b632ae75d34678b656803bac",
-    "before_lf": "48bee2054613d6c717248bf704ba6c97071cbf57b632ae75d34678b656803bac",
-    "after": "665d9b29f3a91a4e649392d66a37e2b4df0a2069ee1e0e220871178f168f095e"
+  "app/views/itscenter/Product/view.php": {
+    "before": "7fa49c8c1561b91d60255ebfc51489189ee25c76f6cf0729b6d9fdd62bcd7bdb",
+    "before_lf": "7fa49c8c1561b91d60255ebfc51489189ee25c76f6cf0729b6d9fdd62bcd7bdb",
+    "after": "dcce1b6cf9534402940345b6874506fa9acf06024861626f58c852ac14f22944"
   }
 }
