@@ -19,7 +19,15 @@ for(const source of sources){
  for(const warning of result.warnings)if(!(source==='css/style.css' && warning.type==='SelectorError' && warning.value?.type==='EmptySelector'))throw Error('Unexpected CSS warning: '+JSON.stringify(warning));
  warnings.push(...result.warnings);const licenses=(raw.toString('utf8').match(/\/\*[\s\S]*?\*\//g)||[]).filter(x=>/copyright|license/i.test(x));chunks.push(licenses.join('\n').replace(/\r\n/g,'\n')+'\n'+'/* '+source+' */\n'+result.code.toString());
 }
-const output=Buffer.from('@charset "UTF-8";\n'+chunks.join('\n')+'\n');
+// The final fonts-override faces own Roboto. Earlier TTF-only duplicates trigger
+// extra font downloads even when the later WOFF2 faces and preloads exist.
+let combined=chunks.join('\n'),removedRobotoFaces=0;
+combined=combined.replace(/@font-face\s*\{[^{}]*\}/gi,block=>{
+ if(/font-family:\s*["']?Roboto["']?\s*;/i.test(block)&&/Roboto-[^;]+\.ttf/i.test(block)&&!/.woff2/i.test(block)){removedRobotoFaces++;return '';}
+ return block;
+});
+if(removedRobotoFaces!==4)throw Error('Expected four legacy Roboto faces, got '+removedRobotoFaces);
+const output=Buffer.from('@charset "UTF-8";\n'+combined+'\n');
 fs.writeFileSync(path.join(root,'public/css/site.bundle.min.css'),output);
 const report={compiler:'lightningcss@1.33.0',sources:hashes,original_bytes:original,bundle_bytes:output.length,gzip_bytes:zlib.gzipSync(output).length,warnings};
 fs.writeFileSync(path.join(root,'public/css/site.bundle.json'),JSON.stringify(report,null,2)+'\n');

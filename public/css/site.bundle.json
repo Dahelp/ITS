@@ -12,8 +12,8 @@
     "css/fonts-override.css": "8542187afb3edd689ac2588623b4043acbdc631a32c2b98b8981d4ba879d509c"
   },
   "original_bytes": 855605,
-  "bundle_bytes": 684483,
-  "gzip_bytes": 118399,
+  "bundle_bytes": 683921,
+  "gzip_bytes": 118274,
   "warnings": [
     {
       "message": "Invalid empty selector",

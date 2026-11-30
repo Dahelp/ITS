@@ -146,7 +146,7 @@
 	<?php
 	$productCritical = WWW.'/css/product.critical.css';
 	$useProductCritical = $controller==='Product' && is_file($productCritical)
-		&& hash_file('sha256', WWW.'/css/site.bundle.min.css')==='665d9b29f3a91a4e649392d66a37e2b4df0a2069ee1e0e220871178f168f095e';
+		&& hash_file('sha256', WWW.'/css/site.bundle.min.css')==='bb644c8af3738404b90ed14b30eb2934d9ab16405257903745e062260c40056e';
 	?>
 	<?php if($useProductCritical): ?>
 	<style id="product-critical"><?= file_get_contents($productCritical) ?></style>
