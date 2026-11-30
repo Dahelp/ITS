@@ -34,5 +34,17 @@
   "public/css/fonts-override.css": {
     "hash": "8542187afb3edd689ac2588623b4043acbdc631a32c2b98b8981d4ba879d509c",
     "lf": "8542187afb3edd689ac2588623b4043acbdc631a32c2b98b8981d4ba879d509c"
+  },
+  "public/adminlte/plugins/fontawesome-free/webfonts/fa-solid-900.woff2": {
+    "hash": "943efdb4b38963df0653d778f233b55db3e19f44794e4ff944e33b8849dcdb3c",
+    "lf": "943efdb4b38963df0653d778f233b55db3e19f44794e4ff944e33b8849dcdb3c"
+  },
+  "public/adminlte/plugins/fontawesome-free/webfonts/fa-regular-400.woff2": {
+    "hash": "4de49631fe60b17010f7cda29a6236ca6ad6102ea204e5c31d2c1e79ee276938",
+    "lf": "4de49631fe60b17010f7cda29a6236ca6ad6102ea204e5c31d2c1e79ee276938"
+  },
+  "public/adminlte/plugins/fontawesome-free/webfonts/fa-brands-400.woff2": {
+    "hash": "c2497d559960ba9e1c68f41674e8bc980d3b229155e068bc7f42f157f81c4388",
+    "lf": "c2497d559960ba9e1c68f41674e8bc980d3b229155e068bc7f42f157f81c4388"
   }
 }
