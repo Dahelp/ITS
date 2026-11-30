@@ -8,6 +8,14 @@ if($cacheState['writer_lock_exists']){ $probe=@fopen($cacheDir.'/writers.lock','
 file_put_contents(__DIR__.'/reports/cache-state.json',json_encode($cacheState,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 require_once __DIR__.'/writer-audit.php';
 file_put_contents(__DIR__.'/reports/writer-diagnostics.json',json_encode(cacheWriterDiagnostics($root),JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
+$cacheSamples=[];
+for($sample=0;$sample<20;$sample++){
+ $headers=[];$curl=curl_init('https://its-center.ru/catalog/shiny');
+ curl_setopt_array($curl,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>15,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_HEADERFUNCTION=>static function($ch,$line)use(&$headers){$pair=explode(':',$line,2);if(count($pair)===2)$headers[strtolower(trim($pair[0]))]=trim($pair[1]);return strlen($line);}]);
+ $body=curl_exec($curl);$cacheSamples[]=['at'=>gmdate('c'),'status'=>curl_getinfo($curl,CURLINFO_HTTP_CODE),'ttfb_s'=>curl_getinfo($curl,CURLINFO_STARTTRANSFER_TIME),'cache'=>$headers['x-page-cache']??null,'has_cookie'=>isset($headers['set-cookie']),'error'=>$body===false?curl_errno($curl):null];curl_close($curl);
+ if($sample<19)usleep(500000);
+}
+file_put_contents(__DIR__.'/reports/cache-samples.json',json_encode($cacheSamples,JSON_PRETTY_PRINT));
 require $root.'/config/init.php';$cfg=require $root.'/config/config_db.php';
 $db=new PDO($cfg['dsn'],$cfg['user'],$cfg['pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
 try{$processes=[];foreach($db->query('SHOW PROCESSLIST')as$row){$sql=(string)($row['Info']??'');preg_match('/^\s*([A-Za-z]+)/',$sql,$verb);$processes[]=['id'=>(int)$row['Id'],'command'=>$row['Command'],'seconds'=>(int)$row['Time'],'state'=>$row['State'],'sql_verb'=>strtoupper($verb[1]??'')];}file_put_contents(__DIR__.'/reports/database-process-metadata.json',json_encode($processes,JSON_PRETTY_PRINT));}catch(Throwable$ignored){}

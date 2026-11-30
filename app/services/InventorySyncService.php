@@ -35,7 +35,7 @@ final class InventorySyncService
         $fixedStockByCategoryId = $this->fixedStockByCategoryId();
         $stats = ['mode' => $mode, 'seen' => count($products), 'api' => 0, 'cache' => 0, 'db_fallback' => 0, 'changed' => 0, 'updated' => 0, 'fixed_stock_updated' => 0];
         $stats['fixed_stock_enforced'] = $mode === 'live'
-            ? $this->enforceFixedStock($fixedStockByCategoryId)
+            ? HtmlCacheInvalidator::withAutocommitBoundary(fn() => $this->enforceFixedStock($fixedStockByCategoryId))
             : 0;
         $date = date('Y-m-d'); $dateTime = date('Y-m-d H:i:s');
         foreach ($products as $index => $product) {
@@ -59,7 +59,10 @@ final class InventorySyncService
             $needsUpdate = self::productNeedsUpdate($product, $data);
             if ($needsUpdate) $stats['changed']++;
             $canWrite = $mode === 'live' || ($mode === 'canary' && (abs(crc32($article)) % 100) < max(0, min(100, $canaryPercent)));
-            if ($canWrite && $needsUpdate) { Cron::updateProduct($product, $data, $date, $dateTime); $stats['updated']++; }
+            if ($canWrite && $needsUpdate) {
+                HtmlCacheInvalidator::withAutocommitBoundary(fn() => Cron::updateProduct($product, $data, $date, $dateTime));
+                $stats['updated']++;
+            }
         }
         $productIds = array_map('intval', array_column($products, 'id'));
         $mods = $productIds ? \R::getAll('SELECT * FROM modification WHERE product_id IN (' . implode(',', $productIds) . ') ORDER BY id') : [];
@@ -83,14 +86,14 @@ final class InventorySyncService
                 || abs((float)($data['price_opt'] ?? 0) - (float)($mod['opt_price'] ?? 0)) > 0.009;
             $canWrite = $mode === 'live' || ($mode === 'canary' && (abs(crc32($article)) % 100) < max(0, min(100, $canaryPercent)));
             if ($canWrite && $needsUpdate) {
-                Cron::updateModification((string)$mod['article'], $apiQty, (float)$data['price_rozn'], (float)$data['price_spec'], (float)$data['price_opt'], $date);
+                HtmlCacheInvalidator::withAutocommitBoundary(fn() => Cron::updateModification((string)$mod['article'], $apiQty, (float)$data['price_rozn'], (float)$data['price_spec'], (float)$data['price_opt'], $date));
                 $stats['modifications_updated']++;
             }
         }
         Cron::writeLog('[INVENTORY_API] ' . json_encode($stats, JSON_UNESCAPED_UNICODE), $cronId);
         if ($mode !== 'shadow' && ($stats['api'] + $stats['cache'] + $stats['modifications_api'] + $stats['modifications_cache']) > 0) Cron::finalizeCronUpdate($cronId, $dateTime, $date);
         if ($mode !== 'shadow') {
-            try { $stats['avito_completes'] = CompleteAvitoPublication::run(); }
+            try { $stats['avito_completes'] = HtmlCacheInvalidator::withAutocommitBoundary(fn() => CompleteAvitoPublication::run()); }
             catch (\Throwable $e) { $stats['avito_completes'] = ['errors'=>[$e->getMessage()]]; }
         }
         return $stats;

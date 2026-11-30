@@ -9,8 +9,9 @@ final class HtmlCacheInvalidator implements \RedBeanPHP\Observer
     {
         self::$adapters ??= new \WeakMap();
         if (isset(self::$adapters[$adapter])) return;
-        $adapter->addEventListener('sql_exec',$observer ?? new self());
-        self::$adapters[$adapter]=true;
+        $observer ??= new self();
+        $adapter->addEventListener('sql_exec',$observer);
+        self::$adapters[$adapter]=$observer;
     }
     private bool $registered = false;
     private HtmlPageCache $cache;
@@ -33,9 +34,31 @@ final class HtmlCacheInvalidator implements \RedBeanPHP\Observer
                 $this->registered=true;
                 $this->clearCommonObjects();
             }
-            $this->cache->onMutationEnd('common-objects',function():void{$this->clearCommonObjects();});
+            $this->cache->onMutationEnd('common-objects-'.spl_object_id($this),function():void{
+                try {$this->clearCommonObjects();} finally {$this->registered=false;}
+            });
             $this->cache->beginMutation();
         }
+    }
+    /** End only a completed logical write; never unlock an open SQL transaction. */
+    public static function finishAutocommitMutation(): void
+    {
+        if (!self::$adapters) return;
+        $adapter=\RedBeanPHP\R::getDatabaseAdapter();
+        $observer=self::$adapters[$adapter]??null;
+        if (!$observer || !$observer->registered) return;
+        // Be conservative if another observed connection shares this cache.
+        foreach (self::$adapters as $connection=>$listener) {
+            if ($listener->cache === $observer->cache && $listener->registered
+                && $connection->getDatabase()->getPDO()->inTransaction()) return;
+        }
+        $observer->cache->endMutation();
+    }
+    /** The caller owns this logical batch; network waits belong outside it. */
+    public static function withAutocommitBoundary(callable $write)
+    {
+        try {return $write();}
+        finally {self::finishAutocommitMutation();}
     }
     public function clearCommonObjects(): void
     {

@@ -312,6 +312,9 @@ class Cron extends AppModel
             file_put_contents(ROOT . '/storage/logs/update_debug.log', "✅ Обновлён товар ID={$product['id']}\n", FILE_APPEND);
 
             self::saveStockHistory($pssql_id, $quantity, (float)$res["price_rozn"], $date_price);
+            // The database write is complete. Do not hold the storefront cache
+            // lock while IndexNow/Yandex/Bing perform external HTTP requests.
+            \app\services\HtmlCacheInvalidator::finishAutocommitMutation();
             self::updateIndexNow((string)$product['alias']);
         }
     }
@@ -857,6 +860,8 @@ class Cron extends AppModel
             } catch (\Throwable $e) {
                 \R::rollback();
                 throw $e;
+            } finally {
+                \app\services\HtmlCacheInvalidator::finishAutocommitMutation();
             }
 
             $newOffset = $offset + $processed;

@@ -12,6 +12,7 @@ final class HtmlPageCache
     private int $ttl;
     private $clock;
     private $writer = null;
+    private bool $shutdownRegistered = false;
     private $renderLock = null;
     private bool $streamed = false;
     private array $mutationCallbacks = [];
@@ -99,16 +100,22 @@ final class HtmlPageCache
         if (!$lock || !flock($lock,LOCK_SH)) { if ($lock) fclose($lock); $this->invalidate(); return; }
         $this->writer = $lock;
         $this->invalidate();
-        register_shutdown_function(function (): void { $this->endMutation(); });
+        if (!$this->shutdownRegistered) {
+            $this->shutdownRegistered = true;
+            register_shutdown_function(function (): void { $this->endMutation(); });
+        }
     }
     public function endMutation(): void
     {
         if (!$this->writer) return;
-        foreach ($this->mutationCallbacks as $callback) $callback();
-        $this->mutationCallbacks=[];
-        // A second epoch change discards renders started during an open transaction.
-        $this->invalidate();
-        flock($this->writer,LOCK_UN); fclose($this->writer); $this->writer = null;
+        $callbacks=$this->mutationCallbacks;$this->mutationCallbacks=[];
+        try {
+            foreach ($callbacks as $callback) $callback();
+        } finally {
+            // Invalidate after commit, including when an object-cache callback fails.
+            try { $this->invalidate(); }
+            finally { flock($this->writer,LOCK_UN); fclose($this->writer); $this->writer = null; }
+        }
     }
     public function onMutationEnd(string $key, callable $callback): void { $this->mutationCallbacks[$key]=$callback; }
     private function guard()
