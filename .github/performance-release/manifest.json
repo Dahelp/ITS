@@ -1,32 +1,17 @@
 {
-  "public/fonts/site/fa-site-solid.woff2": {
-    "before": null,
-    "before_lf": null,
-    "after": "37c67fae789093e2d5289ade2e39433351bd4e2c5c6a09471f6dd27f1a40c740"
-  },
-  "public/fonts/site/fa-site-regular.woff2": {
-    "before": null,
-    "before_lf": null,
-    "after": "0117308440e19acbd75a1801760eb74120d1bcc52b67294d6758a8c0108ae1af"
-  },
-  "public/fonts/site/fa-site-brands.woff2": {
-    "before": null,
-    "before_lf": null,
-    "after": "fd46daf754bee60747dfd5fbea04700c6ee1bff6c9d8c53c64c5b490f1093f75"
-  },
   "app/views/itscenter/layouts/watches.php": {
-    "before": "6f9f0672d6cd1a242c4319de0101f4f9fe6428b1f11c4371a18344b179c6407a",
-    "before_lf": "6f9f0672d6cd1a242c4319de0101f4f9fe6428b1f11c4371a18344b179c6407a",
-    "after": "130304762f0b9481ec07556ffd261cda51f8525fd2bd392fd4a0fdef40febacb"
+    "before": "130304762f0b9481ec07556ffd261cda51f8525fd2bd392fd4a0fdef40febacb",
+    "before_lf": "130304762f0b9481ec07556ffd261cda51f8525fd2bd392fd4a0fdef40febacb",
+    "after": "5697a83eb2fb6792860cddf5cc31b04acfb2a941c24843252a6bbb27417397d3"
   },
   "public/css/site.bundle.min.css": {
-    "before": "bb644c8af3738404b90ed14b30eb2934d9ab16405257903745e062260c40056e",
-    "before_lf": "bb644c8af3738404b90ed14b30eb2934d9ab16405257903745e062260c40056e",
-    "after": "c08e012c62b48188be50f8dc517b72229ef250e55382f87d5118fd811aaa3618"
+    "before": "c08e012c62b48188be50f8dc517b72229ef250e55382f87d5118fd811aaa3618",
+    "before_lf": "c08e012c62b48188be50f8dc517b72229ef250e55382f87d5118fd811aaa3618",
+    "after": "facbfe5fd8c0a90d00aab2208776ca46aaf579dfe06cec566e625b279e05a4b3"
   },
   "public/css/product.critical.css": {
-    "before": "7012bcf33d4291c8381d04f9ab60d5f6fef8f3935aa0942b2849475e17fd9178",
-    "before_lf": "7012bcf33d4291c8381d04f9ab60d5f6fef8f3935aa0942b2849475e17fd9178",
-    "after": "4f5f321fc0defbfecde4fe568dbdae5d22bc0ad8f753d203fc16c5cc43de8794"
+    "before": "4f5f321fc0defbfecde4fe568dbdae5d22bc0ad8f753d203fc16c5cc43de8794",
+    "before_lf": "4f5f321fc0defbfecde4fe568dbdae5d22bc0ad8f753d203fc16c5cc43de8794",
+    "after": "6bdb7e93ac73a06b8a4a3e2c5761ecfcbb548ce16d7a8e250cd7551ad7ab9360"
   }
 }

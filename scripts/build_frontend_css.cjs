@@ -32,15 +32,16 @@ const iconSets=JSON.parse(fs.readFileSync(path.join(repoRoot,'tools/css/icon-sub
 function ranges(codes){const result=[];let begin=codes[0],end=begin;for(const cp of codes.slice(1)){if(cp===end+1){end=cp;continue;}result.push('U+'+begin.toString(16)+(begin===end?'':'-'+end.toString(16)));begin=end=cp;}result.push('U+'+begin.toString(16)+(begin===end?'':'-'+end.toString(16)));return result.join(',');}
 function complement(codes){const result=[];let begin=0;for(const cp of codes){if(cp>begin)result.push('U+'+begin.toString(16)+'-'+(cp-1).toString(16));begin=cp+1;}if(begin<=0x10ffff)result.push('U+'+begin.toString(16)+'-10ffff');return result.join(',');}
 for(const icon of iconSets){
+ const aliases=icon.family==='Font Awesome 5 Brands'?[icon.family]:[icon.family,'Font Awesome 5 Pro'];
  let changed=0;
  combined=combined.replace(/@font-face\s*\{[^{}]*\}/gi,block=>{
   const family=block.match(/font-family:([^;]+);/i)?.[1].replace(/["']/g,'').trim();
   const weight=Number(block.match(/font-weight:(\d+)/i)?.[1]);
-  if(family!==icon.family||weight!==icon.weight)return block;
+  if(!aliases.includes(family)||weight!==icon.weight)return block;
   changed++;return block.replace(/unicode-range:[^;}]*(?:;)?/gi,'').replace(/}$/, ';unicode-range:'+complement(icon.codes)+'}');
  });
  if(!changed)throw Error('Missing original icon face: '+icon.style);
- combined+='\n@font-face{font-family:"'+icon.family+'";font-style:normal;font-weight:'+icon.weight+';font-display:swap;src:url("/fonts/site/'+icon.file+'") format("woff2");unicode-range:'+ranges(icon.codes)+'}';
+ for(const family of aliases)combined+='\n@font-face{font-family:"'+family+'";font-style:normal;font-weight:'+icon.weight+';font-display:swap;src:url("/fonts/site/'+icon.file+'") format("woff2");unicode-range:'+ranges(icon.codes)+'}';
 }
 const output=Buffer.from('@charset "UTF-8";\n'+combined+'\n');
 fs.writeFileSync(path.join(root,'public/css/site.bundle.min.css'),output);
