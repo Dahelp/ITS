@@ -49,3 +49,49 @@ simulated 4G, CPU ×4, новый профиль на каждый запуск)
 [HTML dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog).
 
 Полевой CrUX/INP и индексация Google не выводятся из лабораторного LCP.
+
+## Боевой результат
+
+Опубликован ограниченный релиз из 9 файлов, commit
+0e5c9813199751042d05b4ebf9f2392d05f75762:
+https://github.com/Dahelp/ITS/actions/runs/46386343871.
+Квитанция: smoke passed, database_changed=false, резервная копия в приватном
+каталоге релиза. Основные файлы установлены с hash-проверкой и автоматическим
+откатом при провале smoke; HTML-кэш инвалидирован штатным методом.
+
+Финальная локальная проверка после исправления CSS свайпа: LCP 2,031 с.
+На боевом мобильные CLI-замеры с теми же параметрами:
+
+| Запуск | LCP, с | CLS | Lighthouse Performance |
+| --- | ---: | ---: | ---: |
+| 1 | 1,533 | 0,0112 | 96 |
+| 2 | 1,591 | 0,0112 | 95 |
+| 3 | 1,679 | 0,0172 | 96 |
+
+Медиана 1,591 с, максимум 1,679 с; все три ниже 2,5 с. Отличие от предыдущей
+медианы 1,603 с находится в пределах разброса: ускорение LCP от самой замены
+библиотек не заявляется. Выигрыш — удаление их загрузки и выполнения.
+Исходный JS Swiper + Fancybox: 252023 байта; новый общий JS: 11095 байт.
+Это размеры до сжатия, а не переданные по сети байты. Inline CSS Fancybox
+15762 байта заменён общим CSS 3594 байта. На карточке старые библиотеки уже
+были отложены до взаимодействия, поэтому преимущество особенно относится
+к прокрутке/просмотру фото и к страницам, где Swiper загружался сразу.
+
+На боевом прошли NativeWidgetsBrowserTest (включая touch-свайп, мышь,
+AJAX-сортировку и повторную инициализацию) и ProductAssetsBrowserTest,
+SEO crawl, lazy session HTTP и PDF assets HTTP. JS-ошибок в проверенных
+сценариях нет. Никаких реальных заказов, отзывов, заявок или писем не создано.
+
+Кэш: встроенный серверный HTTP smoke при публикации прошёл, включая HIT.
+Внешний повторный тест HIT после публикации получил BYPASS. Отдельный
+read-only audit https://github.com/Dahelp/ITS/actions/runs/46386985620
+подтвердил в 09:03:55 UTC: disabled=false, writable=true, writer_busy=true.
+В таком состоянии HtmlPageCache::guard() штатно обходит HTML-кэш, защищая
+свежесть во время записи. Блокировка не снималась принудительно, настройки
+кэша не менялись. Внешний HIT в этот интервал не подтверждён.
+
+Артефакты: tmp/native-widgets/production/checks.json,
+tmp/native-widgets/lcp-production/summary.json и run-*.report.html,
+tmp/native-widgets/release/receipt.json, tmp/native-widgets/cache-audit/cache-state.json.
+Снимки 412/1440 px лежат в tmp/native-widgets/local и production.
+Сырые трассировки, cookies и журналы запросов в GitHub не публиковались.
