@@ -74,7 +74,7 @@ $cross = null;
 
 // ACTION
 $action = null;
-if (!empty($context['actionByProductId'][$pid])) {
+if (array_key_exists($pid, $context['actionByProductId'] ?? [])) {
     $action = $context['actionByProductId'][$pid];
 } else {
     if (!array_key_exists($pid, $actionCache)) {

@@ -1,22 +1,22 @@
 {
-  "app/services/HtmlPageCache.php": {
-    "before": "f1b8af4714a0c817f169c892542b32133dd920ce8a6fcecea669c0ba03506650",
-    "before_lf": "f1b8af4714a0c817f169c892542b32133dd920ce8a6fcecea669c0ba03506650",
-    "after": "0990bd5fc90a552943725828081dd84ff15df57c9165557746abaab961a3807a"
+  "app/widgets/product/Product.php": {
+    "before": "a5b56f8e3a8ec7010f3d8038f4ad5ddf3b5d5ee6336b67eb2e1337fe3397f916",
+    "before_lf": "a5b56f8e3a8ec7010f3d8038f4ad5ddf3b5d5ee6336b67eb2e1337fe3397f916",
+    "after": "599c9b40846284048d6dc00498e5e95bcd5d07c5470026ab7e33a777ad256784"
   },
-  "app/services/HtmlCacheInvalidator.php": {
-    "before": "e41497fccd5a6179ea2329f90983af800d5b22dbba8cbb968e0c5a773cf8ecaf",
-    "before_lf": "e41497fccd5a6179ea2329f90983af800d5b22dbba8cbb968e0c5a773cf8ecaf",
-    "after": "3abd525d2ba96f6aa8049cf122ba72d056a221964aad1b9d4886cad4312bc05c"
+  "app/widgets/product/product_tpl.php": {
+    "before": "8704669131767b5f8e64d17607f0aae71efd4ed65a64c81f3f99d10d05a7971b",
+    "before_lf": "a0bfdc7f4094beaacea2da4e44f4768bc4896cca4cfef0893d5e2feb09ab7ecc",
+    "after": "b6a0dfbacf5fdbabb2c1c303cdcf8a55cf1de936b1dcebf0e630cd176b019927"
   },
-  "app/services/InventorySyncService.php": {
-    "before": "01ae182101b358342770607529e6da251a5d735778f302deb33a82d7a1e2fc7f",
-    "before_lf": "01ae182101b358342770607529e6da251a5d735778f302deb33a82d7a1e2fc7f",
-    "after": "f8e2a6655430aa3c37110c56700e9f82474d4c38adbe22aa8d64cc556e95a502"
+  "app/services/CatalogFacets.php": {
+    "before": "31ec579be9545485ef6c2bfa88c08ad961979b1b676025109278438b20455a14",
+    "before_lf": "31ec579be9545485ef6c2bfa88c08ad961979b1b676025109278438b20455a14",
+    "after": "a8c9acb435dc0869c32ccae8caa741ccdd948c20d0bbb7d3524ebbc51bf85d28"
   },
-  "app/models/admin/Cron.php": {
-    "before": "9e8cb01aa66ee33fd8d516f92c86eb929c2fc1ff5fcb8f7184dfb896ec4acea1",
-    "before_lf": "bb8f0d4e6a6431a341dd0ece64b8662da35c66861a93f0b549df6e50427ca13a",
-    "after": "7f7fa830d78d046a04a4b5fc6dfd2144981c297ec59c10a1510d73f0619fdd8e"
+  "app/services/CatalogFacetBridge.php": {
+    "before": "c1ed96b8c7e024da470ee50d5636c44c116d8b624a38b031625f2c1f6dcd7fd3",
+    "before_lf": "c1ed96b8c7e024da470ee50d5636c44c116d8b624a38b031625f2c1f6dcd7fd3",
+    "after": "aa93fad7313bec3be3560fb37529de9b5f066c65453fa5b85dec5abdf32d5d38"
   }
 }

@@ -34,7 +34,7 @@ foreach(array_unique(array_merge(glob($root.'/logs/*access*')?:[],glob(dirname($
  fclose($handle);break;
 }
 file_put_contents(__DIR__.'/reports/crawler-log-summary.json',json_encode($logs,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
-$paths=['/category/shiny-dlya-vilochnyh-pogruzchikov','/category/shiny-dlya-vilochnyh-pogruzchikov/6.50-10','/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika'];
+$paths=['/category/shiny-dlya-vilochnyh-pogruzchikov','/category/shiny-dlya-vilochnyh-pogruzchikov/6.50-10','/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika','/category/industrialnye-shiny','/category/gruzovye-shiny'];
 foreach($paths as$i=>$url){
  $report=__DIR__.'/reports/profile-'.$i.'.json';
  $command=escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/profile-worker.php').' '.escapeshellarg($root).' '.escapeshellarg($url).' '.escapeshellarg($report);

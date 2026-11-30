@@ -34,7 +34,7 @@ if(($argv[1]??'')==='--self-test'){
  if($test->query('SELECT price FROM product')->fetchColumn()!=100)throw new \RuntimeException('Write occurred');$stmt=null;$test=null;unlink($file);echo "Profiler self-test: exact SQL timing/bindings and write rejection OK\n";exit;
 }
 $root=realpath($argv[1]??'');$url=$argv[2]??'';$output=$argv[3]??'';
-$allowed=['/category/shiny-dlya-vilochnyh-pogruzchikov','/category/shiny-dlya-vilochnyh-pogruzchikov/6.50-10','/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika'];
+$allowed=['/category/shiny-dlya-vilochnyh-pogruzchikov','/category/industrialnye-shiny','/category/gruzovye-shiny','/category/shiny-dlya-vilochnyh-pogruzchikov/6.50-10','/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika'];
 if(!$root||!in_array($url,$allowed,true)||!$output)exit(2);
 ini_set('display_errors','0');set_time_limit(90);
 $_SERVER=array_replace($_SERVER,['HTTP_HOST'=>'its-center.ru','SERVER_NAME'=>'its-center.ru','HTTPS'=>'on','REQUEST_SCHEME'=>'https','REQUEST_URI'=>$url,'QUERY_STRING'=>ltrim($url,'/'),'REQUEST_METHOD'=>'GET','HTTP_CACHE_CONTROL'=>'no-cache','PHP_SELF'=>'/index.php','SCRIPT_NAME'=>'/index.php','REMOTE_ADDR'=>'127.0.0.1']);

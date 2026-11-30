@@ -57,6 +57,12 @@ class Product
         if (empty($productIds)) {
             return $context;
         }
+        // An empty result is still a completed batch lookup, not a cache miss.
+        foreach ($productIds as $pid) {
+            $context['actionByProductId'][$pid] = [];
+            $context['reviewByProductId'][$pid] = ['count'=>0, 'rating'=>0.0];
+            $context['modificationsByProductId'][$pid] = [];
+        }
 
         // categories
         if (!empty($categoryIds)) {
@@ -136,10 +142,11 @@ class Product
         $rows = \R::getAll(
             "SELECT
                 rp.product_id,
-                COUNT(rp.review_id) AS review_count,
+                COUNT(r.id) AS review_count,
+                COUNT(*) AS link_count,
                 COALESCE(SUM(r.point), 0) AS rating_sum
              FROM review_product rp
-             JOIN review r ON r.id = rp.review_id
+             LEFT JOIN review r ON r.id = rp.review_id
              WHERE rp.product_id IN ($slots)
              GROUP BY rp.product_id",
             $productIds
@@ -148,6 +155,8 @@ class Product
         foreach ($rows as $row) {
             $pid = (int)$row['product_id'];
             $cnt = (int)$row['review_count'];
+            // Preserve the legacy fallback for lists containing only orphan links.
+            if ($cnt === 0) $cnt = (int)($row['link_count'] ?? 0);
             $sum = (float)$row['rating_sum'];
 
             $context['reviewByProductId'][$pid] = [

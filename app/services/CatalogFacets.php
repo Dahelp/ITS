@@ -56,7 +56,7 @@ final class CatalogFacets
         foreach ($groups as $group => $title) {
             $extra = self::predicate($selected, 'product', (int)$group).' '.CatalogSelection::where($state);
             // The unfiltered category universe keeps zero-count options visible.
-            $relation=CatalogFacetBridge::hasOverrides((int)$group)?CatalogFacetBridge::relationSql():'attribute_product';
+            $relation=CatalogFacetBridge::hasOverrides((int)$group)?CatalogFacetBridge::relationSql((int)$group,$categories):'attribute_product';
             $rows = \R::getAll("SELECT av.id, av.value, av.alias, COUNT(DISTINCT CASE WHEN 1=1 $extra THEN product.id END) AS count
                 FROM attribute_value av JOIN $relation ap ON ap.attr_id=av.id JOIN product ON product.id=ap.product_id
                 WHERE av.hide='show' AND av.attr_group_id=? AND product.hide='show' AND product.category_id IN ($csv)

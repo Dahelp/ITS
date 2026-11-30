@@ -105,11 +105,16 @@ final class CatalogFacetBridge
     }
     public static function hasOverrides(int $group): bool{return!empty(self::live()[$group]);}
     /** Joinable effective edges. With no overrides this is the original indexed table. */
-    public static function relationSql(): string
+    public static function relationSql(?int $onlyGroup=null, array $categoryIds=[]): string
     {
-        $overrides=self::live();if(!$overrides)return'attribute_product';$exclude=[];$extra=[];
+        $overrides=self::live();
+        if($onlyGroup!==null)$overrides=isset($overrides[$onlyGroup])?[$onlyGroup=>$overrides[$onlyGroup]]:[];
+        if(!$overrides)return'attribute_product';$exclude=[];$extra=[];
         foreach($overrides as$group=>$products){$exclude[]='(oldav.attr_group_id='.(int)$group.' AND oldap.product_id IN ('.implode(',',array_keys($products)).'))';foreach($products as$id=>$target)foreach($target as$value)$extra[]='SELECT '.(int)$id.' AS product_id,'.(int)$value.' AS attr_id';}
-        return'(SELECT oldap.product_id,oldap.attr_id FROM attribute_product oldap JOIN attribute_value oldav ON oldav.id=oldap.attr_id WHERE NOT ('.implode(' OR ',$exclude).') UNION ALL '.implode(' UNION ALL ',$extra).')';
+        $scope=$onlyGroup!==null?' AND oldav.attr_group_id='.(int)$onlyGroup:'';
+        $categories=CatalogFacets::ids($categoryIds);
+        if($categories)$scope.=" AND oldap.product_id IN (SELECT id FROM product WHERE hide='show' AND category_id IN (".implode(',',$categories).'))';
+        return'(SELECT oldap.product_id,oldap.attr_id FROM attribute_product oldap JOIN attribute_value oldav ON oldav.id=oldap.attr_id WHERE NOT ('.implode(' OR ',$exclude).')'.$scope.' UNION ALL '.implode(' UNION ALL ',$extra).')';
     }
     public static function columnCondition(string $product='p'): string
     {
