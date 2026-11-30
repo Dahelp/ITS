@@ -7,6 +7,7 @@
   src:
     local('Roboto'),
     local('Roboto Regular'),
+    url('/fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
     url('/fonts/Roboto/Roboto-Regular.ttf') format('truetype');
 }
 
@@ -18,6 +19,7 @@
   font-display: swap;
   src:
     local('Roboto Medium'),
+    url('/fonts/Roboto/Roboto-Medium.woff2') format('woff2'),
     url('/fonts/Roboto/Roboto-Medium.ttf') format('truetype');
 }
 
@@ -29,6 +31,7 @@
   font-display: swap;
   src:
     local('Roboto Bold'),
+    url('/fonts/Roboto/Roboto-Bold.woff2') format('woff2'),
     url('/fonts/Roboto/Roboto-Bold.ttf') format('truetype');
 }
 
@@ -40,6 +43,7 @@
   font-display: swap;
   src:
     local('Roboto Light'),
+    url('/fonts/Roboto/Roboto-Light.woff2') format('woff2'),
     url('/fonts/Roboto/Roboto-Light.ttf') format('truetype');
 }
 

@@ -1,7 +1,8 @@
 /* npm --prefix tools/css install, then node scripts/build_frontend_css.cjs [source root] */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
-const root=path.resolve(process.argv[2]||'.');
-const tool=process.env.CSS_TOOLCHAIN_DIR||path.resolve(fs.existsSync('tools/css/node_modules/lightningcss')?'tools/css/node_modules':'tmp/css-toolchain/node_modules');
+const repoRoot=path.resolve(__dirname,'..');
+const root=process.argv[2]?path.resolve(process.argv[2]):repoRoot;
+const tool=process.env.CSS_TOOLCHAIN_DIR||path.join(repoRoot,fs.existsSync(path.join(repoRoot,'tools/css/node_modules/lightningcss'))?'tools/css/node_modules':'tmp/css-toolchain/node_modules');
 const {transform}=require(path.join(tool,'lightningcss'));
 const sources=['css/bootstrap.css','css/flexslider.css','css/aiz-core.css','css/style.css','adminlte/plugins/fontawesome-free/css/all.min.css','adminlte/plugins/select2/css/select2.min.css','adminlte/plugins/select2-bootstrap5-theme/select2-bootstrap-5-theme.min.css','css/swiper-bundle.min.css','css/fonts-override.css'];
 const hashes={},chunks=[];let original=0;const warnings=[];

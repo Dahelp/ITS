@@ -91,6 +91,8 @@
 	<link rel="shortcut icon" href="/images/favicon.svg" type="image/svg+xml" />
 
 	<?= $this->getMeta(); ?>
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Regular.woff2">
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Bold.woff2">
 	<script id="early-ui">
 	(function(root){
 		root.classList.add('ui-early','facets-early');
@@ -118,6 +120,7 @@
 	<style>
 		/* Критические anti-FOUC стили до загрузки основных CSS */
 		html.ui-early:not(.has-cookie-consent) #cookie-bar.cookie-bar { display: flex !important; }
+		#cookie-bar.cookie-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
 		@media(max-width:991.98px) {
 			html.facets-early .catalog-facets:not(.is-open) .catalog-facets__panel { display: none; }
 		}
