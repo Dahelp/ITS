@@ -4,6 +4,9 @@ function cacheWriterDiagnostics(string $root): array
 {
     $file=$root.'/tmp/html-page-cache/writers.lock';$stat=@stat($file);
     $result=['at'=>gmdate('c'),'proc_available'=>is_dir('/proc/self/fd'),'lock_inode'=>$stat['ino']??null,'owners'=>[],'catalog_workers'=>[],'kernel_locks'=>[]];
+    $statusFile=$root.'/storage/catalog-task-status/task-36.json';
+    $status=is_file($statusFile)?json_decode((string)file_get_contents($statusFile),true):null;
+    $result['inventory_status']=is_array($status)?array_intersect_key($status,array_flip(['id','task','mode','state','started_at','finished_at','duration_seconds','last_success_at','stats'])):null;
     if(!$stat||!$result['proc_available'])return $result;
     foreach(explode("\n",(string)@file_get_contents('/proc/locks'))as$line){
         if(preg_match('~\b(?:FLOCK|OFDLCK|POSIX)\b.*\s([0-9a-f]+:[0-9a-f]+):([0-9]+)\s~i',$line,$m)&&(int)$m[2]===(int)$stat['ino'])$result['kernel_locks'][]=trim($line);

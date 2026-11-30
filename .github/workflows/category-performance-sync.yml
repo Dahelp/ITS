@@ -1,0 +1,72 @@
+name: Start inventory sync for category performance verification
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_live_inventory:
+        description: Run existing task 36 normally (live inventory updates) for the authorized performance test
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: its-center-production
+  cancel-in-progress: false
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Require explicit live test selection
+        env:
+          CONFIRMED: ${{ inputs.confirm_live_inventory }}
+        run: test "$CONFIRMED" = true
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require current master before credentials
+        run: node .github/scripts/require-current-master.cjs
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.PRODUCTION_SSH_KEY }}" > ~/.ssh/beget_deploy_key
+          chmod 600 ~/.ssh/beget_deploy_key
+          ssh-keygen -y -f ~/.ssh/beget_deploy_key > /dev/null
+          cp .github/production-known-hosts ~/.ssh/known_hosts
+          printf 'Host *\n  BatchMode yes\n  ConnectTimeout 25\n  StrictHostKeyChecking yes\n  IPQoS none\n' > ~/.ssh/config
+          chmod 600 ~/.ssh/config ~/.ssh/known_hosts
+      - name: Start unchanged task with its existing overlap lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .github/scripts/require-current-master.cjs
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" \
+            "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" \
+            "bash -s -- '${{ secrets.BEGET_PATH }}' 'category-performance-${GITHUB_RUN_ID}'" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          umask 077
+          test -f public/cron/run_task_cli.php
+          test -f app/services/CatalogTaskStatus.php
+          run_dir="$HOME/$2"
+          mkdir "$run_dir"
+          nohup php8.2 "$PWD/public/cron/run_task_cli.php" --id=36 > "$run_dir/sync.log" 2>&1 < /dev/null &
+          worker_pid=$!
+          printf '%s\n' "$worker_pid" > "$run_dir/pid"
+          sleep 2
+          if kill -0 "$worker_pid" 2>/dev/null; then
+            printf 'Existing inventory task 36 started; pid=%s; private log retained\n' "$worker_pid"
+          elif grep -q 'already running' "$run_dir/sync.log"; then
+            printf 'Task 36 already running; existing lock prevented a duplicate\n'
+          else
+            printf 'Task launcher exited early; inspect its private log\n' >&2
+            exit 1
+          fi
+          REMOTE
