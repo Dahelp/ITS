@@ -6,8 +6,11 @@ $cacheDir=$root.'/tmp/html-page-cache';
 $cacheState=['at'=>gmdate('c'),'directory_exists'=>is_dir($cacheDir),'writable'=>is_writable($cacheDir),'disabled'=>is_file($cacheDir.'/disabled'),'disk_free_bytes'=>disk_free_space($root),'writer_lock_exists'=>is_file($cacheDir.'/writers.lock'),'writer_busy'=>null,'generation_age_seconds'=>is_file($cacheDir.'/generation')?time()-filemtime($cacheDir.'/generation'):null];
 if($cacheState['writer_lock_exists']){ $probe=@fopen($cacheDir.'/writers.lock','r');if($probe){$acquired=flock($probe,LOCK_EX|LOCK_NB);$cacheState['writer_busy']=!$acquired;if($acquired)flock($probe,LOCK_UN);fclose($probe);} }
 file_put_contents(__DIR__.'/reports/cache-state.json',json_encode($cacheState,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
+require_once __DIR__.'/writer-audit.php';
+file_put_contents(__DIR__.'/reports/writer-diagnostics.json',json_encode(cacheWriterDiagnostics($root),JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 require $root.'/config/init.php';$cfg=require $root.'/config/config_db.php';
 $db=new PDO($cfg['dsn'],$cfg['user'],$cfg['pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+try{$processes=[];foreach($db->query('SHOW PROCESSLIST')as$row){$sql=(string)($row['Info']??'');preg_match('/^\s*([A-Za-z]+)/',$sql,$verb);$processes[]=['id'=>(int)$row['Id'],'command'=>$row['Command'],'seconds'=>(int)$row['Time'],'state'=>$row['State'],'sql_verb'=>strtoupper($verb[1]??'')];}file_put_contents(__DIR__.'/reports/database-process-metadata.json',json_encode($processes,JSON_PRETTY_PRINT));}catch(Throwable$ignored){}
 try{$db->exec('SET SESSION TRANSACTION READ ONLY');}catch(Throwable$ignored){}
 $data=['at'=>gmdate('c'),'read_only'=>true,'php'=>PHP_VERSION,'redis_extension'=>extension_loaded('redis'),'redis_configured'=>getenv('ITS_REDIS_HOST')!==false,'memcached_extension'=>extension_loaded('memcached'),'opcache'=>function_exists('opcache_get_status')?boolval(opcache_get_status(false)):false,'indexes'=>[]];
 foreach(['product_attribute','related_product','product','category','attribute_product','attribute_value','attribute_group','attribute_category','modification','url_alias','actions','plagins_banner']as$table){
