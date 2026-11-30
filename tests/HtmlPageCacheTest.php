@@ -54,4 +54,10 @@ $gen=file_get_contents($dir.'/generation');check($cache->write($key,$gen,$html,[
 \RedBeanPHP\R::begin();\RedBeanPHP\R::exec('UPDATE product SET price=999 WHERE id=1');\RedBeanPHP\R::rollback();$cache->endMutation();
 check($cache->read($key)===null && (int)\RedBeanPHP\R::getCell('SELECT price FROM product WHERE id=1')===200,'rollback cannot publish speculative cached values');
 \RedBeanPHP\R::close();
+// A failed cleanup must not strand writers.lock for the rest of the process.
+$cache->beginMutation();
+$cache->onMutationEnd('fixture-failure',static function():void{throw new RuntimeException('expected cleanup failure');});
+try{$cache->endMutation();throw new RuntimeException('Cleanup error was not propagated');}
+catch(RuntimeException $expected){check($expected->getMessage()==='expected cleanup failure','unexpected cleanup error');}
+check($cache->stamp()!==null,'cleanup failure still invalidates and releases writer lock');
 echo "HTML cache: safe identities, cookie/query isolation, exact body, TTL, mutation race, token defence, corruption, kill switch and disk budget OK\n";
