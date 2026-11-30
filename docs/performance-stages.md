@@ -579,3 +579,157 @@ TTFB1,4 с, INP отсутствует. Общая полевая проверк
 Это историческое окно, оно не доказывает эффект сегодняшней выкладки.
 Redis не подключён без ITS_REDIS_HOST; работает атомарный файловый object cache.
 Доступа к Search Console нет; восстановление индексации не подтверждено.
+
+## LCP карточки товара — 30 ноября 2026, продолжение
+
+Исходный последний mobile Lighthouse:62, FCP3,3 с, LCP10,3 с, CLS0.
+Обнаружены синхронные внешние скрипты в конце карточки и тела страницы,
+поздние stylesheet-ссылки в body; основное фото уже preload/eager/high.
+
+Первый релиз:46369023606, commit8386b1472cd445fb38820fa3a61ae0dfd452604a.
+Только два шаблона: Product/view.php и layouts/watches.php.
+Внешние скрипты на маршруте Product переведены на defer с сохранением порядка;
+KPTemplate.attach вызывается на DOMContentLoaded после deferred kp_template.js.
+Другие маршруты сохраняют прежнее расписание общих скриптов.
+Пять небольших стилей карточки применяются в head; старые body-ссылки
+сохранены для каскада/совместимости, URL совпадают и повторно не скачиваются.
+Локально: PHP lint, ProductGalleryTest, ProductImagePreloadTest, EarlyUiTest,
+LeadFormsClientTest, LeadFormTest прошли. Новый ProductRenderingTest проверяет
+отрисованный HTML и исполняет inline-инициализацию PDF с отложенной зависимостью.
+Браузер: галерея открывается/закрывается, вкладки переключаются, JS errors=[];
+на375px нет горизонтального переполнения. То же подтверждено на production.
+Cache/session/SEO HTTP-наборы на production прошли без отправки заявок/писем.
+
+Первый повторный mobile:68, FCP1,8 с, LCP8,8 с, TBT40 мс, CLS0,017.
+https://pagespeed.web.dev/analysis/https-its-center-ru-product-6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika/arybfq2mxk93frp4lomic1?form_factor=mobile
+TTFB10 GET: anonymous median0,346/p950,351 с, returning0,331/0,389 с.
+
+Второй релиз:46369883366. Выделен консервативный critical CSS из исходного
+production bundle для классов Product/shared templates/widgets, всех breakpoints,
+font-face/keyframes. Ничего не удаляется из полного stylesheet.
+120912 байт, gzip25977; исходный bundle684483/gzip118399.
+Критический CSS inline, полный CSS media=print/onload=all, noscript fallback.
+При изменении SHA-256 полного CSS включается обычный блокирующий stylesheet,
+чтобы устаревший critical CSS не ломал первый экран.
+Копирайты/лицензии исходных стилей сохранены.
+Локальные страницы-сравнения без JS и без полной таблицы стилей:
+геометрия header/content/breadcrumb/photo/h1 полностью совпала на1265px;
+на375px совпали header/breadcrumb/photo/h1, scrollWidth=clientWidth=375.
+
+Второй релиз прошёл HTTP/cache/SEO/session, но одного critical global CSS оказалось
+недостаточно: mobile62, FCP3,2 с, LCP10,1 с, TBT20 мс, CLS0.
+https://pagespeed.web.dev/analysis/https-its-center-ru-product-6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika/v578tbbd92xpostmalsk6j?form_factor=mobile
+Аудит: общий CSS больше не блокирует, остаются6 небольших stylesheet-запросов
+(9608 transferred bytes; по610мс для пяти собственных CSS в этой трассе).
+Этот промежуточный результат не считается достижением цели LCP.
+
+Третий релиз:46370717571, commit50a05060fc74fb190ea3ec194c21b491e051ed0b.
+При активном critical CSS содержимое пяти маленьких стилей и условного Fancybox
+встроено в head из существующих файлов сервера. Body-ссылки исключены только
+для Product; Complete/остальные маршруты сохраняют свои подключения.
+Если critical CSS неактивен, все стили Product подключаются обычными head links.
+Локальные PHP lint/gallery/rendering/early-UI проверки прошли; браузер подтвердил
+lateStyles=0, фото загружено, галерея/вкладки работают, JS errors=[].
+
+Первая попытка третьего релиза была автоматически откачена:5 файлов восстановлены,
+потому что cache smoke получил2×BYPASS200 на /catalog/shiny вместо HIT.
+Отдельный read-only аудит46371024540: cache writable=true, disabled=false,
+writer_busy=true, свободного места385GB; в07:05 UTC ещё выполнялось обновление
+данных под штатной блокировкой writer. Процессы не прерывались, блокировки
+не снимались вручную, требования smoke не ослаблялись.
+Позже полный внешний HtmlPageCacheHttpTest прошёл. Повторная публикация
+без изменения runtime-пакета:46371287385.
+
+Повторный третий релиз46371287385 успешен: файлы5, database_changed=false,
+smoke passed. Внешние cache/SEO/session тесты прошли. В браузере:
+critical=true, lateStyles=0, full stylesheet media=all после onload, JS errors=[].
+Mobile71, FCP1,4 с, LCP10,3 с, TBT0 мс, CLS0,020.
+https://pagespeed.web.dev/analysis/https-its-center-ru-product-6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika/xm5u6k1r7v39l3f93he4ar?form_factor=mobile
+Наблюдаемая задержка отрисовки LCP сократилась2090→790мс; симулированный
+итоговый LCP всё ещё высокий. Внешние CSS больше не блокируют первый экран.
+
+Четвёртый релиз46372068300, commit5355ed48eecb37e307b3d23091dec780e010f1af:
+PDF-изображения вынесены из первоначального HTML в GET по кнопке PDF.
+Публичный endpoint ?pdf_assets=1: JSON, noindex/nofollow, max-age300,
+гостевая сессия не стартует; скрытые/несуществующие товары404, неверный запрос400.
+На сервере атомарный object cache3600 с поколением каталога; изображения
+по-прежнему готовит прежний PdfAssets, формат PDF/цены/атрибуты сохранены.
+Клиент параллельно загружает PDF-библиотеки и изображения после пользовательского
+клика, повторный клик блокируется, успешные данные переиспользуются,
+ошибка разрешает повторную попытку. Старые inline данные Complete совместимы.
+Начальный JSON PDF:82401→2856 байт; HTML локального контрольного товара
+438156→358562 байта без изменения содержимого карточки.
+Локальные PDF client tests (single-flight/reuse/error/retry/legacy) и HTTP
+(200/400/404/no session/noindex) прошли; настоящий PDF сформирован в браузере
+локально и на production, кнопка вернулась в исходное состояние, JS errors=[].
+
+После PDF-relay: mobile64, FCP2,9 с, LCP10,3 с, TBT0, CLS0.
+https://pagespeed.web.dev/analysis/https-its-center-ru-product-6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika/2gvw7mhg49drbn4q1aj2my?form_factor=mobile
+В его network dependency tree выявлены повторные Roboto Regular.ttf/Bold.ttf
+(164,68+163,78KiB), несмотря на preload и поздние WOFF2 faces.
+CSSOM подтвердил4 прежних TTF-only объявления перед4 новыми WOFF2-first.
+
+Пятый релиз46372781901, commit04848c91a444007ec750ec54eec2921d7de0b8b5.
+Сборщик удаляет строго4 TTF-only Roboto faces, оставляя4 итоговых WOFF2-first
+со всеми прежними local()/TTF fallback. Исходные CSS не меняются.
+Critical CSS пересобран, hash guard обновлён. Локальная проверка и production
+CSSOM: legacyRobotoFaces=0, фото отображается, JS ошибок нет.
+Полный CSS683921/gzip118274, critical120350/gzip25911.
+
+После удаления TTF-only Roboto: первый mobile77, FCP1,2 с, LCP5,5 с,
+TBT50 мс, CLS0,094.
+https://pagespeed.web.dev/analysis/https-its-center-ru-product-6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika/er3ukuvv9kx6gq2wy6heky?form_factor=mobile
+Повторный: FCP1,2 с, LCP7,8 с, TBT30 мс, CLS0,017.
+https://pagespeed.web.dev/analysis/https-its-center-ru-product-6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika/2n9nliaitczxy9juazxf3w?form_factor=mobile
+TTF исчезли из network tree; тяжёлая часть — иконковые WOFF2:
+solid136824, regular168768, brands76740 байт.
+
+Подготовлены подмножества иконок по176 кодам из используемых CSS-классов,
+HTML-сущностей и текста app/public-js. FontTools проверил cmap, контуры,
+ширины и вертикальные метрики каждого оставленного глифа; name/copyright/license
+сохранены, метаданные FFTM (FontForge timestamp) не переносятся.
+Новые solid13364, regular15752, brands936 байт (всего30052 вместо382332).
+Исходные файлы сохраняются без изменений. unicode-range подмножеств и оригиналов
+не пересекаются; отсутствующие в подмножестве иконки загружают оригинальный шрифт.
+Никакой универсальной замены символов/семейства шрифтов не выполнялось.
+Локально CSSOM подтвердил3 новых face, иконки и фото визуально корректны,
+ошибок JavaScript нет; проверка HTML карточки прошла.
+
+Иконковые ассеты опубликованы run46373575033 / db22c29cc51f43b3df3b21e4421a99d841548a24.
+Перед финальной приёмкой учтён фактический Font Awesome5Pro из существующего
+all.min.css: компактные solid/regular face подключены к обоим семействам
+Pro/Free, без изменения CSS классов и рисунка иконок. Для каждого семейства
+selected unicode-range направлен в подмножество, complement — в исходный файл.
+Локальная CSSOM проверка и JS errors=[] подтверждены; HTML rendering test passed.
+
+## LCP≤2,5с: завершённая CLI-приёмка — 30 ноября 2026
+
+Подробности и воспроизводимые команды: docs/product-lcp-cli.md.
+Браузерный инструмент не использовался; Lighthouse13.6.0 + изолированный
+Chrome for Testing158.0.8127.88, mobile412×823/DPR1,75, simulated4G и CPU4×.
+Локальный gzip baseline4,897с; после исправлений три холодных браузерных
+запуска2,256 /1,881 /2,031с (все≤2,5с).
+
+Product переведён на системный sans-serif без запросов Roboto/preload;
+остальные разделы сохраняют текущие шрифты. Полный CSS и core jQuery/Bootstrap/
+typeahead/main загружаются после первого кадра. Ранние клики сохраняются и
+воспроизводятся один раз, ready/load callbacks работают и при поздней загрузке.
+Select2/FlexSlider исключены только из Product; Swiper загружается при
+приближении рекомендаций, Fancybox4.0.31 по клику с собственного сайта.
+Скрытые/нижние изображения переведены на native lazy loading с сохранением размеров.
+
+Run46380496038 success, commit7f8506809bf69fc474e790dd21b187aba12be414:
+8 runtime-файлов, backup/hash guards/smoke passed, database_changed=false.
+Боевая серия3 cold-browser mobile Lighthouse: LCP1,536 /1,683 /1,603с,
+median1,603с, max1,683с; scores97/95/96; FCP1,08–1,13с, CLS0,011–0,017.
+**Цель LCP≤2,5с выполнена во всех трёх лабораторных запусках.**
+Боевая baseline тем же CLI перед изменениями4,089с.
+
+Headless UI local/production: галерея, вкладки, B2B lazy image, Swiper visibility,
+review-lightbox DOM fixture, early double-click replay once, no-JS fallback,
+нет запросов Roboto/JS errors/mobile horizontal overflow. Избранное toggled только
+локально в изолированном браузере. Lead/PDF/gallery/preload проверки прошли.
+Внешние cache/SEO/session/PDF наборы прошли; заявки/заказы/письма не отправлялись.
+TTFB20 GET: все200, median≈0,34с, p95≤0,37с в этой серии.
+Полные JSON/HTML/trace: tmp/lcp-cli/production-acceptance (не публикуются в git).
+CrUX/INP и фактическая индексация требуют отдельных полевых данных.
