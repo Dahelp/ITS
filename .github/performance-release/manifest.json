@@ -1,17 +1,42 @@
 {
+  "public/js/product-late-assets.js": {
+    "before": null,
+    "before_lf": null,
+    "after": "136eb120dd31b81d65c29e7359cbff5e09f50aeefebcd17a5cf48a4d8820a6d3"
+  },
+  "public/js/fancybox-4.0.31.umd.js": {
+    "before": null,
+    "before_lf": null,
+    "after": "d1a7f655b0b8be63ec6bc38b04028198ba32b8aab86c194a2b628e80c59aca2a"
+  },
+  "public/js/fancybox-4.0.31.LICENSE.txt": {
+    "before": null,
+    "before_lf": null,
+    "after": "bf656ef54bed68b7f3ceb121fd14caa09f4c4615040c437e8f06d82b7646a89f"
+  },
+  "public/js/main.js": {
+    "before": "54f66e4fefa8f29348a1ef734daf80b3ea1d13b5101c828c34e5f101b331b049",
+    "before_lf": "54f66e4fefa8f29348a1ef734daf80b3ea1d13b5101c828c34e5f101b331b049",
+    "after": "cf509d0f190b4b2e10bec7fc1054eee89a701ab44cd017f46633943c0ad981d8"
+  },
   "app/views/itscenter/layouts/watches.php": {
-    "before": "130304762f0b9481ec07556ffd261cda51f8525fd2bd392fd4a0fdef40febacb",
-    "before_lf": "130304762f0b9481ec07556ffd261cda51f8525fd2bd392fd4a0fdef40febacb",
-    "after": "5697a83eb2fb6792860cddf5cc31b04acfb2a941c24843252a6bbb27417397d3"
+    "before": "5697a83eb2fb6792860cddf5cc31b04acfb2a941c24843252a6bbb27417397d3",
+    "before_lf": "5697a83eb2fb6792860cddf5cc31b04acfb2a941c24843252a6bbb27417397d3",
+    "after": "d79e079257aa769415c55fa581a52942144be5b80ad58301d2d185ca59e9b65f"
   },
-  "public/css/site.bundle.min.css": {
-    "before": "c08e012c62b48188be50f8dc517b72229ef250e55382f87d5118fd811aaa3618",
-    "before_lf": "c08e012c62b48188be50f8dc517b72229ef250e55382f87d5118fd811aaa3618",
-    "after": "facbfe5fd8c0a90d00aab2208776ca46aaf579dfe06cec566e625b279e05a4b3"
+  "app/views/itscenter/partials/b2b-block.php": {
+    "before": "f2142f242b4e1927a5276236b09bb06793166e8d243531d04271a8257bca41e0",
+    "before_lf": "f2142f242b4e1927a5276236b09bb06793166e8d243531d04271a8257bca41e0",
+    "after": "8605b2041c2b0578f74f3cdbda7f9b66295f051b033961ea7199ba15a38e56d4"
   },
-  "public/css/product.critical.css": {
-    "before": "4f5f321fc0defbfecde4fe568dbdae5d22bc0ad8f753d203fc16c5cc43de8794",
-    "before_lf": "4f5f321fc0defbfecde4fe568dbdae5d22bc0ad8f753d203fc16c5cc43de8794",
-    "after": "6bdb7e93ac73a06b8a4a3e2c5761ecfcbb548ce16d7a8e250cd7551ad7ab9360"
+  "app/views/itscenter/partials/decide-block.php": {
+    "before": "d8732c25200b2aac9a44adee73bd3911ae542332e55fe74a0f7c283a0663c465",
+    "before_lf": "d8732c25200b2aac9a44adee73bd3911ae542332e55fe74a0f7c283a0663c465",
+    "after": "d660033535539cb220d34deee1b0f4bc3012450386ee004fc7cd1cb068253323"
+  },
+  "app/views/itscenter/Product/view.php": {
+    "before": "de821fc8d496439e29f4bdfe61516b6d26b6bdee3d6d2e8e08b27652f188659f",
+    "before_lf": "de821fc8d496439e29f4bdfe61516b6d26b6bdee3d6d2e8e08b27652f188659f",
+    "after": "d59c726f5b0e36bf8dba6076216b12c310b5a3ee7cf3901a706f811e8ba899f6"
   }
 }

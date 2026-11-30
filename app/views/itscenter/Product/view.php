@@ -1153,7 +1153,7 @@ $rwcount = (int)($reviewStat['cnt'] ?? 0);
                                               </p>
                                           </div>
 
-                                          <img src="/images/qr-yandex-card.jpg" width="102" height="102" alt="Оставить отзыв о <?= h($product->name) ?>">
+                                          <img loading="lazy" decoding="async" fetchpriority="low" src="/images/qr-yandex-card.jpg" width="102" height="102" alt="Оставить отзыв о <?= h($product->name) ?>">
 
                                       </div>
 

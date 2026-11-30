@@ -1,0 +1,1 @@
+{"private":true,"type":"module","devDependencies":{"lighthouse":"13.6.0","puppeteer-core":"25.19.0","chrome-launcher":"1.2.3","@puppeteer/browsers":"3.3.0"},"scripts":{"audit:product":"node ../../scripts/audit_product_lcp.mjs","test:product-ui":"node ../../tests/ProductAssetsBrowserTest.mjs"}}

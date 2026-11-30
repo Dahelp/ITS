@@ -1,3 +1,7 @@
+function itsWhenDocumentReady(callback) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true });
+  else callback();
+}
 $(function () {
     if ($.fn.select2) {
         $('.js-filter-select').each(function () {
@@ -1903,7 +1907,7 @@ $('body').on('click', '.switch-newsletter', function(){
 });
 
 /*Скролл для header */
-document.addEventListener('DOMContentLoaded', function () {
+itsWhenDocumentReady(function () {
   var header = document.querySelector('.site-header--modern');
   if (!header) return;
 
@@ -2051,7 +2055,7 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   'use strict';
 
-  document.addEventListener('DOMContentLoaded', function () {
+  itsWhenDocumentReady(function () {
     initCookieBar();
     initBackToTop();
     initDropdownMenuLinks();
@@ -2063,10 +2067,9 @@ document.addEventListener('DOMContentLoaded', function () {
     initYandexMetrika();
   });
 
-  window.addEventListener('load', function () {
-    initSwipers();
-    initFlexSlider();
-  });
+  function initializeWidgets() { initSwipers(); initFlexSlider(); }
+  if (document.readyState === 'complete') initializeWidgets();
+  else window.addEventListener('load', initializeWidgets, { once: true });
 
   /* =========================
      1. Lazy modal frames
@@ -2180,7 +2183,12 @@ document.addEventListener('DOMContentLoaded', function () {
      6. Swipers
   ========================= */
   function initSwipers() {
-    if (typeof Swiper === 'undefined') return;
+    if (typeof Swiper === 'undefined') {
+      if (window.ITSProductAssets) {
+        window.ITSProductAssets.whenVisible('.swiper1, .swiper2, .swiper3', '/js/swiper-bundle.min.js', initSwipers);
+      }
+      return;
+    }
 
     function initSimpleSwiper(selector, nextBtn, prevBtn) {
       if (!document.querySelector(selector)) return;

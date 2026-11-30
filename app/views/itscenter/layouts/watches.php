@@ -91,8 +91,10 @@
 	<link rel="shortcut icon" href="/images/favicon.svg" type="image/svg+xml" />
 
 	<?= $this->getMeta(); ?>
+	<?php if($controller!=='Product'): ?>
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Regular.woff2">
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Bold.woff2">
+	<?php endif; ?>
 	<script id="early-ui">
 	(function(root){
 		root.classList.add('ui-early','facets-early');
@@ -150,10 +152,15 @@
 	?>
 	<?php if($useProductCritical): ?>
 	<style id="product-critical"><?= file_get_contents($productCritical) ?></style>
-	<link rel="stylesheet" media="print" onload="this.media='all'" href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>">
+	<link rel="stylesheet" media="print" onload="this.media='all'" data-product-css-href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>">
 	<noscript><link rel="stylesheet" href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>"></noscript>
 	<?php else: ?>
 	<link rel="stylesheet" href="/css/site.bundle.min.css?v=<?= (int) @filemtime(WWW . '/css/site.bundle.min.css') ?>">
+	<?php endif; ?>
+	<?php if($controller==='Product'): ?>
+	<style id="product-system-font">
+		body { --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+	</style>
 	<?php endif; ?>
 	<?php if($controller==='Category'): ?>
 	<link rel="stylesheet" href="/css/catalog-facets.css?v=20261112h">
@@ -330,14 +337,25 @@
 
 <script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/jquery-1.11.0.min.js"></script>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/bootstrap.bundle.min.js"></script>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/public/adminlte/plugins/select2/js/select2.full.min.js"></script>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/typeahead.bundle.js"></script>
+<?php if($controller==='Product'): ?>
+<script type="application/json" id="product-core-assets"><?= json_encode([
+    '/js/jquery-1.11.0.min.js',
+    '/js/bootstrap.bundle.min.js',
+    '/js/typeahead.bundle.js',
+    '/js/guest-favorites.js?v='.(int)filemtime(WWW.'/js/guest-favorites.js'),
+    '/js/main.js?v='.(int)filemtime(WWW.'/js/main.js'),
+], JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP) ?></script>
+<script defer src="/js/product-late-assets.js?v=<?= (int)filemtime(WWW.'/js/product-late-assets.js') ?>"></script>
+<?php else: ?>
+<script src="/js/jquery-1.11.0.min.js"></script>
+<script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/public/adminlte/plugins/select2/js/select2.full.min.js"></script>
+<script src="/js/typeahead.bundle.js"></script>
 <script defer src="/js/jquery.flexslider.js"></script>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/swiper-bundle.min.js"></script>
+<script src="/js/swiper-bundle.min.js"></script>
 <?php if (!empty($needFancybox)): ?>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
+<?php endif; ?>
 <?php endif; ?>
 <script>
 window.APP_CONFIG = {
@@ -351,8 +369,10 @@ window.APP_PATH = window.APP_CONFIG.path;
 </script>
 
 <?php require __DIR__ . '/../partials/catalog-menu-shell.php'; ?>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
+<?php if($controller!=='Product'): ?>
+<script src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
+<script src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
+<?php endif; ?>
 
 </body>
 </html>
