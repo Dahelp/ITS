@@ -16,7 +16,9 @@ $renderPhoto = static function (array $photo, bool $thumb = false, bool $eager =
     return \app\helpers\Img::productPicture($thumb && $photo['type'] === 'base' ? 'mini' : $photo['type'], $photo['file'], $photo['alt'], ['eager' => $eager]);
 };
 ?>
+<?php if(!isset($this) || ($this->route['controller'] ?? '') !== 'Product'): ?>
 <link rel="stylesheet" href="/css/product-gallery.css?v=<?= (int)filemtime(WWW . '/css/product-gallery.css') ?>">
+<?php endif; ?>
 <script defer src="/js/product-gallery.js?v=<?= (int)filemtime(WWW . '/js/product-gallery.js') ?>"></script>
 <section class="pg" data-product-gallery aria-label="Фотографии товара">
   <div class="pg-stage">

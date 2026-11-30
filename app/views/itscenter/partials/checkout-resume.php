@@ -1,5 +1,7 @@
 <?php $checkoutResumeUser = (int)($_SESSION['user']['id'] ?? 0); ?>
+<?php if(($controller ?? '') !== 'Product'): ?>
 <link rel="stylesheet" href="/css/checkout-account.css?v=<?= (int)filemtime(WWW.'/css/checkout-account.css') ?>">
+<?php endif; ?>
 <div class="container checkout-resume-shell">
 <aside id="checkout-site-resume" class="checkout-reminder" aria-label="Незавершённое оформление" hidden
        data-draft-owner="<?= $checkoutResumeUser ? 'user-'.$checkoutResumeUser : 'guest' ?>"

@@ -160,11 +160,15 @@
 	<link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b">
 	<?php endif; ?>
 	<?php if (!empty($needFancybox)): ?>
+	<?php if($useProductCritical): ?><style><?= file_get_contents(WWW.'/css/fancybox-4.0.31.min.css') ?></style><?php else: ?>
 	<link rel="stylesheet" href="/css/fancybox-4.0.31.min.css?v=<?= (int)filemtime(WWW . '/css/fancybox-4.0.31.min.css') ?>"/>
+	<?php endif; ?>
 	<?php endif; ?>
 	<?php if($controller==='Product'): ?>
 	<?php foreach(['checkout-account','product-badges','product-fulfilment','product-gallery','stock-notify'] as $productStyle): if(is_file(WWW.'/css/'.$productStyle.'.css')): ?>
+	<?php if($useProductCritical): ?><style data-product-style="<?= $productStyle ?>"><?= file_get_contents(WWW.'/css/'.$productStyle.'.css') ?></style><?php else: ?>
 	<link rel="stylesheet" href="/css/<?= $productStyle ?>.css?v=<?= (int)filemtime(WWW.'/css/'.$productStyle.'.css') ?>">
+	<?php endif; ?>
 	<?php endif; endforeach; ?>
 	<?php endif; ?>
 	<meta name="geo.placename" content="ул. Комунальная, 26, стр. 2, Климовск, Московская область, Россия, 142184" />

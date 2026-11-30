@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="<?= PATH ?>/css/product-badges.css?v=<?= (int)filemtime(WWW . '/css/product-badges.css') ?>">
-<link rel="stylesheet" href="<?= PATH ?>/css/product-fulfilment.css?v=<?= (int)filemtime(WWW . '/css/product-fulfilment.css') ?>">
 <script defer src="/js/recently-viewed.js?v=<?= (int)filemtime(WWW . '/js/recently-viewed.js') ?>"></script>
 <?php use app\helpers\Img; ?>
 
