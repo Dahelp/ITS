@@ -99,6 +99,19 @@
 	(function(root){
 		root.classList.add('ui-early','facets-early');
 		if(/(?:^|;\s*)cookie_accepted=[^;]+/.test(document.cookie))root.classList.add('has-cookie-consent');
+		<?php if($controller==='Category'): ?>
+		// Keep the first action while ordered deferred scripts are still loading.
+		var ready=false, actions=new Set();
+		document.addEventListener('click',function(event){
+			if(ready||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+			var target=event.target.closest&&event.target.closest('#catalogToggle,[data-bs-toggle],[data-facets-open],.category-b2b__btn,.add-to-cart-link,.js-wishlist,.js-compare');
+			if(!target)return;
+			event.preventDefault();event.stopImmediatePropagation();actions.add(target);
+		},true);
+		document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){
+			ready=true;actions.forEach(function(target){if(target.isConnected)target.click();});actions.clear();
+		},0);},{once:true});
+		<?php endif; ?>
 		window.addEventListener('error',function(event){
 			var source=(event.target&&event.target.src)||event.filename||'';
 			if(source.indexOf('/js/catalog-facets.js')!==-1){
@@ -147,10 +160,14 @@
 
 	<?php
 	$productCritical = WWW.'/css/product.critical.css';
+	$categoryStyle = WWW.'/css/category.min.css';
+	$useCategoryStyle = $controller==='Category' && ($useCategoryStyle ?? \app\services\CategoryAssets::enabled());
 	$useProductCritical = $controller==='Product' && is_file($productCritical)
 		&& hash_file('sha256', WWW.'/css/site.bundle.min.css')==='facbfe5fd8c0a90d00aab2208776ca46aaf579dfe06cec566e625b279e05a4b3';
 	?>
-	<?php if($useProductCritical): ?>
+	<?php if($useCategoryStyle): ?>
+	<style id="category-css"><?= file_get_contents($categoryStyle) ?></style>
+	<?php elseif($useProductCritical): ?>
 	<style id="product-critical"><?= file_get_contents($productCritical) ?></style>
 	<link rel="stylesheet" media="print" onload="this.media='all'" data-product-css-href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>">
 	<noscript><link rel="stylesheet" href="/css/site.bundle.min.css?v=<?= (int)filemtime(WWW.'/css/site.bundle.min.css') ?>"></noscript>
@@ -162,7 +179,7 @@
 		body { --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 	</style>
 	<?php endif; ?>
-	<?php if($controller==='Category'): ?>
+	<?php if($controller==='Category' && !$useCategoryStyle): ?>
 	<link rel="stylesheet" href="/css/catalog-facets.css?v=<?= (int)filemtime(WWW.'/css/catalog-facets.css') ?>">
 	<link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b">
 	<?php endif; ?>
@@ -331,7 +348,7 @@
 
 <?php $curr = \ishop\App::$app->getProperty('currency'); ?>
 
-<script<?= $controller==='Product' ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
+<script<?= in_array($controller,['Product','Category'],true) ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
 <script defer src="/js/native-widgets.js?v=<?= (int)filemtime(WWW.'/js/native-widgets.js') ?>"></script>
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
 <?php if($controller==='Product'): ?>
@@ -343,6 +360,10 @@
     '/js/main.js?v='.(int)filemtime(WWW.'/js/main.js'),
 ], JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP) ?></script>
 <script defer src="/js/product-late-assets.js?v=<?= (int)filemtime(WWW.'/js/product-late-assets.js') ?>"></script>
+<?php elseif($controller==='Category'): ?>
+<script defer src="/js/jquery-1.11.0.min.js"></script>
+<script defer src="/js/bootstrap.bundle.min.js"></script>
+<script defer src="/js/typeahead.bundle.js"></script>
 <?php else: ?>
 <script src="/js/jquery-1.11.0.min.js"></script>
 <script src="/js/bootstrap.bundle.min.js"></script>
@@ -366,8 +387,8 @@ window.APP_PATH = window.APP_CONFIG.path;
 
 <?php require __DIR__ . '/../partials/catalog-menu-shell.php'; ?>
 <?php if($controller!=='Product'): ?>
-<script src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
-<script src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
+<script<?= $controller==='Category' ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
+<script<?= $controller==='Category' ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
 <?php endif; ?>
 
 </body>

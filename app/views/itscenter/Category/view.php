@@ -27,6 +27,11 @@ $categoryTopContent = !$isFilterLanding && !empty($category->top_content)
     ? trim((string)$category->top_content)
     : '';
 $filterBottomContent = $filterLanding['bottom_content'] ?? '';
+$useCategoryStyle = \app\services\CategoryAssets::enabled()
+    && \app\services\CategoryAssets::supportsContent(implode('\n', [
+        (string)($category->content ?? ''), (string)$categoryTopContent,
+        (string)$filterTopContent, (string)$filterBottomContent,
+    ]));
 
 $categoryImage = '';
 if (!empty($category->img)) {
@@ -172,7 +177,7 @@ $currValue = !empty($curr['value']) ? (float)$curr['value'] : 1.0;
       </div>
     <?php endif; ?>
 
-    <link rel="stylesheet" href="/css/catalog-facets.css?v=<?= (int)filemtime(WWW.'/css/catalog-facets.css') ?>">
+    <?php if(empty($useCategoryStyle)): ?><link rel="stylesheet" href="/css/catalog-facets.css?v=<?= (int)filemtime(WWW.'/css/catalog-facets.css') ?>"><?php endif; ?>
     <script src="/js/catalog-facets.js?v=<?= (int)filemtime(WWW.'/js/catalog-facets.js') ?>" defer></script>
     <?php $catalogDisplay = (new \app\services\CatalogDisplay(\R::getPDO()))->read((int)$category->id); ?>
     <div class="catalog-facet-layout" style="--catalog-columns: <?=$catalogDisplay['columns']?>">

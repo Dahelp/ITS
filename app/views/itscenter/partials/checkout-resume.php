@@ -1,5 +1,5 @@
 <?php $checkoutResumeUser = (int)($_SESSION['user']['id'] ?? 0); ?>
-<?php if(($controller ?? '') !== 'Product'): ?>
+<?php if(($controller ?? '') !== 'Product' && empty($useCategoryStyle)): ?>
 <link rel="stylesheet" href="/css/checkout-account.css?v=<?= (int)filemtime(WWW.'/css/checkout-account.css') ?>">
 <?php endif; ?>
 <div class="container checkout-resume-shell">

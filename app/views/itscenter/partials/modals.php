@@ -280,6 +280,6 @@ defined('WWW') or die('Access denied');
 
 <?php require __DIR__ . '/availability-modal.php'; ?>
 <?php if(($controller ?? '') !== 'Product'): ?>
-<link rel="stylesheet" href="<?= PATH ?>/css/stock-notify.css?v=<?= (int)filemtime(WWW . '/css/stock-notify.css') ?>">
+<?php if(empty($useCategoryStyle)): ?><link rel="stylesheet" href="<?= PATH ?>/css/stock-notify.css?v=<?= (int)filemtime(WWW . '/css/stock-notify.css') ?>"><?php endif; ?>
 <?php endif; ?>
 <script src="<?= PATH ?>/js/stock-notify.js?v=<?= (int)filemtime(WWW . '/js/stock-notify.js') ?>" defer></script>

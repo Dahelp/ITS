@@ -4,7 +4,7 @@ $selection=$unified?\app\services\CatalogSelection::categoryState($_GET):\app\se
 $owner=$unified?' form="catalog-facet-panel"':'';
 $listingUrl=strtok($_SERVER['REQUEST_URI'],'?');
 ?>
-<link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b">
+<?php if(empty($useCategoryStyle)): ?><link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b"><?php endif; ?>
 <<?=$unified?'div':'form'?> id="catalog-controls" class="catalog-controls" <?php if(!$unified): ?>method="get" action="<?=h($listingUrl)?>"<?php endif; ?> data-catalog-controls>
   <?php foreach($unified?[]:$_GET as$key=>$value): if(!preg_match('~^(category|filter|filter_[a-z0-9_]+)$~i',(string)$key)||(!is_scalar($value) && $key!=='filter'))continue;
     if($key==='filter') $value=implode(',',\app\services\CatalogFacets::ids($value)); ?>
