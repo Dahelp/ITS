@@ -12,5 +12,6 @@ publicCheck(PublicAssets::mode('<p class="">Текст</p>')==='subset','empty a
 $meta=json_decode(file_get_contents(WWW.'/css/public.min.json'),true);$class=$meta['excluded_classes'][0];
 publicCheck(PublicAssets::mode('<p class="'.$class.'">Текст</p>')==='fallback','unknown styled editor class retains full stylesheet');
 publicCheck(PublicAssets::mode('<p class="custom-unstyled-content">Текст</p>')==='subset','unknown unstyled class does not disable optimization');
+publicCheck(PublicAssets::mode('<div class="text"><div class="table-responsive"><table class="table"></table></div></div>')==='subset','calculator and responsive editor tables retain reduced CSS');
 publicCheck(str_contains(PublicAssets::css('<p class="'.$class.'">Текст</p>'),'.select2-container'),'full fallback retains excluded library rules');
 echo "Public assets: public scope, build fingerprints, editor fallback, dynamic FlexSlider and empty/unquoted classes OK\n";
