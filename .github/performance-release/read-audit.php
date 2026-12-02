@@ -34,6 +34,11 @@ foreach(array_unique(array_merge(glob($root.'/logs/*access*')?:[],glob(dirname($
  fclose($handle);break;
 }
 file_put_contents(__DIR__.'/reports/crawler-log-summary.json',json_encode($logs,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
+if (is_file($root.'/app/services/PageCacheTiming.php')) {
+ require_once $root.'/app/services/PageCacheTiming.php';
+ $timing=\app\services\PageCacheTiming::summarize($root.'/tmp/page-cache-timing',time());
+ file_put_contents(__DIR__.'/reports/page-cache-timing.json',json_encode($timing,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
+}
 $paths=['/category/shiny-dlya-vilochnyh-pogruzchikov','/category/shiny-dlya-vilochnyh-pogruzchikov/6.50-10','/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika','/category/industrialnye-shiny','/category/gruzovye-shiny'];
 foreach($paths as$i=>$url){
  $report=__DIR__.'/reports/profile-'.$i.'.json';

@@ -55,6 +55,10 @@ final class SessionPolicy
                 // Storage/revalidation is allowed. Shared HTML caching is stage 3.
                 header('Cache-Control: no-cache');
             }
+            if ($method === 'GET' && http_response_code() === 200) {
+                require_once __DIR__.'/PageCacheTiming.php';
+                PageCacheTiming::record($path, $method, $headers);
+            }
         });
     }
 }

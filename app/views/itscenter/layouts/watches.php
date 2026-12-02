@@ -10,6 +10,7 @@
 	$controller = $this->route['controller'] ?? '';
 	$action     = $this->route['action'] ?? '';
 	$usePublicAssets = \app\services\PublicAssets::applies($this->route);
+	$catalogFonts = in_array($controller, ['Category','Catalog'], true);
 
 	$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 	$isPaginationPage = $page > 1;
@@ -99,8 +100,9 @@
 	<?php endif; ?>
 	<?php if($usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
 	<?php if($controller!=='Product'): ?>
-	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-400.woff2' : '/fonts/Roboto/Roboto-Regular.woff2' ?>">
-	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-700.woff2' : '/fonts/Roboto/Roboto-Bold.woff2' ?>">
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= $catalogFonts || in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-400.woff2' : '/fonts/Roboto/Roboto-Regular.woff2' ?>">
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= $catalogFonts || in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-700.woff2' : '/fonts/Roboto/Roboto-Bold.woff2' ?>">
+	<?php if($catalogFonts): ?><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/site/roboto-public-500.woff2"><?php endif; ?>
 	<?php endif; ?>
 	<script id="early-ui">
 	(function(root){
@@ -138,8 +140,13 @@
 
 	<style>
 		/* Критические anti-FOUC стили до загрузки основных CSS */
-		html.ui-early:not(.has-cookie-consent) #cookie-bar.cookie-bar { display: flex !important; }
+		html.ui-early:not(.has-cookie-consent) #cookie-bar.cookie-bar:has(#accept-cookies) { display: flex !important; }
 		#cookie-bar.cookie-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+		@media(max-width:767px) {
+			.site-header--modern .header-search .header-search__form .tt-input,
+			.site-header--modern .header-search .header-search__form .tt-hint { height: 44px; }
+			.breadcrumb-blok .breadcrumb { font-family: Arial, sans-serif; }
+		}
 		@media(max-width:991.98px) {
 			html.facets-early .catalog-facets:not(.is-open) .catalog-facets__panel { display: none; }
 		}
@@ -191,6 +198,7 @@
 		body { --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 	</style>
 	<?php endif; ?>
+	<?php if($catalogFonts): ?><style id="catalog-roboto"><?= file_get_contents(WWW.'/css/public-roboto.css') ?></style><?php endif; ?>
 	<?php if($controller==='Category' && !$useCategoryStyle): ?>
 	<link rel="stylesheet" href="/css/catalog-facets.css?v=<?= (int)filemtime(WWW.'/css/catalog-facets.css') ?>">
 	<link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b">
