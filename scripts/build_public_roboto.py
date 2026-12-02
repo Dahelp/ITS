@@ -22,4 +22,6 @@ for name,weight in [('Regular',400),('Medium',500),('Bold',700),('Light',300)]:
 (root/'tmp/lcp-public/roboto-build.json').write_text(json.dumps(report,indent=2))
 print(report)
 font=TTFont(root/'public/adminlte/plugins/fontawesome-free/webfonts/fa-solid-900.woff2');options=subset.Options();worker=subset.Subsetter(options=options);worker.populate(unicodes=[0xf359,0xf35a]);worker.subset(font);font.flavor='woff2';font.save(root/'public/fonts/site/fa-public-arrows.woff2')
-with (root/'public/css/public-roboto.css').open('a') as f:f.write('@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/site/fa-public-arrows.woff2) format("woff2");unicode-range:U+F359-F35A}\n')
+with (root/'public/css/public-roboto.css').open('a') as f:
+    for family in ['Font Awesome 5 Free','Font Awesome 5 Pro']:
+        f.write('@font-face{font-family:"'+family+'";font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/site/fa-public-arrows.woff2) format("woff2");unicode-range:U+F359-F35A}\n')
