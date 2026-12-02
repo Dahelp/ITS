@@ -32,22 +32,14 @@
 
         <?php if (!empty($technics)): ?>
             <div class="row technics-grid g-4">
-                <?php foreach ($technics as $item): ?>
+                <?php $listingImageIndex=0; foreach ($technics as $item): $listingImageIndex++; ?>
                     <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
                         <a href="<?= PATH ?>/technics/<?= h($item['alias']) ?>"
                            title="<?= h($item['model']) ?>"
                            class="technics-card-link">
                             <div class="technics-card technics-card--model">
                                 <div class="technics-card__img">
-                                    <?php if (!empty($item['img'])): ?>
-                                        <img src="<?= PATH ?>/images/technics/mini/<?= h($item['img']) ?>"
-                                             alt="<?= h($item['model']) ?>"
-                                             title="<?= h($item['model']) ?>" width="250" height="187">
-                                    <?php else: ?>
-                                        <img src="<?= PATH ?>/images/no_image.jpg"
-                                             alt="<?= h($item['model']) ?>"
-                                             title="<?= h($item['model']) ?>" width="125" height="200">
-                                    <?php endif; ?>
+                                    <?= \app\services\PublicLcpImage::render(!empty($item['img']) ? '/images/technics/mini/'.(string)$item['img'] : '/images/no_image.jpg', (string)$item['model'], ['eager'=>$listingImageIndex<=4,'attrs'=>['title'=>(string)$item['model'],'fetchpriority'=>$listingImageIndex===1?'high':'auto']]) ?>
                                 </div>
                                 <div class="technics-card__body">
                                     <div class="technics-card__title"><?= h($item['model']) ?></div>

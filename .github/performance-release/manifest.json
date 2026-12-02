@@ -1,7 +1,42 @@
 {
-  "public/css/public-roboto.css": {
-    "before": "f5ba63289c77ded30032d16aee31a7a335c2e27ffaa8803331bba3972f3ce086",
-    "before_lf": "15b7335ce0b0a225a804b9a011180e09834e57a39f1c9ef06be58885b3750f6a",
-    "after": "979c401468eb934fef720f1fe403443cce37497501ba3bfc00888400f822b80c"
+  "app/services/PublicLcpImage.php": {
+    "before": null,
+    "before_lf": null,
+    "after": "6e36e3ce1c4b6a60f06f69e4374131dfa298db9ff5c0d1a820819be6dd118c98"
+  },
+  "app/views/itscenter/Cross/view.php": {
+    "before": "dfe0af8e895d85e053a543c370a9488a851acf1ff596ff7f0dfbf0ecebcb59c2",
+    "before_lf": "dfe0af8e895d85e053a543c370a9488a851acf1ff596ff7f0dfbf0ecebcb59c2",
+    "after": "c37201ccdfbf2abff064904ea9e399bdc485b2468120959d460e00b9769e8eb0"
+  },
+  "app/views/itscenter/Technics/index.php": {
+    "before": "58b0cf33f3953fadec293f596383c7b5875374bd6f20f1df3b8253c009707a43",
+    "before_lf": "58b0cf33f3953fadec293f596383c7b5875374bd6f20f1df3b8253c009707a43",
+    "after": "a8e4ccbde81356f0b55ad73e210a2d8307e163be2a9fc2686eee881129b9e3ef"
+  },
+  "app/views/itscenter/Technics/type.php": {
+    "before": "6053f1fdac1597bc222e5aa01585c5840bd3fc7b6355d148673cd0c9d8aeb7ee",
+    "before_lf": "6053f1fdac1597bc222e5aa01585c5840bd3fc7b6355d148673cd0c9d8aeb7ee",
+    "after": "cf869e2ec2e3a498d60003c9a4ec317b1d9d4343044962ce1b4c7bd649546652"
+  },
+  "app/views/itscenter/Technics/manufacturer.php": {
+    "before": "2feb3318377a612af84f5239649ac1b29facce3d54bba4561943c2120a8da52b",
+    "before_lf": "2feb3318377a612af84f5239649ac1b29facce3d54bba4561943c2120a8da52b",
+    "after": "b283c29285dbcd98e5ccecffb821fcc24efd55151b97d9b2ba2ff47af617dc36"
+  },
+  "app/views/itscenter/Technics/view.php": {
+    "before": "bcf30d1fdd34b5597d3a237e7e798be7bee5f8a5a6848a42fb9e01ed93f87f3e",
+    "before_lf": "bcf30d1fdd34b5597d3a237e7e798be7bee5f8a5a6848a42fb9e01ed93f87f3e",
+    "after": "29536dfa316f7b8716c59c7bb714450c57dc46ba828342ff8235de873498ab15"
+  },
+  "app/views/itscenter/layouts/watches.php": {
+    "before": "0527dac0ae0cf1ec142a02d156b2a2535db7af6abaff866bf3355bebcad4372d",
+    "before_lf": "0527dac0ae0cf1ec142a02d156b2a2535db7af6abaff866bf3355bebcad4372d",
+    "after": "ed9e87771738dc0bfee8b7b6a048bcebc5aebef6f367bd7fa5ee3be88d82d829"
+  },
+  "public/css/public.min.json": {
+    "before": "e5c047687cc339f8ab0fa9003540823a7ea241c9cddd5337d34d97e561760f44",
+    "before_lf": "e5c047687cc339f8ab0fa9003540823a7ea241c9cddd5337d34d97e561760f44",
+    "after": "fcc978d5df0ff2d05c77bae5eb07730237dd1ea9aa070f0c0e4b29724e760276"
   }
 }

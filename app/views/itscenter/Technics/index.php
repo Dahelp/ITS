@@ -41,16 +41,14 @@
         </div>
         <?php if (!empty($technics)): ?>
             <div class="row technics-grid g-4">
-                <?php foreach ($technics as $tech): ?>
+                <?php $listingImageIndex=0; foreach ($technics as $tech): $listingImageIndex++; ?>
                     <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
                         <a href="<?= PATH ?>/technics/type/<?= h($tech['alias']) ?>"
                            title="<?= h($tech['name']) ?>"
                            class="technics-card-link">
                             <div class="technics-card technics-card--type">
                                 <div class="technics-card__img">
-                                    <img src="<?= PATH ?>/images/technics_type/baseimg/<?= h($tech['img']) ?>"
-                                         alt="<?= h($tech['name']) ?>"
-                                         title="<?= h($tech['name']) ?>" width="600" height="450">
+                                    <?= \app\services\PublicLcpImage::render('/images/technics_type/baseimg/'.(string)$tech['img'], (string)$tech['name'], ['eager'=>$listingImageIndex<=4,'attrs'=>['title'=>(string)$tech['name'],'fetchpriority'=>$listingImageIndex===1?'high':'auto']]) ?>
                                 </div>
                                 <div class="technics-card__body">
                                     <div class="technics-card__title"><?= h($tech['name']) ?></div>

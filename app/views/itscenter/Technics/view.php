@@ -207,19 +207,8 @@ if (!empty($complete)) {
                             <section class="slider">
                                 <div class="flexslider product-flexslider-main technics-flexslider-main">
                                     <ul class="slides">
-                                        <?php if (!empty($technics->img)): ?>
-                                            <li>
-                                                <img itemprop="image" loading="eager" fetchpriority="high" decoding="async"
-                                                     src="<?= PATH ?>/images/technics/baseimg/<?= h($technics->img); ?>"
-                                                     alt="Шины на <?= $typeName ?> <?= $manufacturerName ?> <?= $technicsModel ?>" width="600" height="450">
-                                            </li>
-                                        <?php else: ?>
-                                            <li>
-                                                <img itemprop="image" loading="eager" fetchpriority="high" decoding="async"
-                                                     src="<?= PATH ?>/images/no_image.jpg"
-                                                     alt="Изображение отсутствует" width="125" height="200">
-                                            </li>
-                                        <?php endif; ?>
+                                        <?php $publicHeroPicture = \app\services\PublicLcpImage::render(!empty($technics->img) ? '/images/technics/baseimg/'.(string)$technics->img : '/images/no_image.jpg', !empty($technics->img) ? 'Шины на '.html_entity_decode($typeName.' '.$manufacturerName.' '.$technicsModel,ENT_QUOTES,'UTF-8') : 'Изображение отсутствует'); ?>
+                                        <li><?= $publicHeroPicture ?></li>
                                     </ul>
                                 </div>
                             </section>

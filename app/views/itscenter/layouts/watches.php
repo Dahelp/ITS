@@ -94,10 +94,8 @@
 	<?= $this->getMeta(); ?>
 	<?php if($controller==='Main'): ?>
 	<link rel="preload" as="image" type="image/avif" href="/images/home/lcp-9.avif" fetchpriority="high">
-	<?php elseif($controller==='Cross' && !empty($product->img)): ?>
-	<link rel="preload" as="image" href="<?= htmlspecialchars(PATH.'/images/product/baseimg/'.$product->img,ENT_QUOTES,'UTF-8') ?>" fetchpriority="high">
-	<?php elseif($controller==='Technics' && !empty($technics->img)): ?>
-	<link rel="preload" as="image" href="<?= htmlspecialchars(PATH.'/images/technics/baseimg/'.$technics->img,ENT_QUOTES,'UTF-8') ?>" fetchpriority="high">
+	<?php elseif(in_array($controller,['Cross','Technics'],true) && !empty($publicHeroPicture)): ?>
+	<?= \app\services\ProductImagePreload::render($publicHeroPicture) ?>
 	<?php endif; ?>
 	<?php if($usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
 	<?php if($controller!=='Product'): ?>

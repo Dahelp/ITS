@@ -121,20 +121,16 @@ if (property_exists($product, 'reserve')) {
 				<div class="product-sticky-wrap">
 					<div class="product-card product-gallery-card">
 					<section class="slider">
+						<?php $publicHeroPicture = \app\services\PublicLcpImage::render('/images/product/baseimg/'.(string)$product->img, (string)$crossTitle, ['class'=>'main-photo']); ?>
 						<?php if($gallery): ?>
 						<div id="slider" class="flexslider product-flexslider-main">
 							<ul class="slides">
 							<li>
-								<img itemprop="image"
-									class="main-photo" loading="eager" fetchpriority="high" decoding="async"
-									src="images/product/baseimg/<?=$product->img;?>"
-									alt="<?=$crossTitle;?>" width="600" height="600">
+								<?= $publicHeroPicture ?>
 							</li>
 							<?php foreach($gallery as $item): ?>
 								<li>
-								<img itemprop="image" loading="lazy" decoding="async"
-									src="images/product/gallery/<?=$item->img;?>"
-									alt="<?=$crossTitle;?>" width="600" height="450">
+								<?= \app\services\PublicLcpImage::render('/images/product/gallery/'.(string)$item->img, (string)$crossTitle, ['eager'=>false]) ?>
 								</li>
 							<?php endforeach; ?>
 							</ul>
@@ -143,15 +139,11 @@ if (property_exists($product, 'reserve')) {
 						<div id="carousel" class="flexslider product-flexslider-thumbs">
 							<ul class="slides">
 							<li>
-								<img itemprop="image" loading="lazy" decoding="async"
-									src="images/product/baseimg/<?=$product->img;?>"
-									alt="<?=$crossTitle;?>" width="600" height="600">
+								<?= \app\services\PublicLcpImage::render('/images/product/baseimg/'.(string)$product->img, (string)$crossTitle, ['eager'=>false]) ?>
 							</li>
 							<?php foreach($gallery as $item): ?>
 								<li>
-								<img itemprop="image" loading="lazy" decoding="async"
-									src="images/product/gallery/<?=$item->img;?>"
-									alt="<?=$crossTitle;?>" width="600" height="450">
+								<?= \app\services\PublicLcpImage::render('/images/product/gallery/'.(string)$item->img, (string)$crossTitle, ['eager'=>false]) ?>
 								</li>
 							<?php endforeach; ?>
 							</ul>
@@ -160,10 +152,7 @@ if (property_exists($product, 'reserve')) {
 						<div id="slider" class="flexslider product-flexslider-main">
 							<ul class="slides">
 							<li>
-								<img itemprop="image"
-									class="main-photo" loading="eager" fetchpriority="high" decoding="async"
-									src="<?= PATH ?>/images/product/baseimg/<?=$product->img;?>"
-									alt="<?=$crossTitle;?>" width="600" height="600">
+								<?= $publicHeroPicture ?>
 							</li>
 							</ul>
 						</div>

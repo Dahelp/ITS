@@ -25,16 +25,14 @@
 
         <?php if (!empty($manufacturers)): ?>
             <div class="row technics-grid g-4">
-                <?php foreach ($manufacturers as $item): ?>
+                <?php $listingImageIndex=0; foreach ($manufacturers as $item): $listingImageIndex++; ?>
                     <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
                         <a href="<?= PATH ?>/technics/<?= h($type['alias']) ?>/<?= h($item['alias']) ?>"
                            title="<?= h($item['name']) ?>"
                            class="technics-card-link">
                             <div class="technics-card technics-card--manufacturer">
                                 <div class="technics-card__img">
-                                    <img src="<?= PATH ?>/images/technics_manufacturer/baseimg/<?= h($item['img']) ?>"
-                                         alt="<?= h($item['name']) ?>"
-                                         title="<?= h($item['name']) ?>" width="600" height="480">
+                                    <?= \app\services\PublicLcpImage::render('/images/technics_manufacturer/baseimg/'.(string)$item['img'], (string)$item['name'], ['eager'=>$listingImageIndex<=4,'attrs'=>['title'=>(string)$item['name'],'fetchpriority'=>$listingImageIndex===1?'high':'auto']]) ?>
                                 </div>
                                 <div class="technics-card__body">
                                     <div class="technics-card__title"><?= h($item['name']) ?></div>
