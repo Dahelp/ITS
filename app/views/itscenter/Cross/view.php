@@ -126,13 +126,13 @@ if (property_exists($product, 'reserve')) {
 							<ul class="slides">
 							<li>
 								<img itemprop="image"
-									class="main-photo"
+									class="main-photo" loading="eager" fetchpriority="high" decoding="async"
 									src="images/product/baseimg/<?=$product->img;?>"
 									alt="<?=$crossTitle;?>" width="600" height="600">
 							</li>
 							<?php foreach($gallery as $item): ?>
 								<li>
-								<img itemprop="image"
+								<img itemprop="image" loading="lazy" decoding="async"
 									src="images/product/gallery/<?=$item->img;?>"
 									alt="<?=$crossTitle;?>" width="600" height="450">
 								</li>
@@ -143,13 +143,13 @@ if (property_exists($product, 'reserve')) {
 						<div id="carousel" class="flexslider product-flexslider-thumbs">
 							<ul class="slides">
 							<li>
-								<img itemprop="image"
+								<img itemprop="image" loading="lazy" decoding="async"
 									src="images/product/baseimg/<?=$product->img;?>"
 									alt="<?=$crossTitle;?>" width="600" height="600">
 							</li>
 							<?php foreach($gallery as $item): ?>
 								<li>
-								<img itemprop="image"
+								<img itemprop="image" loading="lazy" decoding="async"
 									src="images/product/gallery/<?=$item->img;?>"
 									alt="<?=$crossTitle;?>" width="600" height="450">
 								</li>
@@ -161,8 +161,8 @@ if (property_exists($product, 'reserve')) {
 							<ul class="slides">
 							<li>
 								<img itemprop="image"
-									class="main-photo"
-									src="https://its-center.ru/images/product/baseimg/<?=$product->img;?>"
+									class="main-photo" loading="eager" fetchpriority="high" decoding="async"
+									src="<?= PATH ?>/images/product/baseimg/<?=$product->img;?>"
 									alt="<?=$crossTitle;?>" width="600" height="600">
 							</li>
 							</ul>

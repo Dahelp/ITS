@@ -25,7 +25,19 @@
 .hp-tile__heading{display:flex;align-items:start;justify-content:space-between;gap:7px;padding:12px 15px 0;min-height:57px}
 .hp-tile h2{font-size:19px;font-weight:700;line-height:1.22;margin:0;letter-spacing:-.025em}
 .hp-arrow{font-size:23px;line-height:1;color:var(--hp-red);flex-shrink:0}
-.hp-machine,.hp-accessory__image{display:block;background-image:url('/images/home/template-art.webp');background-repeat:no-repeat;background-size:calc(1536 / var(--sw) * 100%) calc(1024 / var(--sh) * 100%);background-position:var(--sx) var(--sy)}
+.hp-machine,.hp-accessory__image{display:block;background-repeat:no-repeat;background-size:100% 100%;background-position:center}
+.hp-machine--9{background-image:url('/images/home/lcp-9.webp')}
+.hp-machine--18{background-image:url('/images/home/lcp-18.webp')}
+.hp-machine--21{background-image:url('/images/home/lcp-21.webp')}
+.hp-machine--20{background-image:url('/images/home/lcp-20.webp')}
+.hp-accessory__image--25{background-image:url('/images/home/lcp-accessory-25.webp')}
+.hp-accessory__image--4{background-image:url('/images/home/lcp-accessory-4.webp')}
+.hp-machine--9{background-image:image-set(url('/images/home/lcp-9.avif') type('image/avif'),url('/images/home/lcp-9.webp') type('image/webp'))}
+.hp-machine--18{background-image:image-set(url('/images/home/lcp-18.avif') type('image/avif'),url('/images/home/lcp-18.webp') type('image/webp'))}
+.hp-machine--21{background-image:image-set(url('/images/home/lcp-21.avif') type('image/avif'),url('/images/home/lcp-21.webp') type('image/webp'))}
+.hp-machine--20{background-image:image-set(url('/images/home/lcp-20.avif') type('image/avif'),url('/images/home/lcp-20.webp') type('image/webp'))}
+.hp-accessory__image--25{background-image:image-set(url('/images/home/lcp-accessory-25.avif') type('image/avif'),url('/images/home/lcp-accessory-25.webp') type('image/webp'))}
+.hp-accessory__image--4{background-image:image-set(url('/images/home/lcp-accessory-4.avif') type('image/avif'),url('/images/home/lcp-accessory-4.webp') type('image/webp'))}
 .hp-machine{width:100%;aspect-ratio:var(--sw)/var(--sh);margin-top:auto;--sh:230;--sy:51.6373%}
 .hp-machine--9{--sw:264;--sx:4.87421%}
 .hp-machine--18{--sw:258;--sx:26.6823%}

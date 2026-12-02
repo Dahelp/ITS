@@ -33,7 +33,7 @@
 				<p>Сотрудники компании знают о предлагаемых шинах и прочих товарах всё. Поэтому предоставят вам подробную информацию о любом интересующем товаре – от масляного фильтра и диска до шин на садовую тачку и цельнолитых шин на фронтальный погрузчик весом в полторы тонны. Вы купите то, что подходит на вашу технику.</p>
 			</div>
 			<div class="col-md-3 ocomp_img">
-				<img class="hp-company-illustration" src="images/home/company-mascot-seated.webp" width="600" height="900" alt="Официальный сайт компании ИТС-ЦЕНТР" title="Официальный сайт компании ИТС-ЦЕНТР">
+				<img loading="lazy" decoding="async" class="hp-company-illustration" src="images/home/company-mascot-seated.webp" width="600" height="900" alt="Официальный сайт компании ИТС-ЦЕНТР" title="Официальный сайт компании ИТС-ЦЕНТР">
 			</div>
 		</div>
 	</div>
@@ -106,7 +106,7 @@
 				<div class="cont_ht">
 					<a class="cont_blok_img" href="articles/<?=$articl["alias"]?>">
 						<span class="cont_badge">Статья</span>
-						<img src="images/contents/baseimg/<?=$articl["img"]?>" alt="<?=$articl["name"]?>" title="<?=$articl["name"]?>" width="818" height="460">
+						<img loading="lazy" decoding="async" src="images/contents/baseimg/<?=$articl["img"]?>" alt="<?=$articl["name"]?>" title="<?=$articl["name"]?>" width="818" height="460">
 					</a>
 
 					<div class="cont_info">

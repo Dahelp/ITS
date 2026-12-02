@@ -45,7 +45,7 @@ $industrialCards = [9 => ['Для минипогрузчиков', 'skid-steer.w
         <?php foreach ($homeCatalog[2]['patterns'] ?? [] as $pattern): ?>
         <a class="hp-tile hp-tile--atv" href="<?= PATH ?>/category/atv/<?= $escape($pattern['alias']) ?>">
           <div class="hp-tile__heading"><div><h2><?= $escape($pattern['value']) ?></h2><span class="hp-tile__count"><?= $escape($countLabel($pattern['total'])) ?></span></div><span class="hp-arrow" aria-hidden="true">→</span></div>
-          <span class="hp-tile__visual"><svg class="hp-tile__image hp-tire-studio" viewBox="<?= $escape($pattern['image_viewbox']) ?>" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Шина ATV <?= $escape($pattern['value']) ?>"><image href="<?= PATH ?><?= $escape($pattern['image_url']) ?>" width="800" height="800"/></svg></span>
+          <span class="hp-tile__visual"><svg class="hp-tile__image hp-tire-studio" viewBox="<?= $escape($pattern['image_viewbox']) ?>" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Шина ATV <?= $escape($pattern['value']) ?>"><image data-hp-src="<?= PATH ?><?= $escape($pattern['image_url']) ?>" width="800" height="800"/></svg></span>
         </a>
         <?php endforeach; ?>
       </div>

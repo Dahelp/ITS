@@ -1,7 +1,147 @@
 {
-  "vendor/ishop/core/Router.php": {
-    "before": "7d62fcd54db90ede10b5ac0d696177f6ee412190d9bcef609b684c880cfa46b2",
-    "before_lf": "7d62fcd54db90ede10b5ac0d696177f6ee412190d9bcef609b684c880cfa46b2",
-    "after": "b79105ec844fa8402ee20874847062c087f43af5e45c740034436b1d4126d204"
+  "public/css/home.css": {
+    "before": "9f89c5b4067bca47c1f8e498e7b808fa5d762a321c7cfab2cbf34cffde9547aa",
+    "before_lf": "9f89c5b4067bca47c1f8e498e7b808fa5d762a321c7cfab2cbf34cffde9547aa",
+    "after": "7258c7d79f7b194026b44933c3b3a11a4e36d0fdaa3a03caac77027996bdb153"
+  },
+  "public/js/home.js": {
+    "before": "864ad32f266be71a4713a2c1bb16bdc6d0b726aa2170ef55992aee57a1d36a66",
+    "before_lf": "2755c783ebc5c84a534d2cae0cb698db26f0cb0870a3975d28e939cf3320c4af",
+    "after": "ef3598bac4568b348bde6e1d443debca77e6082e0ce87696bf14eba3a9567f46"
+  },
+  "app/views/itscenter/Main/catalog.php": {
+    "before": "d8d2eae9eac2e63fc1db39a979e581f8a366b33e9d9b58fe013794de56a73307",
+    "before_lf": "d8d2eae9eac2e63fc1db39a979e581f8a366b33e9d9b58fe013794de56a73307",
+    "after": "beb44ec2542d60a0eb8618b95d015137fe64bb95f57377d4a0b4f63405438387"
+  },
+  "app/views/itscenter/Main/index.php": {
+    "before": "cb0c20bb8c369965ba6658617da7eb8151ac689e8b34d2929c804d49c920202a",
+    "before_lf": "cb0c20bb8c369965ba6658617da7eb8151ac689e8b34d2929c804d49c920202a",
+    "after": "a3465409cbaffad25ffc5048e3c6bc7068f6b55442a45182878fdbbc06d13649"
+  },
+  "app/views/itscenter/Cross/view.php": {
+    "before": "66fe2daa08cc526143adf4af2503bfc034c374594888312a39695f5a01760cc6",
+    "before_lf": "66fe2daa08cc526143adf4af2503bfc034c374594888312a39695f5a01760cc6",
+    "after": "dfe0af8e895d85e053a543c370a9488a851acf1ff596ff7f0dfbf0ecebcb59c2"
+  },
+  "app/views/itscenter/Technics/view.php": {
+    "before": "10d141d4f9dfa1c73482080ddb4e7cf1ddcbd08bc4b4597fe816a81de30058f1",
+    "before_lf": "10d141d4f9dfa1c73482080ddb4e7cf1ddcbd08bc4b4597fe816a81de30058f1",
+    "after": "bcf30d1fdd34b5597d3a237e7e798be7bee5f8a5a6848a42fb9e01ed93f87f3e"
+  },
+  "app/views/itscenter/partials/b2b-block.php": {
+    "before": "8605b2041c2b0578f74f3cdbda7f9b66295f051b033961ea7199ba15a38e56d4",
+    "before_lf": "8605b2041c2b0578f74f3cdbda7f9b66295f051b033961ea7199ba15a38e56d4",
+    "after": "065f2097b4b48414113a1f195a5b519a5d702909eb3597e1efa17479082093e2"
+  },
+  "app/views/itscenter/partials/decide-block.php": {
+    "before": "d660033535539cb220d34deee1b0f4bc3012450386ee004fc7cd1cb068253323",
+    "before_lf": "d660033535539cb220d34deee1b0f4bc3012450386ee004fc7cd1cb068253323",
+    "after": "4d5638c52923d1057600d116264037a06a64602591cf7dfdf11f4901c8d1a92d"
+  },
+  "app/views/itscenter/layouts/watches.php": {
+    "before": "9a5292e72f0683a1033137641e61b55b3fbb31e497481b3103ee5aea24aee8d5",
+    "before_lf": "9a5292e72f0683a1033137641e61b55b3fbb31e497481b3103ee5aea24aee8d5",
+    "after": "0527dac0ae0cf1ec142a02d156b2a2535db7af6abaff866bf3355bebcad4372d"
+  },
+  "public/css/public.min.css": {
+    "before": "b7cd51bc988aeeaccc3acdd4d8e644948a2e0f6fdc9e6fe44a533ee8e76eb5ef",
+    "before_lf": "b7cd51bc988aeeaccc3acdd4d8e644948a2e0f6fdc9e6fe44a533ee8e76eb5ef",
+    "after": "b7cd51bc988aeeaccc3acdd4d8e644948a2e0f6fdc9e6fe44a533ee8e76eb5ef"
+  },
+  "public/css/public.min.json": {
+    "before": "f3050a4f9a886dc641184b5e36f7385d7190914107d207c36275ce755362491f",
+    "before_lf": "f3050a4f9a886dc641184b5e36f7385d7190914107d207c36275ce755362491f",
+    "after": "e5c047687cc339f8ab0fa9003540823a7ea241c9cddd5337d34d97e561760f44"
+  },
+  "public/css/public-roboto.css": {
+    "before": null,
+    "before_lf": null,
+    "after": "f5ba63289c77ded30032d16aee31a7a335c2e27ffaa8803331bba3972f3ce086"
+  },
+  "public/fonts/site/roboto-public-300.woff2": {
+    "before": null,
+    "before_lf": null,
+    "after": "b188392acd06b4986f6c7ec2e620b5f4d059ea7fffecdbf821b03552323a3f5c"
+  },
+  "public/fonts/site/roboto-public-400.woff2": {
+    "before": null,
+    "before_lf": null,
+    "after": "26cae61f05cfa338db27fb9bf164796c36a2e865b970f18460e2d7ed08dc878f"
+  },
+  "public/fonts/site/roboto-public-500.woff2": {
+    "before": null,
+    "before_lf": null,
+    "after": "16d724f96bc95cddd212d766a4f63f43c5921df2c6c143190df5fd2faeea9577"
+  },
+  "public/fonts/site/roboto-public-700.woff2": {
+    "before": null,
+    "before_lf": null,
+    "after": "13d9daae4f70096430afa66d82821f78e2b63c9e41bd56be8eb307512e4c4d23"
+  },
+  "public/fonts/site/fa-public-arrows.woff2": {
+    "before": null,
+    "before_lf": null,
+    "after": "4e55229e9c2d029d8cb95a1ddd26e21cdd5885507a9bb7dc14bfd66b309fc824"
+  },
+  "public/images/home/lcp-9.avif": {
+    "before": null,
+    "before_lf": null,
+    "after": "cb916bf0a98092d02f3b63913bb072705ece47af33867e1028ae549862c5f81c"
+  },
+  "public/images/home/lcp-9.webp": {
+    "before": null,
+    "before_lf": null,
+    "after": "d34fa6487e11824c0ff760a95501e23a34f58b32a29388ef9febfffaad2cdcba"
+  },
+  "public/images/home/lcp-18.avif": {
+    "before": null,
+    "before_lf": null,
+    "after": "b6371f345bcbb9692a01f57cf0ab22463ec0e57a43805073a8e9ca2e13a09b73"
+  },
+  "public/images/home/lcp-18.webp": {
+    "before": null,
+    "before_lf": null,
+    "after": "ee2d7808e08f32bf9bf6cbe39e473c0636ef8b7f8d3e974ad9f36d0a94ade38c"
+  },
+  "public/images/home/lcp-20.avif": {
+    "before": null,
+    "before_lf": null,
+    "after": "d62eb1a479b76888e29808e4c3dabca4853ada29c1638a0bd440d9c801854474"
+  },
+  "public/images/home/lcp-20.webp": {
+    "before": null,
+    "before_lf": null,
+    "after": "b58c185cbf4be3e015dea244f4c1e7fb4366403c9cb36c6cfb5cfcd584c21807"
+  },
+  "public/images/home/lcp-21.avif": {
+    "before": null,
+    "before_lf": null,
+    "after": "2099994273a923e65ef725fbd7eafc2064ad5f9101260479998d015adfac5c15"
+  },
+  "public/images/home/lcp-21.webp": {
+    "before": null,
+    "before_lf": null,
+    "after": "4b2e3441f57d1fb040fcaa7c6f272e3a0b16e60fa0b9139e77c95bca2a6798c4"
+  },
+  "public/images/home/lcp-accessory-25.avif": {
+    "before": null,
+    "before_lf": null,
+    "after": "f7c0574019ecb5ab8a1daa6af51ba8cf3a9a13858456cc7c1babb338b594c43e"
+  },
+  "public/images/home/lcp-accessory-25.webp": {
+    "before": null,
+    "before_lf": null,
+    "after": "5a4c7d5184d5949e102265ee9ce78258cd1dfe9f12c1ddfec63cbf660fafae65"
+  },
+  "public/images/home/lcp-accessory-4.avif": {
+    "before": null,
+    "before_lf": null,
+    "after": "b84347d8e801ba4f935cc96cab447b5257e5159323d3f8bbe3f5873ec3a44224"
+  },
+  "public/images/home/lcp-accessory-4.webp": {
+    "before": null,
+    "before_lf": null,
+    "after": "bf9b7d4a21ca574684a8f63acb2ddd88931037dd52a00e1a19324c2e8baff967"
   }
 }

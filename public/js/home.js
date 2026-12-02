@@ -14,6 +14,10 @@
       });
       root.querySelectorAll('[data-hp-panel]').forEach(function(panel){
         panel.hidden = panel.getAttribute('data-hp-panel') !== active;
+        if (!panel.hidden) panel.querySelectorAll('[data-hp-src]').forEach(function(image){
+          image.setAttribute('href', image.getAttribute('data-hp-src'));
+          image.removeAttribute('data-hp-src');
+        });
       });
       sectionLinks.forEach(function(sectionLink){
       sectionLink.href = active === 'atv' ? '/category/atv' : '/category/industrialnye-shiny';

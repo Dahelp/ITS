@@ -209,13 +209,13 @@ if (!empty($complete)) {
                                     <ul class="slides">
                                         <?php if (!empty($technics->img)): ?>
                                             <li>
-                                                <img itemprop="image"
+                                                <img itemprop="image" loading="eager" fetchpriority="high" decoding="async"
                                                      src="<?= PATH ?>/images/technics/baseimg/<?= h($technics->img); ?>"
                                                      alt="Шины на <?= $typeName ?> <?= $manufacturerName ?> <?= $technicsModel ?>" width="600" height="450">
                                             </li>
                                         <?php else: ?>
                                             <li>
-                                                <img itemprop="image"
+                                                <img itemprop="image" loading="eager" fetchpriority="high" decoding="async"
                                                      src="<?= PATH ?>/images/no_image.jpg"
                                                      alt="Изображение отсутствует" width="125" height="200">
                                             </li>

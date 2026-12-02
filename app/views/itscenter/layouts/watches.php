@@ -92,10 +92,17 @@
 	<link rel="shortcut icon" href="/images/favicon.svg" type="image/svg+xml" />
 
 	<?= $this->getMeta(); ?>
+	<?php if($controller==='Main'): ?>
+	<link rel="preload" as="image" type="image/avif" href="/images/home/lcp-9.avif" fetchpriority="high">
+	<?php elseif($controller==='Cross' && !empty($product->img)): ?>
+	<link rel="preload" as="image" href="<?= htmlspecialchars(PATH.'/images/product/baseimg/'.$product->img,ENT_QUOTES,'UTF-8') ?>" fetchpriority="high">
+	<?php elseif($controller==='Technics' && !empty($technics->img)): ?>
+	<link rel="preload" as="image" href="<?= htmlspecialchars(PATH.'/images/technics/baseimg/'.$technics->img,ENT_QUOTES,'UTF-8') ?>" fetchpriority="high">
+	<?php endif; ?>
 	<?php if($usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
 	<?php if($controller!=='Product'): ?>
-	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Regular.woff2">
-	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Bold.woff2">
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-400.woff2' : '/fonts/Roboto/Roboto-Regular.woff2' ?>">
+	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-700.woff2' : '/fonts/Roboto/Roboto-Bold.woff2' ?>">
 	<?php endif; ?>
 	<script id="early-ui">
 	(function(root){
@@ -169,6 +176,9 @@
 	?>
 	<?php if($usePublicAssets): ?>
 	<style id="public-css" data-public-css="<?= \app\services\PublicAssets::mode($content ?? '') ?>"><?= \app\services\PublicAssets::css($content ?? '') ?></style>
+	<?php if(in_array($controller,['Main','Cross','Technics'],true)): ?><style id="public-roboto"><?= file_get_contents(WWW.'/css/public-roboto.css') ?>
+	.product-flexslider-main>.slides>li:first-child{display:block}
+	</style><?php endif; ?>
 	<?php elseif($useCategoryStyle): ?>
 	<style id="category-css"><?= file_get_contents($categoryStyle) ?></style>
 	<?php elseif($useProductCritical): ?>
