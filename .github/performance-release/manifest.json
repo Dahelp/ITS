@@ -1,7 +1,7 @@
 {
-  "config/routes.php": {
-    "before": "fafc4407c96e1204df7d5b670b70a9b8ec4131ff6cd717f3f375dcdd2df46489",
-    "before_lf": "fafc4407c96e1204df7d5b670b70a9b8ec4131ff6cd717f3f375dcdd2df46489",
-    "after": "b6c3499cea27c430caf853ec6ffcbf9cf18f1e05889a391e239ae52511e804e6"
+  "vendor/ishop/core/Router.php": {
+    "before": "7d62fcd54db90ede10b5ac0d696177f6ee412190d9bcef609b684c880cfa46b2",
+    "before_lf": "7d62fcd54db90ede10b5ac0d696177f6ee412190d9bcef609b684c880cfa46b2",
+    "after": "b79105ec844fa8402ee20874847062c087f43af5e45c740034436b1d4126d204"
   }
 }

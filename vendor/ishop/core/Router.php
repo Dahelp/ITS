@@ -42,6 +42,12 @@ class Router{
 
     public static function matchRoute($url){
         $url = (string)($url ?? '');
+        // Apache decodes UTF-8 while rewriting the path into QUERY_STRING.
+        // Restore only non-ASCII bytes for Cross aliases; keep separators,
+        // query handling and the existing strict route patterns unchanged.
+        if (preg_match('~^cross/(?:diski/)?[^/]+/?$~D', $url) && mb_check_encoding($url, 'UTF-8')) {
+            $url = preg_replace_callback('~[\x80-\xFF]+~', static fn($m) => strtolower(rawurlencode($m[0])), $url);
+        }
 
         foreach(self::$routes as $pattern => $route){
             if (preg_match("#{$pattern}#i", $url, $matches)) {
