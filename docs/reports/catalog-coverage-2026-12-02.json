@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-02T08:24:09.590Z",
+  "sitemap_total": 9155,
+  "groups": {
+    "category": {
+      "count": 36,
+      "status_200": 36,
+      "p95_ttfb_s": 0.30586659999999394,
+      "max_ttfb_s": 0.4225065000000031,
+      "sets_cookie": 0,
+      "no_store": 0,
+      "blocking_resources": 0,
+      "repeat_checked": 36,
+      "repeat_hit": 36
+    },
+    "landing": {
+      "count": 417,
+      "status_200": 417,
+      "p95_ttfb_s": 0.4125213000000003,
+      "max_ttfb_s": 0.5939863999999944,
+      "sets_cookie": 0,
+      "no_store": 0,
+      "blocking_resources": 0,
+      "repeat_checked": 417,
+      "repeat_hit": 417
+    },
+    "pagination": {
+      "count": 104,
+      "status_200": 104,
+      "p95_ttfb_s": 0.33828369999999996,
+      "max_ttfb_s": 0.40576709999999727,
+      "sets_cookie": 0,
+      "no_store": 0,
+      "blocking_resources": 0,
+      "repeat_checked": 104,
+      "repeat_hit": 104
+    },
+    "catalog": {
+      "count": 4,
+      "status_200": 4,
+      "p95_ttfb_s": 0.2656753999999928,
+      "max_ttfb_s": 0.2656753999999928,
+      "sets_cookie": 0,
+      "no_store": 0,
+      "blocking_resources": 0,
+      "repeat_checked": 4,
+      "repeat_hit": 4
+    },
+    "product": {
+      "count": 1162,
+      "status_200": 1162,
+      "p95_ttfb_s": 0.28438070000000154,
+      "max_ttfb_s": 0.8862914000000018,
+      "sets_cookie": 0,
+      "no_store": 0,
+      "blocking_resources": 0,
+      "repeat_checked": 0,
+      "repeat_hit": 0
+    }
+  },
+  "all_categories": {
+    "count": 561,
+    "status_200": 561,
+    "p95_ttfb_s": 0.4036347999999998,
+    "max_ttfb_s": 0.5939863999999944,
+    "sets_cookie": 0,
+    "no_store": 0,
+    "blocking_resources": 0,
+    "repeat_checked": 561,
+    "repeat_hit": 561
+  },
+  "all_products": {
+    "count": 1162,
+    "status_200": 1162,
+    "p95_ttfb_s": 0.28438070000000154,
+    "max_ttfb_s": 0.8862914000000018,
+    "sets_cookie": 0,
+    "no_store": 0,
+    "blocking_resources": 0,
+    "repeat_checked": 0,
+    "repeat_hit": 0
+  },
+  "product_critical": 1162,
+  "all_listing_optimized": 561,
+  "repeat_p95_ttfb_s": 0.03919090000000142,
+  "other_sitemap_urls": 7537
+}
