@@ -36,17 +36,20 @@ R::$stock = 12;
 R::$reserve = 4;
 $_SESSION = ['cart' => ['1' => $row]];
 $cart->setQuantity('1', 12);
-expectQuantity(8, $_SESSION['cart']['1']['qty'], 'reserved stock excluded');
+expectQuantity(12, $_SESSION['cart']['1']['qty'], 'quantity is already free stock; reserve is not deducted twice');
 $_SESSION['cart']['s7_1'] = $row + ['set' => '7'];
 $cart->setQuantity('1', 12);
-expectQuantity(6, $_SESSION['cart']['1']['qty'], 'stock shared with set component');
+expectQuantity(10, $_SESSION['cart']['1']['qty'], 'free stock shared with set component');
 $_SESSION = ['cart' => ['1' => array_merge($row, ['qty' => 12])]];
+R::$stock = 8;
 expectQuantity(true, $cart->reconcileAvailability(), 'stale basket adjusted');
-expectQuantity(8, $_SESSION['cart']['1']['qty'], 'stale basket respects reserve');
+expectQuantity(8, $_SESSION['cart']['1']['qty'], 'stale basket respects current free stock');
 R::$reserve = 12;
+R::$stock = 0;
 $cart->setQuantity('1', 1);
-expectQuantity(false, isset($_SESSION['cart']['1']), 'fully reserved row removed');
+expectQuantity(false, isset($_SESSION['cart']['1']), 'zero free stock removes row');
 R::$reserve = 0;
+R::$stock = 12;
 $_SESSION = ['cart' => [
     's7_1' => $row + ['set' => '7', 'base_price' => 100, 'price_complete' => 100, 'price_discount' => 10],
     's7_2' => array_merge($row, ['product_id' => 2, 'set' => '7', 'base_price' => 100, 'price_complete' => 100, 'price_discount' => 10]),
@@ -62,6 +65,7 @@ $token = $_SESSION['cart.undo']['token'];
 $cart->deleteItem('1');
 $_SESSION['cart']['2'] = array_merge($row, ['product_id' => 2, 'qty' => 1]);
 R::$reserve = 8;
+R::$stock = 4;
 expectQuantity(false, $cart->restoreRemoved('wrong'), 'undo token required');
 expectQuantity(true, $cart->restoreRemoved($token), 'undo restores available row');
 expectQuantity(4, $_SESSION['cart']['1']['qty'], 'undo rechecks free stock');

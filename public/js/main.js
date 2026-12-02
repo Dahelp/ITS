@@ -1536,7 +1536,8 @@ document.addEventListener('click', function(e){
     initCheckoutSteps();
     initCartCheckoutDock();
     initMobileCartAccess();
-    if ($('.product-card, .product-order-actions').length && !$('#cartTableWrap').length) {
+    if (window.APP_CONFIG && window.APP_CONFIG.hasSession === true &&
+        $('.product-card, .product-order-actions').length && !$('#cartTableWrap').length) {
       requestCart('/cart/show', { ctx:'product', silent:true });
     }
 

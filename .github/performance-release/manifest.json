@@ -1,22 +1,22 @@
 {
-  "app/widgets/product/Product.php": {
-    "before": "a5b56f8e3a8ec7010f3d8038f4ad5ddf3b5d5ee6336b67eb2e1337fe3397f916",
-    "before_lf": "a5b56f8e3a8ec7010f3d8038f4ad5ddf3b5d5ee6336b67eb2e1337fe3397f916",
-    "after": "599c9b40846284048d6dc00498e5e95bcd5d07c5470026ab7e33a777ad256784"
+  "public/js/main.js": {
+    "before": "a46d9f5192d0b650337a768a8e4ede2d7888aec4c88e0eeb0f92c12bede3f4d5",
+    "before_lf": "a46d9f5192d0b650337a768a8e4ede2d7888aec4c88e0eeb0f92c12bede3f4d5",
+    "after": "8401e3bd8a84ebc80f4f5188ec8885616cf9875509941246d3f910d3d314bf4a"
   },
-  "app/widgets/product/product_tpl.php": {
-    "before": "8704669131767b5f8e64d17607f0aae71efd4ed65a64c81f3f99d10d05a7971b",
-    "before_lf": "a0bfdc7f4094beaacea2da4e44f4768bc4896cca4cfef0893d5e2feb09ab7ecc",
-    "after": "b6a0dfbacf5fdbabb2c1c303cdcf8a55cf1de936b1dcebf0e630cd176b019927"
+  "app/services/SessionPolicy.php": {
+    "before": "f8c7764b4c189274e035672b52b842841cda0c630b93e6432cfe34e402fa1473",
+    "before_lf": "f8c7764b4c189274e035672b52b842841cda0c630b93e6432cfe34e402fa1473",
+    "after": "1430953dec4a8955b01179d1dc4acac2d8f24d0ac746139a9844795a4e05aa6a"
   },
-  "app/services/CatalogFacets.php": {
-    "before": "31ec579be9545485ef6c2bfa88c08ad961979b1b676025109278438b20455a14",
-    "before_lf": "31ec579be9545485ef6c2bfa88c08ad961979b1b676025109278438b20455a14",
-    "after": "a8c9acb435dc0869c32ccae8caa741ccdd948c20d0bbb7d3524ebbc51bf85d28"
+  "app/controllers/CartController.php": {
+    "before": "af0dfbabb36ab286742881c0680ba6b429a3a1f238c7a9fa466f68c09c0b2ca6",
+    "before_lf": "af0dfbabb36ab286742881c0680ba6b429a3a1f238c7a9fa466f68c09c0b2ca6",
+    "after": "49470532d0b2d801409ea030c7ded5ba152d7db7d377d10013785bb3d7784ff8"
   },
-  "app/services/CatalogFacetBridge.php": {
-    "before": "c1ed96b8c7e024da470ee50d5636c44c116d8b624a38b031625f2c1f6dcd7fd3",
-    "before_lf": "c1ed96b8c7e024da470ee50d5636c44c116d8b624a38b031625f2c1f6dcd7fd3",
-    "after": "aa93fad7313bec3be3560fb37529de9b5f066c65453fa5b85dec5abdf32d5d38"
+  "app/views/itscenter/layouts/watches.php": {
+    "before": "937f864f36adb8fb43873bf6189963b9fe18c17131e3da00e3829b212993f223",
+    "before_lf": "937f864f36adb8fb43873bf6189963b9fe18c17131e3da00e3829b212993f223",
+    "after": "e3081a266fc1b6243db3d903ccfda6290d2f0fa6eaab965fe5f06c5ea145497a"
   }
 }

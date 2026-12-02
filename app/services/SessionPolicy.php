@@ -11,11 +11,22 @@ final class SessionPolicy
 
     public static function needsSession(string $path, string $method, array $cookies, array $query): bool
     {
+        if (self::isStatelessCartRead($path, $method, $cookies, $query)) return false;
         // /session endpoints validate the request before opening a session.
         return self::isPrivatePath($path)
             || !in_array($method, ['GET', 'HEAD'], true)
             || (isset($cookies[session_name()]) && is_string($cookies[session_name()]) && $cookies[session_name()] !== '')
             || (($query['lead_form'] ?? null) === '1');
+    }
+
+    /** A read of an empty guest cart must not create persistent visitor state. */
+    public static function isStatelessCartRead(string $path, string $method, array $cookies, array $query): bool
+    {
+        return $path === '/cart/show'
+            && in_array($method, ['GET', 'HEAD'], true)
+            && (!isset($cookies[session_name()]) || $cookies[session_name()] === '')
+            && session_id() === '' && session_status() !== PHP_SESSION_ACTIVE
+            && ($query['lead_form'] ?? null) !== '1';
     }
 
     public static function register(string $path, string $method): void

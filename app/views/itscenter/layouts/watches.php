@@ -354,6 +354,7 @@
 <?php endif; ?>
 <script>
 window.APP_CONFIG = {
+    hasSession: <?= session_id() !== '' ? 'true' : 'false' ?>,
     path: '<?= PATH ?>',
     course: <?= (float)$curr['value'] ?>,
     symboleLeft: '<?= addslashes($curr['symbol_left']) ?>',

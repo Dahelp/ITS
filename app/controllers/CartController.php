@@ -247,6 +247,13 @@ class CartController extends AppController {
 
     public function showAction(): void
     {
+        if (method_exists(\app\services\SessionPolicy::class, 'isStatelessCartRead') && \app\services\SessionPolicy::isStatelessCartRead(
+            '/cart/show', $_SERVER['REQUEST_METHOD'] ?? 'GET', $_COOKIE, $_GET
+        )) {
+            if (!$this->isAjax()) $this->redirectCartView(302);
+            $this->loadView('cart_state');
+            return;
+        }
         $this->sessOpenRW();
 
         if (!$this->isAjax()) {

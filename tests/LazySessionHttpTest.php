@@ -49,6 +49,12 @@ try {
     check($r['status'] === 200 && empty($r['headers']['set-cookie']),'HEAD stays session-free');
     $r = request('/category/shiny');
     check($r['status'] === 301 && empty($r['headers']['set-cookie']),'public category redirect stays session-free');
+    $r=request('/cart/show?ctx=product&silent=true','GET',[],['X-Requested-With: XMLHttpRequest'],true);
+    check($r['status']===200&&empty($r['headers']['set-cookie']),'legacy automatic cart read does not create guest session');
+    check(str_contains($r['body'],'cart-state-qty">0<'),'guest cart preserves empty fragment contract');
+    privateResponse($r);
+    $r=request('/catalog/shiny','GET',[],[],true);
+    check(empty($r['headers']['set-cookie'])&&!str_contains(implode(',',$r['headers']['cache-control']??[]),'no-store'),'guest stays publicly cacheable after cart read');
     foreach ([['GET',[],[],405],['POST',['scope'=>'callback'],[],403],
         ['POST',['scope'=>'callback'],['X-Requested-With: XMLHttpRequest','Origin: https://foreign.example'],403],
         ['POST',['scope'=>'bad'],['X-Requested-With: XMLHttpRequest'],400],

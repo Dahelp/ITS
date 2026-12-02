@@ -15,6 +15,13 @@ check(SessionPolicy::needsSession('/product/test','POST',[],[]),'POST starts sta
 check(SessionPolicy::needsSession('/category/test','GET',[session_name()=>'existing'],[]),'existing visitor');
 check(!SessionPolicy::needsSession('/category/test','GET',[session_name()=>['bad']],[]),'malformed session cookie');
 check(SessionPolicy::needsSession('/category/test','GET',[],['lead_form'=>'1']),'explicit no-JS preparation');
+check(!SessionPolicy::needsSession('/cart/show','GET',[],['ctx'=>'product','silent'=>'true']),'guest cart read remains stateless');
+check(!SessionPolicy::needsSession('/cart/show','HEAD',[],[]),'guest cart HEAD remains stateless');
+check(SessionPolicy::needsSession('/cart/show','GET',[session_name()=>'existing'],[]),'existing cart session is resumed');
+check(SessionPolicy::needsSession('/cart/show','GET',[session_name()=>'0'],[]),'nonempty session ID is never mistaken for a clean guest');
+check(SessionPolicy::needsSession('/cart/show','POST',[],[]),'POST remains stateful');
+check(SessionPolicy::needsSession('/cart/show','GET',[],['lead_form'=>'1']),'explicit preparation still starts session');
+check(SessionPolicy::needsSession('/cart/add','GET',[],[]),'adding to guest cart starts session');
 $_SERVER['REQUEST_URI']='/catalog/shiny?utm_source=test'; $_GET=['catalog/shiny'=>''];
 $field=LeadForm::tokenField('callback');
 check(session_status()===PHP_SESSION_NONE && str_contains($field,'value=""'),'public render remains session-free');
