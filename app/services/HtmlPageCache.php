@@ -143,35 +143,38 @@ final class HtmlPageCache
             $newline = strpos($raw,"\n"); if ($newline===false || $newline>8192) return null;
             $meta = json_decode(substr($raw,0,$newline),true);
             if (!is_array($meta) || ($meta['generation']??'')!==$generation || ($meta['expires']??0)<=($this->clock)() || !is_array($meta['headers']??null)) return null;
-            $html = @gzdecode(substr($raw,$newline+1),self::MAX_HTML);
-            if (!is_string($html) || hash('sha256',$html)!==($meta['hash']??'')) return null;
-            return ['html'=>$html,'headers'=>$meta['headers'],'age'=>max(0,($this->clock)()-$meta['created'])];
         } finally { flock($guard,LOCK_UN); fclose($guard); }
+        // The atomic file snapshot and generation were checked under the guard.
+        // CPU work must not serialize unrelated readers or exclude real writers.
+        $html = @gzdecode(substr($raw,$newline+1),self::MAX_HTML);
+        if (!is_string($html) || hash('sha256',$html)!==($meta['hash']??'')) return null;
+        return ['html'=>$html,'headers'=>$meta['headers'],'age'=>max(0,($this->clock)()-$meta['created'])];
     }
     public function write(string $key, string $generation, string $html, array $headers): bool
     {
         if (!$this->ready() || !preg_match('/^[a-f0-9]{64}$/D',$key) || strlen($html)>self::MAX_HTML) return false;
+        $allowed=[];
+        foreach ($headers as $line) {
+            if (preg_match('~^(?:set-cookie|location|content-encoding|content-disposition|refresh):|^cache-control:.*(?:private|no-store)~i',$line)) return false;
+            if (stripos($line,'Content-Type:')===0 && !preg_match('~^content-type:\s*text/html(?:;|$)~i',$line)) return false;
+            if (stripos($line,'Vary:')===0 && !preg_match('~^vary:\s*accept-encoding\s*$~i',$line)) return false;
+            if (preg_match('~^(?:content-type|x-robots-tag|content-language|link|content-security-policy|referrer-policy|x-content-type-options):~i',$line) && !preg_match('/[\r\n]/',$line)) $allowed[]=$line;
+        }
+        if (preg_match('~name=["\x27](?:lead_token|login_csrf)["\x27][^>]*value=["\x27][a-f0-9]{32,}["\x27]~i',$html)
+            || preg_match('~data-favorites-token=["\x27][^"\x27]+["\x27]~i',$html)) return false;
+        if (!preg_match('~<!doctype html~i',$html) || stripos($html,'</html>')===false || preg_match('~(?:Fatal error|Warning|Notice):~',$html)) return false;
+        $now=($this->clock)();
+        $expires=min($now+$this->ttl,strtotime('tomorrow',$now),$this->notAfter??PHP_INT_MAX);
+        if($expires<=$now)return false;
+        $meta=['generation'=>$generation,'created'=>$now,'expires'=>$expires,'headers'=>$allowed,'hash'=>hash('sha256',$html)];
+        $compressed=gzencode($html,3); if ($compressed===false) return false;
+        $json=json_encode($meta,JSON_UNESCAPED_SLASHES);if ($json===false) return false;
+        $data=$json."\n".$compressed;
+        if (strlen($data)>self::SHARD_BYTES) return false;
+        // Compress/validate before locking; reject if a mutation happened meanwhile.
         $guard=$this->guard(); if (!$guard) return false;
         try {
-            if ($this->generation()!==$generation) return false;
-            $allowed=[];
-            foreach ($headers as $line) {
-                if (preg_match('~^(?:set-cookie|location|content-encoding|content-disposition|refresh):|^cache-control:.*(?:private|no-store)~i',$line)) return false;
-                if (stripos($line,'Content-Type:')===0 && !preg_match('~^content-type:\s*text/html(?:;|$)~i',$line)) return false;
-                if (stripos($line,'Vary:')===0 && !preg_match('~^vary:\s*accept-encoding\s*$~i',$line)) return false;
-                if (preg_match('~^(?:content-type|x-robots-tag|content-language|link|content-security-policy|referrer-policy|x-content-type-options):~i',$line) && !preg_match('/[\r\n]/',$line)) $allowed[]=$line;
-            }
-            if (preg_match('~name=["\x27](?:lead_token|login_csrf)["\x27][^>]*value=["\x27][a-f0-9]{32,}["\x27]~i',$html)
-                || preg_match('~data-favorites-token=["\x27][^"\x27]+["\x27]~i',$html)) return false;
-            if (!preg_match('~<!doctype html~i',$html) || stripos($html,'</html>')===false || preg_match('~(?:Fatal error|Warning|Notice):~',$html)) return false;
-            $now=($this->clock)();
-            $expires=min($now+$this->ttl,strtotime('tomorrow',$now),$this->notAfter??PHP_INT_MAX);
-            if($expires<=$now)return false;
-            $meta=['generation'=>$generation,'created'=>$now,'expires'=>$expires,'headers'=>$allowed,'hash'=>hash('sha256',$html)];
-            $compressed=gzencode($html,3); if ($compressed===false) return false;
-            $json=json_encode($meta,JSON_UNESCAPED_SLASHES);if ($json===false) return false;
-            $data=$json."\n".$compressed;
-            if (strlen($data)>self::SHARD_BYTES) return false;
+            if ($this->generation()!==$generation || $expires<=($this->clock)()) return false;
             $file=$this->entry($key);$shard=dirname($file);
             if (!is_dir($shard) && !@mkdir($shard,0700,true) && !is_dir($shard)) return false;
             $files=glob($shard.'/*.htmlcache')?:[];$bytes=0;$times=[];
