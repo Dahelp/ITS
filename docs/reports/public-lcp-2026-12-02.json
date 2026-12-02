@@ -1,0 +1,1196 @@
+{
+  "at": "2026-12-02T10:38:20.843Z",
+  "method": "Lighthouse mobile CLI; default simulated throttling; three sequential fresh-browser runs per primary URL; lab results, not field CrUX",
+  "lighthouse": "13.6.0",
+  "settings": {
+    "output": [
+      "json"
+    ],
+    "maxWaitForFcp": 30000,
+    "maxWaitForLoad": 45000,
+    "pauseAfterFcpMs": 1000,
+    "pauseAfterLoadMs": 1000,
+    "networkQuietThresholdMs": 1000,
+    "cpuQuietThresholdMs": 1000,
+    "formFactor": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+    "auditMode": false,
+    "gatherMode": false,
+    "clearStorageTypes": [
+      "file_systems",
+      "shader_cache",
+      "service_workers",
+      "cache_storage"
+    ],
+    "disableStorageReset": false,
+    "debugNavigation": false,
+    "channel": "cli",
+    "usePassiveGathering": false,
+    "disableFullPageScreenshot": false,
+    "skipAboutBlank": false,
+    "blankPage": "about:blank",
+    "ignoreStatusCode": false,
+    "locale": "en-US",
+    "blockedUrlPatterns": null,
+    "additionalTraceCategories": null,
+    "extraHeaders": null,
+    "precomputedLanternData": null,
+    "onlyAudits": null,
+    "onlyCategories": [
+      "performance"
+    ],
+    "skipAudits": null
+  },
+  "metrics": {
+    "home": {
+      "median_lcp_ms": 1997.097,
+      "min_lcp_ms": 1909.978,
+      "max_lcp_ms": 2138.2309999999998,
+      "max_cls": 0.006207592317357297,
+      "scores": [
+        0.96,
+        0.97,
+        0.96
+      ]
+    },
+    "cross": {
+      "median_lcp_ms": 2000.212,
+      "min_lcp_ms": 1993.397,
+      "max_lcp_ms": 2041.99,
+      "max_cls": 0.0003178685360731682,
+      "scores": [
+        0.98,
+        0.99,
+        0.98
+      ]
+    },
+    "technics": {
+      "median_lcp_ms": 2097.1625,
+      "min_lcp_ms": 2065.5879999999997,
+      "max_lcp_ms": 2160.8355,
+      "max_cls": 0.0062219852467653245,
+      "scores": [
+        0.94,
+        0.97,
+        0.93
+      ]
+    }
+  },
+  "samples": [
+    {
+      "name": "home",
+      "run": 0,
+      "url": "https://its-center.ru/",
+      "lcp_ms": 2138.2309999999998,
+      "cls": 0.006207592317357297,
+      "score": 0.96,
+      "bytes": 799542,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 124.42500012207032
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 11.497999877929688
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 21.49
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 163.526
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-4-SPAN",
+            "path": "1,HTML,1,BODY,5,DIV,4,SECTION,0,DIV,3,DIV,0,DIV,0,A,1,SPAN,0,SPAN",
+            "selector": "div.hp-grid > a.hp-tile > span.hp-tile__visual > span.hp-machine",
+            "boundingRect": {
+              "top": 654,
+              "bottom": 807,
+              "left": 27,
+              "right": 199,
+              "width": 172,
+              "height": 152
+            },
+            "snippet": "<span class=\"hp-machine hp-machine--9\" role=\"img\" aria-label=\"Для минипогрузчиков\">",
+            "nodeLabel": "Для минипогрузчиков"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cross",
+      "run": 0,
+      "url": "https://its-center.ru/cross/2998229",
+      "lcp_ms": 1993.397,
+      "cls": 0.0001767193385907728,
+      "score": 0.98,
+      "bytes": 402248,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 129.302
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 33.158
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 27.87
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 152.484
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,4,SPAN,6,DIV,0,DIV,2,SECTION,0,DIV,1,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flex-viewport > ul.slides > li.flex-active-slide > img.main-photo",
+            "boundingRect": {
+              "top": 550,
+              "bottom": 894,
+              "left": 34,
+              "right": 378,
+              "width": 344,
+              "height": 344
+            },
+            "snippet": "<img itemprop=\"image\" class=\"main-photo\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/product/baseimg/9e8a862e044f32ba6ffeac9fb3d51…\" alt=\"Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR\" width=\"600\" height=\"600\" draggable=\"false\">",
+            "nodeLabel": "Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR"
+          }
+        ]
+      }
+    },
+    {
+      "name": "technics",
+      "run": 0,
+      "url": "https://its-center.ru/technics/mini-pogruzchik-bobcat-s130",
+      "lcp_ms": 2065.5879999999997,
+      "cls": 0.0002242729211329476,
+      "score": 0.94,
+      "bytes": 476750,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 123.547
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 9.82
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 27.204
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 261.194
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,9,DIV,0,DIV,0,SECTION,0,DIV,0,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flexslider > ul.slides > li > img",
+            "boundingRect": {
+              "top": 564,
+              "bottom": 819,
+              "left": 36,
+              "right": 376,
+              "width": 340,
+              "height": 255
+            },
+            "snippet": "<img itemprop=\"image\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/technics/baseimg/44be42954b20d45269232bc55ec9…\" alt=\"Шины на Мини-погрузчик Bobcat S130\" width=\"600\" height=\"450\">",
+            "nodeLabel": "Шины на Мини-погрузчик Bobcat S130"
+          }
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "run": 1,
+      "url": "https://its-center.ru/",
+      "lcp_ms": 1909.978,
+      "cls": 0.0061288682483102135,
+      "score": 0.97,
+      "bytes": 799542,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 108.54599987792969
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 26.147000122070313
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 21.468
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 158.097
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-SPAN",
+            "path": "1,HTML,1,BODY,5,DIV,4,SECTION,0,DIV,3,DIV,0,DIV,0,A,1,SPAN,0,SPAN",
+            "selector": "div.hp-grid > a.hp-tile > span.hp-tile__visual > span.hp-machine",
+            "boundingRect": {
+              "top": 654,
+              "bottom": 807,
+              "left": 27,
+              "right": 199,
+              "width": 172,
+              "height": 152
+            },
+            "snippet": "<span class=\"hp-machine hp-machine--9\" role=\"img\" aria-label=\"Для минипогрузчиков\">",
+            "nodeLabel": "Для минипогрузчиков"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cross",
+      "run": 1,
+      "url": "https://its-center.ru/cross/2998229",
+      "lcp_ms": 2000.212,
+      "cls": 0.0003178685360731682,
+      "score": 0.99,
+      "bytes": 402249,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 125.751
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 10.811
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 25.364
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 157.049
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,4,SPAN,6,DIV,0,DIV,2,SECTION,0,DIV,1,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flex-viewport > ul.slides > li.flex-active-slide > img.main-photo",
+            "boundingRect": {
+              "top": 550,
+              "bottom": 894,
+              "left": 34,
+              "right": 378,
+              "width": 344,
+              "height": 344
+            },
+            "snippet": "<img itemprop=\"image\" class=\"main-photo\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/product/baseimg/9e8a862e044f32ba6ffeac9fb3d51…\" alt=\"Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR\" width=\"600\" height=\"600\" draggable=\"false\">",
+            "nodeLabel": "Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR"
+          }
+        ]
+      }
+    },
+    {
+      "name": "technics",
+      "run": 1,
+      "url": "https://its-center.ru/technics/mini-pogruzchik-bobcat-s130",
+      "lcp_ms": 2160.8355,
+      "cls": 0.0062219852467653245,
+      "score": 0.97,
+      "bytes": 476751,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 113.035
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 10.264
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 27.652
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 130.6
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,9,DIV,0,DIV,0,SECTION,0,DIV,0,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flexslider > ul.slides > li > img",
+            "boundingRect": {
+              "top": 564,
+              "bottom": 819,
+              "left": 36,
+              "right": 376,
+              "width": 340,
+              "height": 255
+            },
+            "snippet": "<img itemprop=\"image\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/technics/baseimg/44be42954b20d45269232bc55ec9…\" alt=\"Шины на Мини-погрузчик Bobcat S130\" width=\"600\" height=\"450\">",
+            "nodeLabel": "Шины на Мини-погрузчик Bobcat S130"
+          }
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "run": 2,
+      "url": "https://its-center.ru/",
+      "lcp_ms": 1997.097,
+      "cls": 0.006207592317357297,
+      "score": 0.96,
+      "bytes": 799543,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 125.46
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 10.778
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 22.145
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 154.046
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-SPAN",
+            "path": "1,HTML,1,BODY,5,DIV,4,SECTION,0,DIV,3,DIV,0,DIV,0,A,1,SPAN,0,SPAN",
+            "selector": "div.hp-grid > a.hp-tile > span.hp-tile__visual > span.hp-machine",
+            "boundingRect": {
+              "top": 654,
+              "bottom": 807,
+              "left": 27,
+              "right": 199,
+              "width": 172,
+              "height": 152
+            },
+            "snippet": "<span class=\"hp-machine hp-machine--9\" role=\"img\" aria-label=\"Для минипогрузчиков\">",
+            "nodeLabel": "Для минипогрузчиков"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cross",
+      "run": 2,
+      "url": "https://its-center.ru/cross/2998229",
+      "lcp_ms": 2041.99,
+      "cls": 0.0001767193385907728,
+      "score": 0.98,
+      "bytes": 402248,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 201.344
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 24.979
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 25.484
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 139.05
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,4,SPAN,6,DIV,0,DIV,2,SECTION,0,DIV,1,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flex-viewport > ul.slides > li.flex-active-slide > img.main-photo",
+            "boundingRect": {
+              "top": 550,
+              "bottom": 894,
+              "left": 34,
+              "right": 378,
+              "width": 344,
+              "height": 344
+            },
+            "snippet": "<img itemprop=\"image\" class=\"main-photo\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/product/baseimg/9e8a862e044f32ba6ffeac9fb3d51…\" alt=\"Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR\" width=\"600\" height=\"600\" draggable=\"false\">",
+            "nodeLabel": "Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR"
+          }
+        ]
+      }
+    },
+    {
+      "name": "technics",
+      "run": 2,
+      "url": "https://its-center.ru/technics/mini-pogruzchik-bobcat-s130",
+      "lcp_ms": 2097.1625,
+      "cls": 0.0001046998757412163,
+      "score": 0.93,
+      "bytes": 476750,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 125.99399987792968
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 30.12800012207031
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 25.986
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 267.057
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,9,DIV,0,DIV,0,SECTION,0,DIV,0,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flexslider > ul.slides > li > img",
+            "boundingRect": {
+              "top": 564,
+              "bottom": 819,
+              "left": 36,
+              "right": 376,
+              "width": 340,
+              "height": 255
+            },
+            "snippet": "<img itemprop=\"image\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/technics/baseimg/44be42954b20d45269232bc55ec9…\" alt=\"Шины на Мини-погрузчик Bobcat S130\" width=\"600\" height=\"450\">",
+            "nodeLabel": "Шины на Мини-погрузчик Bobcat S130"
+          }
+        ]
+      }
+    }
+  ],
+  "additional_samples": [
+    {
+      "name": "cross-wheel",
+      "run": 0,
+      "url": "https://its-center.ru/cross/diski/441081048071",
+      "lcp_ms": 2013.0259999999998,
+      "cls": 0.006223834706419004,
+      "score": 0.98,
+      "bytes": 449540,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 119.747
+              },
+              {
+                "subpart": "resourceLoadDelay",
+                "label": "Resource load delay",
+                "duration": 15.32
+              },
+              {
+                "subpart": "resourceLoadDuration",
+                "label": "Resource load duration",
+                "duration": 21.075
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 131.887
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,5,DIV,4,SPAN,6,DIV,0,DIV,2,SECTION,0,DIV,1,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,UL,0,LI,0,IMG",
+            "selector": "div.flex-viewport > ul.slides > li.flex-active-slide > img.main-photo",
+            "boundingRect": {
+              "top": 554,
+              "bottom": 898,
+              "left": 34,
+              "right": 378,
+              "width": 344,
+              "height": 344
+            },
+            "snippet": "<img itemprop=\"image\" class=\"main-photo\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"https://its-center.ru/images/product/baseimg/9434a783c3ea02571bc7e8ad451a1…\" alt=\"Диск — аналог OEM 441081048071 TOYOTA\" width=\"600\" height=\"600\" draggable=\"false\">",
+            "nodeLabel": "Диск — аналог OEM 441081048071 TOYOTA"
+          }
+        ]
+      }
+    },
+    {
+      "name": "technics-index",
+      "run": 0,
+      "url": "https://its-center.ru/technics",
+      "lcp_ms": 1362.8775,
+      "cls": 0.00033565170291181,
+      "score": 0.99,
+      "bytes": 689991,
+      "lcp": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 243.631
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 150.426
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "1,HTML,1,BODY,5,DIV,7,DIV,0,DIV,1,DIV,1,P",
+            "selector": "div.single > div.container > div.technics-description > p",
+            "boundingRect": {
+              "top": 581,
+              "bottom": 739,
+              "left": 12,
+              "right": 400,
+              "width": 388,
+              "height": 158
+            },
+            "snippet": "<p>",
+            "nodeLabel": "На этой странице вы можете подобрать шины, диски, камеры, ободные ленты и фильт…"
+          }
+        ]
+      }
+    }
+  ],
+  "cache": [
+    {
+      "route": "/",
+      "samples": [
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.11282659999999999,
+          "public_fonts": true
+        },
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.033022199999999995,
+          "public_fonts": true
+        }
+      ]
+    },
+    {
+      "route": "/cross/2998229",
+      "samples": [
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.0356901,
+          "public_fonts": true
+        },
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.030500400000000014,
+          "public_fonts": true
+        }
+      ]
+    },
+    {
+      "route": "/cross/diski/441081048071",
+      "samples": [
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.03777199999999999,
+          "public_fonts": true
+        },
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.035211400000000025,
+          "public_fonts": true
+        }
+      ]
+    },
+    {
+      "route": "/technics/mini-pogruzchik-bobcat-s130",
+      "samples": [
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.035818300000000025,
+          "public_fonts": true
+        },
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.03545410000000004,
+          "public_fonts": true
+        }
+      ]
+    },
+    {
+      "route": "/technics",
+      "samples": [
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.03259099999999995,
+          "public_fonts": true
+        },
+        {
+          "status": 200,
+          "cache": "HIT",
+          "control": "no-cache, max-age=0",
+          "sets_cookie": false,
+          "public_css_mode": "subset",
+          "ttfb_s": 0.03306029999999999,
+          "public_fonts": true
+        }
+      ]
+    }
+  ],
+  "local": {
+    "functional_pages": 140,
+    "local_missing_pages": 2,
+    "new_lcp_cases": 8,
+    "widgets": "calculator, gallery, own isolated cart and session privacy passed",
+    "lighthouse": [
+      {
+        "name": "home",
+        "run": 0,
+        "url": "http://localhost:8134/",
+        "lcp_ms": 4116.3550000000005,
+        "cls": 0.007048474112772518,
+        "score": 0.84,
+        "bytes": 739394,
+        "lcp": {
+          "type": "list",
+          "items": [
+            {
+              "type": "table",
+              "headings": [
+                {
+                  "key": "label",
+                  "valueType": "text",
+                  "label": "Subpart"
+                },
+                {
+                  "key": "duration",
+                  "valueType": "ms",
+                  "label": "Duration"
+                }
+              ],
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "label": "Time to first byte",
+                  "duration": 44.34799987792969
+                },
+                {
+                  "subpart": "resourceLoadDelay",
+                  "label": "Resource load delay",
+                  "duration": 16.121000122070313
+                },
+                {
+                  "subpart": "resourceLoadDuration",
+                  "label": "Resource load duration",
+                  "duration": 7.573
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "label": "Element render delay",
+                  "duration": 184.905
+                }
+              ]
+            },
+            {
+              "type": "node",
+              "lhId": "page-0-SPAN",
+              "path": "1,HTML,1,BODY,5,DIV,4,SECTION,0,DIV,3,DIV,0,DIV,0,A,1,SPAN,0,SPAN",
+              "selector": "div.hp-grid > a.hp-tile > span.hp-tile__visual > span.hp-machine",
+              "boundingRect": {
+                "top": 654,
+                "bottom": 807,
+                "left": 27,
+                "right": 199,
+                "width": 172,
+                "height": 152
+              },
+              "snippet": "<span class=\"hp-machine hp-machine--9\" role=\"img\" aria-label=\"Для минипогрузчиков\">",
+              "nodeLabel": "Для минипогрузчиков"
+            }
+          ]
+        }
+      },
+      {
+        "name": "cross",
+        "run": 0,
+        "url": "http://localhost:8134/cross/2998229",
+        "lcp_ms": 3162.6679999999997,
+        "cls": 0.007048474112772518,
+        "score": 0.92,
+        "bytes": 549160,
+        "lcp": {
+          "type": "list",
+          "items": [
+            {
+              "type": "table",
+              "headings": [
+                {
+                  "key": "label",
+                  "valueType": "text",
+                  "label": "Subpart"
+                },
+                {
+                  "key": "duration",
+                  "valueType": "ms",
+                  "label": "Duration"
+                }
+              ],
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "label": "Time to first byte",
+                  "duration": 39.862
+                },
+                {
+                  "subpart": "resourceLoadDelay",
+                  "label": "Resource load delay",
+                  "duration": 25.584
+                },
+                {
+                  "subpart": "resourceLoadDuration",
+                  "label": "Resource load duration",
+                  "duration": 7.862
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "label": "Element render delay",
+                  "duration": 138.967
+                }
+              ]
+            },
+            {
+              "type": "node",
+              "lhId": "page-0-IMG",
+              "path": "1,HTML,1,BODY,5,DIV,4,SPAN,6,DIV,0,DIV,2,SECTION,0,DIV,1,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,DIV,0,UL,0,LI,0,IMG",
+              "selector": "div.flex-viewport > ul.slides > li.flex-active-slide > img.main-photo",
+              "boundingRect": {
+                "top": 550,
+                "bottom": 894,
+                "left": 34,
+                "right": 378,
+                "width": 344,
+                "height": 344
+              },
+              "snippet": "<img itemprop=\"image\" class=\"main-photo\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"http://localhost:8134/images/product/baseimg/9e8a862e044f32ba6ffeac9fb3d51…\" alt=\"Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR\" width=\"600\" height=\"600\" draggable=\"false\">",
+              "nodeLabel": "Фильтр топливный EK-1094 EKKA — аналог фильтра 299-8229xx CATERPILLAR"
+            }
+          ]
+        }
+      },
+      {
+        "name": "technics",
+        "run": 0,
+        "url": "http://localhost:8134/technics/mini-pogruzchik-bobcat-s130",
+        "lcp_ms": 3244.9590000000007,
+        "cls": 0.007048474112772518,
+        "score": 0.91,
+        "bytes": 486310,
+        "lcp": {
+          "type": "list",
+          "items": [
+            {
+              "type": "table",
+              "headings": [
+                {
+                  "key": "label",
+                  "valueType": "text",
+                  "label": "Subpart"
+                },
+                {
+                  "key": "duration",
+                  "valueType": "ms",
+                  "label": "Duration"
+                }
+              ],
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "label": "Time to first byte",
+                  "duration": 62.984
+                },
+                {
+                  "subpart": "resourceLoadDelay",
+                  "label": "Resource load delay",
+                  "duration": 11.637
+                },
+                {
+                  "subpart": "resourceLoadDuration",
+                  "label": "Resource load duration",
+                  "duration": 7.053
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "label": "Element render delay",
+                  "duration": 157.912
+                }
+              ]
+            },
+            {
+              "type": "node",
+              "lhId": "page-0-IMG",
+              "path": "1,HTML,1,BODY,5,DIV,9,DIV,0,DIV,0,SECTION,0,DIV,0,ASIDE,0,DIV,0,DIV,0,SECTION,0,DIV,0,UL,0,LI,0,IMG",
+              "selector": "div.flexslider > ul.slides > li > img",
+              "boundingRect": {
+                "top": 564,
+                "bottom": 819,
+                "left": 36,
+                "right": 376,
+                "width": 340,
+                "height": 255
+              },
+              "snippet": "<img itemprop=\"image\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"http://localhost:8134/images/technics/baseimg/44be42954b20d45269232bc55ec9…\" alt=\"Шины на Мини-погрузчик Bobcat S130\" width=\"600\" height=\"450\">",
+              "nodeLabel": "Шины на Мини-погрузчик Bobcat S130"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "production": {
+    "new_lcp_cases": 8,
+    "widgets": "passed",
+    "cache_isolation": "passed",
+    "seo_crawl": "passed",
+    "deployments": [
+      46861690594,
+      46862191764
+    ],
+    "commits": [
+      "0c4a28fc3e0eadf96c322457bf4e17e0fbd913bd",
+      "44033de277cb5dc76bcbd06270acf92f6da418d2"
+    ]
+  },
+  "font_build": [
+    {
+      "weight": 400,
+      "before": 63496,
+      "after": 33700,
+      "glyphs": 367,
+      "outlines_and_widths_verified": true
+    },
+    {
+      "weight": 500,
+      "before": 64324,
+      "after": 34456,
+      "glyphs": 367,
+      "outlines_and_widths_verified": true
+    },
+    {
+      "weight": 700,
+      "before": 63636,
+      "after": 34036,
+      "glyphs": 367,
+      "outlines_and_widths_verified": true
+    },
+    {
+      "weight": 300,
+      "before": 62884,
+      "after": 33748,
+      "glyphs": 367,
+      "outlines_and_widths_verified": true
+    }
+  ]
+}
