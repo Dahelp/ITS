@@ -1,0 +1,38 @@
+{
+  "method": "Lighthouse mobile CLI, simulated throttling; one sample per type; not field CrUX",
+  "samples": [
+    {
+      "url": "https://its-center.ru/",
+      "lcp_ms": 4822.5095,
+      "cls": 0.006157005556032793,
+      "score": 0.8,
+      "render_blocking_ms": 0,
+      "unused_css_bytes": 23122
+    },
+    {
+      "url": "https://its-center.ru/cross/2998229",
+      "lcp_ms": 2978.3959999999997,
+      "cls": 0.00635941777559247,
+      "score": 0.94,
+      "render_blocking_ms": 0,
+      "unused_css_bytes": 28241
+    },
+    {
+      "url": "https://its-center.ru/technics/mini-pogruzchik-bobcat-s130",
+      "lcp_ms": 2784.129,
+      "cls": 0,
+      "score": 0.94,
+      "render_blocking_ms": 0,
+      "unused_css_bytes": 28331
+    },
+    {
+      "url": "https://its-center.ru/articles/shinnyy-kalkulyator-na-sayte-its-centr",
+      "lcp_ms": 2985.311,
+      "cls": 0.01776356416767363,
+      "score": 0.94,
+      "render_blocking_ms": 0,
+      "unused_css_bytes": 30677,
+      "final_css_recheck": true
+    }
+  ]
+}

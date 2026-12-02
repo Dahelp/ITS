@@ -1,0 +1,260 @@
+{
+  "at": "2026-12-02T10:04:45.234Z",
+  "method": "GET, 3 workers, keepalive, no cookies; repeat every successful response; latest targeted recheck overlays original records",
+  "original_count": 7537,
+  "original": {
+    "total": 7537,
+    "statuses": {
+      "200": 7536,
+      "301": 1
+    },
+    "p95_ttfb_s": 0.12065020000003278,
+    "p95_repeat_ttfb_s": 0.043225499999942255,
+    "repeat_hits": 7536,
+    "repeat_count": 7536,
+    "blocking": 0,
+    "sets_cookie": 0,
+    "private_200": 0,
+    "css_modes": {
+      "subset": 7536
+    }
+  },
+  "all": {
+    "total": 7548,
+    "statuses": {
+      "200": 7547,
+      "301": 1
+    },
+    "p95_ttfb_s": 0.12073339999991003,
+    "p95_repeat_ttfb_s": 0.04322360000001208,
+    "repeat_hits": 7547,
+    "repeat_count": 7547,
+    "blocking": 0,
+    "sets_cookie": 0,
+    "private_200": 0,
+    "css_modes": {
+      "subset": 7547
+    }
+  },
+  "groups": {
+    "Home": {
+      "total": 1,
+      "statuses": {
+        "200": 1
+      },
+      "p95_ttfb_s": 0.11893279999999999,
+      "p95_repeat_ttfb_s": 0.03484119999999999,
+      "repeat_hits": 1,
+      "repeat_count": 1,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 1
+      }
+    },
+    "pages": {
+      "total": 7,
+      "statuses": {
+        "200": 7
+      },
+      "p95_ttfb_s": 0.17714879999999994,
+      "p95_repeat_ttfb_s": 0.0411225,
+      "repeat_hits": 7,
+      "repeat_count": 7,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 7
+      }
+    },
+    "news": {
+      "total": 8,
+      "statuses": {
+        "200": 8
+      },
+      "p95_ttfb_s": 0.07754899999999998,
+      "p95_repeat_ttfb_s": 0.03811799999999994,
+      "repeat_hits": 8,
+      "repeat_count": 8,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 8
+      }
+    },
+    "services": {
+      "total": 4,
+      "statuses": {
+        "200": 4
+      },
+      "p95_ttfb_s": 0.13103720000002067,
+      "p95_repeat_ttfb_s": 0.13417179999999984,
+      "repeat_hits": 4,
+      "repeat_count": 4,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 4
+      }
+    },
+    "promo": {
+      "total": 7,
+      "statuses": {
+        "200": 7
+      },
+      "p95_ttfb_s": 0.1441762999999337,
+      "p95_repeat_ttfb_s": 0.03929259999999999,
+      "repeat_hits": 7,
+      "repeat_count": 7,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 7
+      }
+    },
+    "articles": {
+      "total": 107,
+      "statuses": {
+        "200": 107
+      },
+      "p95_ttfb_s": 0.14799270000000025,
+      "p95_repeat_ttfb_s": 0.044691499999999905,
+      "repeat_hits": 107,
+      "repeat_count": 107,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 107
+      }
+    },
+    "cross": {
+      "total": 6476,
+      "statuses": {
+        "200": 6475,
+        "301": 1
+      },
+      "p95_ttfb_s": 0.11331510000000708,
+      "p95_repeat_ttfb_s": 0.04273659999994561,
+      "repeat_hits": 6475,
+      "repeat_count": 6475,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 6475
+      }
+    },
+    "technics": {
+      "total": 938,
+      "statuses": {
+        "200": 938
+      },
+      "p95_ttfb_s": 0.14577710000006483,
+      "p95_repeat_ttfb_s": 0.04547489999991376,
+      "repeat_hits": 938,
+      "repeat_count": 938,
+      "blocking": 0,
+      "sets_cookie": 0,
+      "private_200": 0,
+      "css_modes": {
+        "subset": 938
+      }
+    }
+  },
+  "restored_404": [
+    "/cross/4391205",
+    "/cross/4390060",
+    "/cross/111101754",
+    "/cross/14510586",
+    "/cross/15193224",
+    "/cross/11110175",
+    "/cross/11110176",
+    "/cross/11110335",
+    "/cross/111101762",
+    "/cross/14542154",
+    "/cross/14519261",
+    "/cross/11711494",
+    "/cross/11711495",
+    "/cross/14519262",
+    "/cross/104207040",
+    "/cross/14524171",
+    "/cross/9658998",
+    "/cross/11037868",
+    "/cross/1194740",
+    "/cross/11110474",
+    "/cross/11110668",
+    "/cross/11110189",
+    "/cross/4385386",
+    "/cross/13465547",
+    "/cross/13064282",
+    "/cross/43911668",
+    "/cross/14503269",
+    "/cross/14506997",
+    "/cross/2112660",
+    "/cross/21192875",
+    "/cross/20532237",
+    "/cross/16998304",
+    "/cross/1699830",
+    "/cross/16619645",
+    "/cross/1661964",
+    "/cross/11172907",
+    "/cross/1586882",
+    "/cross/15868821",
+    "/cross/4881323",
+    "/cross/6888780",
+    "/cross/8152009",
+    "/cross/1080362",
+    "/cross/10809200",
+    "/cross/1082111",
+    "/cross/16888780",
+    "/cross/48813232",
+    "/cross/68887801",
+    "/cross/81520090",
+    "/cross/9225920001",
+    "/cross/10821119",
+    "/cross/156868821",
+    "/cross/81520091",
+    "/cross/10821114",
+    "/cross/108211141",
+    "/cross/256868821",
+    "/cross/3944785",
+    "/cross/9857",
+    "/cross/cx703",
+    "/cross/cx717",
+    "/cross/sp808",
+    "/cross/st10712",
+    "/cross/14509449",
+    "/cross/111100236",
+    "/cross/15193225",
+    "/cross/11110280",
+    "/cross/11110109",
+    "/cross/11110604",
+    "/cross/11110004",
+    "/cross/11110026",
+    "/cross/fa3747"
+  ],
+  "missing_original": [],
+  "errors": [],
+  "css": {
+    "output_sha256": "b7cd51bc988aeeaccc3acdd4d8e644948a2e0f6fdc9e6fe44a533ee8e76eb5ef",
+    "source_bytes": 694157,
+    "bytes": 199366,
+    "gzip_bytes": 39412
+  },
+  "runtime_commits": [
+    "a05d0e0ac1b7b23ae437f9b729cca909cc677c2a",
+    "5cbf1893c495124e6480e3f353c31f9172eb91b4",
+    "30d7d6bbc06d09b9602056c8aa36ce9bd6bcfa0d"
+  ],
+  "deployment_runs": [
+    46853589911,
+    46855797828,
+    46857004362
+  ]
+}
