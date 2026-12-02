@@ -1,12 +1,7 @@
 {
-  "public/css/public.min.css": {
-    "before": "5940b0429eb69196587d54f55cdfd788eebf2dfda38bdc39f9baacc40fe77046",
-    "before_lf": "5940b0429eb69196587d54f55cdfd788eebf2dfda38bdc39f9baacc40fe77046",
-    "after": "b7cd51bc988aeeaccc3acdd4d8e644948a2e0f6fdc9e6fe44a533ee8e76eb5ef"
-  },
-  "public/css/public.min.json": {
-    "before": "bd761af6c8586346e1e83d9f36eea0193738cf885cb03447d427acd427916dd3",
-    "before_lf": "bd761af6c8586346e1e83d9f36eea0193738cf885cb03447d427acd427916dd3",
-    "after": "f3050a4f9a886dc641184b5e36f7385d7190914107d207c36275ce755362491f"
+  "config/routes.php": {
+    "before": "fafc4407c96e1204df7d5b670b70a9b8ec4131ff6cd717f3f375dcdd2df46489",
+    "before_lf": "fafc4407c96e1204df7d5b670b70a9b8ec4131ff6cd717f3f375dcdd2df46489",
+    "after": "b6c3499cea27c430caf853ec6ffcbf9cf18f1e05889a391e239ae52511e804e6"
   }
 }
