@@ -6,6 +6,9 @@ use app\services\HtmlCacheInvalidator;
 function check($ok,$message){if(!$ok)throw new RuntimeException($message);}
 $server=['REQUEST_METHOD'=>'GET','HTTP_HOST'=>'its.local','REQUEST_URI'=>'/category/test/6.50-10'];
 $key=HtmlPageCache::identity($server,[]);check(is_string($key),'canonical landing allowed');
+check(is_string(HtmlPageCache::identity(array_replace($server,['REQUEST_URI'=>'/category/test/clip%20nm']),[])),'encoded space landing allowed');
+check(is_string(HtmlPageCache::identity(array_replace($server,['REQUEST_URI'=>'/catalog']),[])),'catalog index allowed');
+foreach (['/category/test/%2e%2e/cart','/category/test/x%00','/category/test/x%26private','/category/test/x%2520'] as $uri) check(HtmlPageCache::identity(array_replace($server,['REQUEST_URI'=>$uri]),[])===null,'other encoded characters stay excluded');
 check(HtmlPageCache::identity(array_replace($server,['REQUEST_METHOD'=>'HEAD']),[])===$key,'HEAD and GET share identity');
 foreach ([['REQUEST_METHOD'=>'POST'],['HTTP_HOST'=>'foreign.example'],['HTTP_AUTHORIZATION'=>'Bearer private'],['HTTP_X_REQUESTED_WITH'=>'XMLHttpRequest'],['HTTP_RANGE'=>'bytes=0-20'],['HTTP_CACHE_CONTROL'=>'no-cache'],['REQUEST_URI'=>'/user/login'],['REQUEST_URI'=>'/catalog-menu'],['REQUEST_URI'=>'/category/test?sort=price'],['REQUEST_URI'=>'/category/test?page[]=2'],['REQUEST_URI'=>'/category/test?page=2&page=3'],['REQUEST_URI'=>'/product/test?page=2'],['REQUEST_URI'=>'/category/test?lead_form=1'],['REQUEST_URI'=>'/category/test?utm_source=direct']] as $change) check(HtmlPageCache::identity(array_replace($server,$change),[])===null,'unsafe request bypass: '.json_encode($change));
 foreach(['PHPSESSID','currency','recentlyViewed','unknown_customer_state']as$name) check(HtmlPageCache::identity($server,[$name=>'value'])===null,'personal cookie bypass: '.$name);

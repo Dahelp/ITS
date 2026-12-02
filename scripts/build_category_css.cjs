@@ -1,10 +1,10 @@
 /* Category-only stylesheet. Keep all breakpoints and interactive states from
  * shared templates/JS, rather than pruning against one initial viewport. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
-const names=new Set(['show','active','collapsing','collapsed','fade','modal-open','modal-backdrop','dropdown-menu-end','focus','disabled','is-invalid','is-valid','was-validated','text-inner','text-accent','advantages-inner']);
+const names=new Set(['show','active','collapsing','collapsed','fade','modal-open','modal-backdrop','dropdown-menu-end','focus','disabled','is-invalid','is-valid','was-validated','text-inner','text-accent','advantages-inner','mt-4']);
 const files=[];
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(/\.(php|js)$/.test(p))files.push(p);}}
-for(const dir of ['app/views/itscenter/Category','app/views/itscenter/partials','app/widgets/product'])walk(dir);
+for(const dir of ['app/views/itscenter/Category','app/views/itscenter/Catalog','app/views/itscenter/partials','app/widgets/product'])walk(dir);
 files.push('app/views/itscenter/layouts/watches.php','app/models/Breadcrumbs.php','vendor/ishop/core/libs/Pagination.php');
 walk('app/helpers');
 for(const name of ['main','native-widgets','guest-favorites','catalog-facets','catalog-controls','lead-forms','stock-notify','checkout-progress','typeahead.bundle'])files.push('public/js/'+name+'.js');

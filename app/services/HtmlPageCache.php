@@ -49,7 +49,7 @@ final class HtmlPageCache
         if (!$parts || isset($parts['host']) || isset($parts['fragment'])) return null;
         $path = $parts['path'] ?? '';
         if (array_intersect(explode('/',$path),['.','..'])) return null;
-        if (!preg_match('~^/(?:catalog/[a-z0-9-]+|category/[a-z0-9-]+(?:/[a-z0-9._-]+){0,3}|product/[a-z0-9-]+)$~D', $path)) return null;
+        if (!preg_match('~^/(?:catalog(?:/[a-z0-9-]+)?|category/[a-z0-9-]+(?:/(?:[a-z0-9._-]|%20)+){0,3}|product/[a-z0-9-]+)$~D', $path)) return null;
         $query = $parts['query'] ?? '';
         if ($query !== '' && (str_starts_with($path,'/product/') || !preg_match('~^page=([1-9][0-9]?)$~D',$query))) return null;
         $scheme = !empty($server['HTTPS']) && $server['HTTPS']!=='off' ? 'https' : ($server['REQUEST_SCHEME']??'http');

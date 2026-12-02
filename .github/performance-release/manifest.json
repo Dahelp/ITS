@@ -1,42 +1,32 @@
 {
   "public/css/category.min.css": {
-    "before": null,
-    "before_lf": null,
-    "after": "eae32d9671c193ece9124361b3c432754d98aaeb9e60b83c40ab75e431207197"
+    "before": "eae32d9671c193ece9124361b3c432754d98aaeb9e60b83c40ab75e431207197",
+    "before_lf": "eae32d9671c193ece9124361b3c432754d98aaeb9e60b83c40ab75e431207197",
+    "after": "370453c284ed419174a4ee07b3cd2bbb864d1e80415c70928838da58853442bc"
   },
   "public/css/category.min.json": {
-    "before": null,
-    "before_lf": null,
-    "after": "56e78e76692bf0052d30140a5e3cb627cf4d3651d120c1a19e6469a75914f320"
+    "before": "56e78e76692bf0052d30140a5e3cb627cf4d3651d120c1a19e6469a75914f320",
+    "before_lf": "56e78e76692bf0052d30140a5e3cb627cf4d3651d120c1a19e6469a75914f320",
+    "after": "98fea133a59ceaee69874a6e546e1187670ea4c529477626118b90176719e762"
   },
-  "app/services/CategoryAssets.php": {
-    "before": null,
-    "before_lf": null,
-    "after": "4d7dfaa2b9ed6802705b8447ee0145bc4102fdd983cb273c0edf6f549c2756c9"
+  "app/services/HtmlPageCache.php": {
+    "before": "0990bd5fc90a552943725828081dd84ff15df57c9165557746abaab961a3807a",
+    "before_lf": "0990bd5fc90a552943725828081dd84ff15df57c9165557746abaab961a3807a",
+    "after": "df433851065c835dadf3675154b3038f237aed4230d4cdbafba9ee76681b5339"
+  },
+  "app/views/itscenter/Catalog/index.php": {
+    "before": "971a35aa36539d893ce7080b1a5c681584b80c628a3285e62deeac8c9c207224",
+    "before_lf": "971a35aa36539d893ce7080b1a5c681584b80c628a3285e62deeac8c9c207224",
+    "after": "3d5862a46277adea995ba3eb27d7c134dd7c24e2dfd8f2cd908c825b3e0a6a01"
   },
   "app/views/itscenter/layouts/watches.php": {
-    "before": "e3081a266fc1b6243db3d903ccfda6290d2f0fa6eaab965fe5f06c5ea145497a",
-    "before_lf": "e3081a266fc1b6243db3d903ccfda6290d2f0fa6eaab965fe5f06c5ea145497a",
-    "after": "bee4e1ed3204facbfc5fa78d87fced4b8908a7a069cda50f5b87f5cefc5d6e66"
+    "before": "bee4e1ed3204facbfc5fa78d87fced4b8908a7a069cda50f5b87f5cefc5d6e66",
+    "before_lf": "bee4e1ed3204facbfc5fa78d87fced4b8908a7a069cda50f5b87f5cefc5d6e66",
+    "after": "8c2338f27da10477b68d9c4cd1c5214e21d6bd7fb7599c624b3b7fe63b164c54"
   },
-  "app/views/itscenter/Category/view.php": {
-    "before": "88dfb2fd8e24febf441cf8ba1c7677650b56e354abc5f952de1035e423501f28",
-    "before_lf": "88dfb2fd8e24febf441cf8ba1c7677650b56e354abc5f952de1035e423501f28",
-    "after": "b6a963c4dab7cc1da805883c04b060853e5a0aba8df477ea50431c22d3b6567b"
-  },
-  "app/views/itscenter/partials/catalog-controls.php": {
-    "before": "ed140a9c3b7739f80b0c9f8b2e2f14b0a3e363f232679eb5b71d070520808af1",
-    "before_lf": "ed140a9c3b7739f80b0c9f8b2e2f14b0a3e363f232679eb5b71d070520808af1",
-    "after": "e8c96d54b5b25347b9fecc4af3d9e7b862bb75eec46ef26e004fcdafed92bb2b"
-  },
-  "app/views/itscenter/partials/checkout-resume.php": {
-    "before": "a2a306f88e0d9df58e925230391aaf4118c886f0342c0b6bf5ce0d0632bf821e",
-    "before_lf": "a2a306f88e0d9df58e925230391aaf4118c886f0342c0b6bf5ce0d0632bf821e",
-    "after": "1bd97ab2698f9763e98c09f482d4245469910fd28757f1eb8225323c5992484b"
-  },
-  "app/views/itscenter/partials/modals.php": {
-    "before": "3fd1f419313c4607286d8d2c42023adf85e89be4e6310fb7444dea0c6ed4ece8",
-    "before_lf": "3fd1f419313c4607286d8d2c42023adf85e89be4e6310fb7444dea0c6ed4ece8",
-    "after": "bd33bbb416b495e345707e7dd78236443e24724d5fc7160ff3387bcc04668ee2"
+  "public/.htaccess": {
+    "before": "95d1a7ddaf545f88a8aa56b856a21f60dfa10e9a96c781334efb6cc1f8da9221",
+    "before_lf": "95d1a7ddaf545f88a8aa56b856a21f60dfa10e9a96c781334efb6cc1f8da9221",
+    "after": "e996545b7be9bf9a663ba6d1a8d14e2baff95adba1d2993515bcc64d779cf7f3"
   }
 }

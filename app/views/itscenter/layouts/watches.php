@@ -99,7 +99,7 @@
 	(function(root){
 		root.classList.add('ui-early','facets-early');
 		if(/(?:^|;\s*)cookie_accepted=[^;]+/.test(document.cookie))root.classList.add('has-cookie-consent');
-		<?php if($controller==='Category'): ?>
+		<?php if(in_array($controller,['Category','Catalog'],true)): ?>
 		// Keep the first action while ordered deferred scripts are still loading.
 		var ready=false, actions=new Set();
 		document.addEventListener('click',function(event){
@@ -161,7 +161,7 @@
 	<?php
 	$productCritical = WWW.'/css/product.critical.css';
 	$categoryStyle = WWW.'/css/category.min.css';
-	$useCategoryStyle = $controller==='Category' && ($useCategoryStyle ?? \app\services\CategoryAssets::enabled());
+	$useCategoryStyle = in_array($controller,['Category','Catalog'],true) && ($useCategoryStyle ?? \app\services\CategoryAssets::enabled());
 	$useProductCritical = $controller==='Product' && is_file($productCritical)
 		&& hash_file('sha256', WWW.'/css/site.bundle.min.css')==='facbfe5fd8c0a90d00aab2208776ca46aaf579dfe06cec566e625b279e05a4b3';
 	?>
@@ -348,7 +348,7 @@
 
 <?php $curr = \ishop\App::$app->getProperty('currency'); ?>
 
-<script<?= in_array($controller,['Product','Category'],true) ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
+<script<?= in_array($controller,['Product','Category','Catalog'],true) ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
 <script defer src="/js/native-widgets.js?v=<?= (int)filemtime(WWW.'/js/native-widgets.js') ?>"></script>
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
 <?php if($controller==='Product'): ?>
@@ -360,7 +360,7 @@
     '/js/main.js?v='.(int)filemtime(WWW.'/js/main.js'),
 ], JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP) ?></script>
 <script defer src="/js/product-late-assets.js?v=<?= (int)filemtime(WWW.'/js/product-late-assets.js') ?>"></script>
-<?php elseif($controller==='Category'): ?>
+<?php elseif(in_array($controller,['Category','Catalog'],true)): ?>
 <script defer src="/js/jquery-1.11.0.min.js"></script>
 <script defer src="/js/bootstrap.bundle.min.js"></script>
 <script defer src="/js/typeahead.bundle.js"></script>
@@ -387,8 +387,8 @@ window.APP_PATH = window.APP_CONFIG.path;
 
 <?php require __DIR__ . '/../partials/catalog-menu-shell.php'; ?>
 <?php if($controller!=='Product'): ?>
-<script<?= $controller==='Category' ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
-<script<?= $controller==='Category' ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
+<script<?= in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
+<script<?= in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
 <?php endif; ?>
 
 </body>

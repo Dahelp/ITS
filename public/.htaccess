@@ -44,7 +44,9 @@ RewriteRule \.(?:css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot)$ - [
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule (.*) index.php?$1 [L,QSA]
+# Preserve encoded spaces/special characters in filter aliases when rewriting
+# into the query string (Apache rejects unescaped spaces with AH10411 / 403).
+RewriteRule (.*) index.php?$1 "[B= ?#&,BNP,L,QSA]"
 
 # ===== Static assets caching =====
 <IfModule mod_expires.c>

@@ -1,5 +1,7 @@
 <!--prdt-starts-->
 <?php
+$useCategoryStyle = \app\services\CategoryAssets::enabled()
+    && \app\services\CategoryAssets::supportsContent((string)($cats->content ?? '') . (string)($cats->top_content ?? ''));
 $renderCategoryText = static function ($content) {
 	$content = trim((string)$content);
 	if ($content === '') {
