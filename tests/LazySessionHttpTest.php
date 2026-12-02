@@ -45,6 +45,12 @@ try {
         check(!preg_match('/name="lead_token"[^>]*value="[a-f0-9]{64}"/',$r['body']),'anonymous HTML must not contain a visitor CSRF token');
         check(!str_contains($r['body'],'name="callback_token"'),'dead callback token removed');
     }
+    foreach (['/','/cross/2998229','/pages/contacts','/articles/shinnyy-kalkulyator-na-sayte-its-centr'] as $path) {
+        $r = request($path);
+        check($r['status']===200 && str_contains($r['body'],'id="public-css"') && str_contains($r['body'],'window.APP_CONFIG'),'complete optimized public page: '.$path);
+        check(empty($r['headers']['set-cookie']),'optimized public GET is cookie-free: '.$path);
+        check(!str_contains(implode(',',$r['headers']['cache-control']??[]),'no-store'),'optimized public GET allows caching: '.$path);
+    }
     $r = request('/catalog/shiny','HEAD');
     check($r['status'] === 200 && empty($r['headers']['set-cookie']),'HEAD stays session-free');
     $r = request('/category/shiny');

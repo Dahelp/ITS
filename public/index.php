@@ -187,6 +187,8 @@ foreach ($legacyFilterRedirects as $prefix => $targetUrl) {
 
 
 require_once dirname(__DIR__) . '/app/services/HtmlPageCache.php';
+require_once dirname(__DIR__) . '/app/services/PublicViewCounter.php';
+\app\services\PublicViewCounter::record($_SERVER);
 $htmlPageCache = \app\services\HtmlPageCache::instance();
 // Covers admin modules using PDO directly as well as stateful legacy GET actions.
 if ((str_starts_with($pathOnly,'/admin/') && ($method==='POST' || preg_match('~/(?:add|edit|delete|save|update|import|copy|clear|refresh|change|apply|sync|set)[a-z-]*(?:/|$)~i',$pathOnly)))

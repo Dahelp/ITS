@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?= PATH ?>/css/home.css?v=<?= (int)filemtime(WWW . "/css/home.css") ?>">
+<style id="home-css"><?= file_get_contents(WWW . '/css/home.css') ?></style>
 <?php require __DIR__ . '/catalog.php'; ?>
 <script src="<?= PATH ?>/js/home.js?v=<?= (int)filemtime(WWW . '/js/home.js') ?>" defer></script>
 <div class="uslugi-inner hp-services">
@@ -75,7 +75,7 @@
     <div class="container">
         <div class="related_prod">
             <section class="mb-2 recomend-1">
-                <link rel="stylesheet" href="/css/catalog-controls.css?v=20261026b"><div class="product-name hits-heading"><h3>Хиты продаж</h3><a class="hits-all-link" href="/catalog/products?status=hit">Все хиты →</a></div>
+                <style id="home-controls-css"><?= file_get_contents(WWW.'/css/catalog-controls.css') ?></style><div class="product-name hits-heading"><h3>Хиты продаж</h3><a class="hits-all-link" href="/catalog/products?status=hit">Все хиты →</a></div>
 
                 <div class="swiper-container swiper1 hits-swiper">
                     <div class="swiper-wrapper">

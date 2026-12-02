@@ -1,0 +1,8 @@
+/* Conservative selector pruning, retaining nested at-rules and all breakpoints. */
+module.exports=function subsetCSS(source,use){
+ function selectors(s){let depth=0,start=0,out=[];for(let i=0;i<s.length;i++){if(s[i]==='('||s[i]==='[')depth++;if(s[i]===')'||s[i]===']')depth--;if(s[i]===','&&!depth){out.push(s.slice(start,i));start=i+1;}}out.push(s.slice(start));return out;}
+ function subset(s){let out='',start=0,quote='',comment=false,paren=0;for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];if(comment){if(c==='*'&&n==='/'){comment=false;i++;}continue;}if(quote){if(c==='\\'){i++;continue;}if(c===quote)quote='';continue;}if(c==='/'&&n==='*'){comment=true;i++;continue;}if(c==='"'||c==="'"){quote=c;continue;}if(c==='(')paren++;if(c===')')paren--;if(paren)continue;
+ if(c===';'){out+=s.slice(start,i+1);start=i+1;continue;}if(c!=='{')continue;const header=s.slice(start,i).replace(/\/\*[\s\S]*?\*\//g,'').trim();let depth=1,j=i+1,q='',com=false;for(;j<s.length;j++){const x=s[j],y=s[j+1];if(com){if(x==='*'&&y==='/'){com=false;j++;}continue;}if(q){if(x==='\\'){j++;continue;}if(x===q)q='';continue;}if(x==='/'&&y==='*'){com=true;j++;continue;}if(x==='"'||x==="'"){q=x;continue;}if(x==='{')depth++;if(x==='}'&&!--depth)break;}
+ if(depth)throw Error('Unbalanced CSS');const body=s.slice(i+1,j);if(/^@(media|supports|layer|container|document)\b/i.test(header)){const nested=subset(body);if(nested.trim())out+=header+'{'+nested+'}';}else if(header.startsWith('@'))out+=header+'{'+body+'}';else{const list=selectors(header).filter(use);if(list.length)out+=list.join(',')+'{'+body+'}';}i=j;start=j+1;}return out;}
+ return subset(source);
+};

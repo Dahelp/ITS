@@ -6,7 +6,9 @@ class Db{
     use TSingletone;
 
     protected function __construct(){
-        $db = require_once CONF . '/config_db.php';
+        // A configuration file returns an array; require_once returns true if a
+        // lightweight pre-cache service already loaded it in this request.
+        $db = require CONF . '/config_db.php';
         class_alias('\RedBeanPHP\R', '\R');
         \R::setup($db['dsn'], $db['user'], $db['pass']);
         \app\services\HtmlCacheInvalidator::attach(\R::getDatabaseAdapter());

@@ -9,6 +9,7 @@
 	<?php
 	$controller = $this->route['controller'] ?? '';
 	$action     = $this->route['action'] ?? '';
+	$usePublicAssets = \app\services\PublicAssets::applies($this->route);
 
 	$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 	$isPaginationPage = $page > 1;
@@ -91,6 +92,7 @@
 	<link rel="shortcut icon" href="/images/favicon.svg" type="image/svg+xml" />
 
 	<?= $this->getMeta(); ?>
+	<?php if($usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
 	<?php if($controller!=='Product'): ?>
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Regular.woff2">
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Roboto/Roboto-Bold.woff2">
@@ -99,7 +101,7 @@
 	(function(root){
 		root.classList.add('ui-early','facets-early');
 		if(/(?:^|;\s*)cookie_accepted=[^;]+/.test(document.cookie))root.classList.add('has-cookie-consent');
-		<?php if(in_array($controller,['Category','Catalog'],true)): ?>
+		<?php if($usePublicAssets || in_array($controller,['Category','Catalog'],true)): ?>
 		// Keep the first action while ordered deferred scripts are still loading.
 		var ready=false, actions=new Set();
 		document.addEventListener('click',function(event){
@@ -165,7 +167,9 @@
 	$useProductCritical = $controller==='Product' && is_file($productCritical)
 		&& hash_file('sha256', WWW.'/css/site.bundle.min.css')==='facbfe5fd8c0a90d00aab2208776ca46aaf579dfe06cec566e625b279e05a4b3';
 	?>
-	<?php if($useCategoryStyle): ?>
+	<?php if($usePublicAssets): ?>
+	<style id="public-css" data-public-css="<?= \app\services\PublicAssets::mode($content ?? '') ?>"><?= \app\services\PublicAssets::css($content ?? '') ?></style>
+	<?php elseif($useCategoryStyle): ?>
 	<style id="category-css"><?= file_get_contents($categoryStyle) ?></style>
 	<?php elseif($useProductCritical): ?>
 	<style id="product-critical"><?= file_get_contents($productCritical) ?></style>
@@ -348,7 +352,7 @@
 
 <?php $curr = \ishop\App::$app->getProperty('currency'); ?>
 
-<script<?= in_array($controller,['Product','Category','Catalog'],true) ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
+<script<?= $usePublicAssets || in_array($controller,['Product','Category','Catalog'],true) ? ' defer' : '' ?> src="/js/traffic-source.js?v=<?= (int)filemtime(WWW . '/js/traffic-source.js') ?>"></script>
 <script defer src="/js/native-widgets.js?v=<?= (int)filemtime(WWW.'/js/native-widgets.js') ?>"></script>
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
 <?php if($controller==='Product'): ?>
@@ -360,10 +364,13 @@
     '/js/main.js?v='.(int)filemtime(WWW.'/js/main.js'),
 ], JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP) ?></script>
 <script defer src="/js/product-late-assets.js?v=<?= (int)filemtime(WWW.'/js/product-late-assets.js') ?>"></script>
-<?php elseif(in_array($controller,['Category','Catalog'],true)): ?>
-<script defer src="/js/jquery-1.11.0.min.js"></script>
+<?php elseif($usePublicAssets || in_array($controller,['Category','Catalog'],true)): ?>
+<?php if(!$usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
 <script defer src="/js/bootstrap.bundle.min.js"></script>
 <script defer src="/js/typeahead.bundle.js"></script>
+<?php if(in_array($controller,['Cross','Technics'],true)): ?>
+<script defer src="/js/jquery.flexslider.js"></script>
+<?php endif; ?>
 <?php else: ?>
 <script src="/js/jquery-1.11.0.min.js"></script>
 <script src="/js/bootstrap.bundle.min.js"></script>
@@ -387,8 +394,8 @@ window.APP_PATH = window.APP_CONFIG.path;
 
 <?php require __DIR__ . '/../partials/catalog-menu-shell.php'; ?>
 <?php if($controller!=='Product'): ?>
-<script<?= in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
-<script<?= in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
+<script<?= $usePublicAssets || in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
+<script<?= $usePublicAssets || in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
 <?php endif; ?>
 
 </body>

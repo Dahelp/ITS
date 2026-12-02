@@ -1,3 +1,4 @@
+<script defer src="/js/recently-viewed.js?v=<?= (int)filemtime(WWW . '/js/recently-viewed.js') ?>"></script>
 <?php
 // --- SAFE SESSION LOCALS (без хелперов) ---
 $AUTH = $_SESSION['user'] ?? null;
@@ -78,7 +79,7 @@ if (property_exists($product, 'reserve')) {
     $cats = \ishop\App::$app->getProperty('cats');
 ?>
 <!--start-single-->
-<div class="single contact cross-page">
+<div class="single contact cross-page" data-recent-product-id="<?= (int)$product->id ?>">
     <div class="container">
         
         <!-- Content-->
@@ -696,11 +697,6 @@ if (property_exists($product, 'reserve')) {
 <?php
 use app\helpers\PdfAssets;
 
-$IMG   = PdfAssets::imagesFor($product);
-$logo  = $IMG['logo'];
-$logos = $IMG['logos'];
-$images= $IMG['product'];
-echo "\n<!-- PDFIMG Product: topLogo=".($logo?'ok':'no')." bottomLogo=".($logos?'ok':'no')." product=".($images?'ok':'no')." -->\n";
 
 // attrsBody из твоих переменных
 $attrsBody = [];
@@ -761,7 +757,8 @@ $kpData = [
     'discountBadge' => $discountBadge,
     'hasDiscount'   => $hasDiscount,
     'attrsBody'     => $attrsBody,
-    'images'        => ['logo'=>$logo, 'logos'=>$logos, 'product'=>$images],
+    'images'        => ['logo'=>'', 'logos'=>'', 'product'=>''],
+    'imagesUrl'     => PATH . \app\services\CrossReferenceService::url($cross, $productType) . '?pdf_assets=1&pdf_product_id=' . (int)$product->id,
 ];
 
 
@@ -771,10 +768,10 @@ $kpData = [
 <?= json_encode($kpData, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) ?>
 </script>
 
-<script src="/js/kp_template.js"></script>
+<script defer src="/js/kp_template.js"></script>
 <script>
-  (function(){
+  document.addEventListener('DOMContentLoaded',function(){
     var data = JSON.parse(document.getElementById('kp-data-<?= (int)$product->id ?>').textContent || '{}');
     KPTemplate.attach('#btnpdf', data, 'KP_<?= addslashes($product->alias) ?>.pdf');
-  })();
+  },{once:true});
 </script>

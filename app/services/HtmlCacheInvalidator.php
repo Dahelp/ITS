@@ -25,7 +25,7 @@ final class HtmlCacheInvalidator implements \RedBeanPHP\Observer
     {
         $sql=preg_replace('~/\*.*?\*/|--[^\r\n]*(?:\r?\n|$)~s',' ',$sql);
         if (!preg_match('~^\s*(?:INSERT(?:\s+IGNORE)?\s+INTO|REPLACE\s+INTO|UPDATE(?:\s+(?:IGNORE|LOW_PRIORITY))*|DELETE\s+FROM|TRUNCATE(?:\s+TABLE)?|ALTER\s+TABLE|DROP\s+TABLE(?:\s+IF\s+EXISTS)?)\s+(?:`?[a-z0-9_]+`?\.)?`?([a-z0-9_]+)~i',$sql,$m)) return false;
-        return (bool)preg_match('~^(?:product|category|modification|attribute|filter|catalog_|brand|currency|options$|actions$|plagins|related_product|similar_product|service_product|review|certificate|stock)~i',$m[1]);
+        return (bool)preg_match('~^(?:product|category|modification|attribute|filter|catalog_|brand|currency|options$|actions$|plagins|related_product|similar_product|service_product|review|certificate|stock|cross_|technics|complete|contents$|content_)~i',$m[1]);
     }
     public function onEvent($eventname,$adapter)
     {

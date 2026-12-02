@@ -29,6 +29,29 @@ class CrossController extends AppController {
         if(!$product){
             throw new \Exception('Страница не найдена', 404);
         }
+        // Prepare public PDF images only on an explicit request, bound to this cross.
+        if (array_key_exists('pdf_assets', $_GET)) {
+            header('Content-Type: application/json; charset=UTF-8');
+            header('X-Content-Type-Options: nosniff');
+            header('X-Robots-Tag: noindex, nofollow');
+            header('Cache-Control: public, max-age=300');
+            if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || $_GET['pdf_assets'] !== '1') {
+                http_response_code(400); echo '{"error":"Invalid asset request"}'; exit;
+            }
+            $pdfId = filter_var($_GET['pdf_product_id'] ?? null, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
+            $allowedIds = array_map(static fn($row) => (int)$row['product_id'], $crossMatches);
+            $pdfProduct = $pdfId && in_array($pdfId, $allowedIds, true)
+                ? \R::findOne('product', 'id = ? AND hide != ?', [$pdfId, 'hide']) : null;
+            if (!$pdfProduct) { http_response_code(404); echo '{"error":"Product not found"}'; exit; }
+            $pdfCache = \ishop\Cache::instance();
+            $pdfKey = 'product_pdf_images_v1_' . $pdfId;
+            $pdfImages = $pdfCache->get($pdfKey);
+            if (!is_array($pdfImages)) {
+                $pdfImages = \app\helpers\PdfAssets::imagesFor($pdfProduct);
+                $pdfCache->set($pdfKey, $pdfImages, 3600);
+            }
+            echo json_encode(['images'=>$pdfImages], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR); exit;
+        }
         $productType = (string)($cross['product_type'] ?? CrossReferenceService::productType($product));
         $crossContext = CrossReferenceService::context($product, $cross, $productType);
         $crossProductData = CrossReferenceService::productContextData((int)$product->id);
@@ -94,7 +117,7 @@ class CrossController extends AppController {
 
         // запись в куки запрошенного товара
         $p_model = new Cross();
-        $p_model->setRecentlyViewed($product->id);
+        // History is recorded by the browser, as on Product; public GET sets no cookie.
 
         // просмотренные товары
         $r_viewed = $p_model->getRecentlyViewed();
@@ -156,7 +179,7 @@ class CrossController extends AppController {
             $keywords,
             (string)App::$app->getProperty('shop_name'),
             $product_img,
-            PATH.$path_controller.$path_alias
+            PATH . CrossReferenceService::url($cross, $productType)
         );
         /* END SEO */
 

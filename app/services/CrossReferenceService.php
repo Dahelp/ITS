@@ -71,7 +71,7 @@ class CrossReferenceService
         $slug = mb_strtolower(trim($slug), 'UTF-8');
         $productType = $productType ?: (string)($cross['product_type'] ?? 'filter');
         $prefix = self::routeKind($productType);
-        return '/cross/' . ($prefix !== '' ? $prefix . '/' : '') . rawurlencode($slug);
+        return '/cross/' . ($prefix !== '' ? $prefix . '/' : '') . strtolower(rawurlencode($slug));
     }
 
     public static function findMatches(string $slug, ?string $routeKind = null): array
@@ -99,9 +99,10 @@ class CrossReferenceService
                  LEFT JOIN plagins_cross_vendor cv ON cv.id = cr.vendor_id
                  LEFT JOIN cross_reference_context crc ON crc.cross_id = cr.id
                  LEFT JOIN category c ON c.id = p.category_id
-                 WHERE cr.normalized_code = ?
+                 WHERE cr.normalized_code = COALESCE(
+                     (SELECT exact.normalized_code FROM cross_reference exact WHERE exact.slug = ? LIMIT 1), ?)
                  ORDER BY pc.product_type, p.quantity DESC, p.id",
-                [$normalized]
+                [mb_strtolower(trim(rawurldecode($slug)), 'UTF-8'), $normalized]
             );
 
             if ($routeKind === 'diski') {

@@ -131,9 +131,7 @@ $breadcrumbSchema = [
     <div class="container">
         <div class="row">
             <?php if (!empty($find)):
-                if ($type->hide_clicks == 'show') {
-                    \R::exec('UPDATE contents SET clicks = clicks + 1 WHERE id = ?', [$find->id]);
-                }
+                // PublicViewCounter counts hits and misses before HTML-cache lookup.
             ?>
                 <div class="col-12">
                     <article class="bg-white rounded-4 shadow-sm p-3 p-md-4 p-lg-5">
@@ -157,6 +155,14 @@ $breadcrumbSchema = [
 
                         <?php
                         $content = (string)$find->content;
+                        if ($isTireCalculator) {
+                            // Keep ordered calculator scripts, without blocking HTML parsing.
+                            $content = preg_replace_callback(
+                                '~<script\b(?=[^>]*\bsrc=["\x27]/upload/images/(?:functions|calculator)\.js["\x27])[^>]*>~i',
+                                static fn($match) => preg_match('~\sdefer(?:\s|>)~i', $match[0]) ? $match[0] : preg_replace('~^<script\b~i', '<script defer', $match[0]),
+                                $content
+                            );
+                        }
                         $articleTableCaptions = [
                             'kontrol-davleniya-i-temperatury-shin-spectehniki' => [
                                 'Контроль давления и температуры шин спецтехники',

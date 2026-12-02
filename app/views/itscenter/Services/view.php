@@ -130,9 +130,7 @@ $breadcrumbSchema = [
     <div class="container">
         <div class="row">
             <?php if (!empty($find)):
-                if ($type->hide_clicks == 'show') {
-                    \R::exec('UPDATE contents SET clicks = clicks + 1 WHERE id = ?', [$find->id]);
-                }
+                // PublicViewCounter counts hits and misses before HTML-cache lookup.
             ?>
                 <div class="col-12">
                     <article class="bg-white rounded-4 shadow-sm p-3 p-md-4 p-lg-5">
@@ -161,7 +159,7 @@ $breadcrumbSchema = [
                         <div class="share mt-4 pt-3 border-top">
                             <div class="share-text mb-2">Поделиться:</div>
                             <div class="share-ya">
-                                <script src="https://yastatic.net/share2/share.js"></script>
+                                <script defer src="https://yastatic.net/share2/share.js"></script>
                                 <div class="ya-share2" data-curtain data-services="vkontakte,odnoklassniki,telegram"></div>
                             </div>
                         </div>
