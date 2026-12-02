@@ -134,17 +134,18 @@ final class HtmlPageCache
     public function read(string $key): ?array
     {
         if (!$this->ready() || !preg_match('/^[a-f0-9]{64}$/D',$key)) return null;
+        $file = $this->entry($key);
+        if (!is_file($file) || filesize($file)>self::SHARD_BYTES) return null;
+        $raw = @file_get_contents($file); if (!is_string($raw) || strlen($raw)>self::SHARD_BYTES) return null;
+        $newline = strpos($raw,"\n"); if ($newline===false || $newline>8192) return null;
+        $meta = json_decode(substr($raw,0,$newline),true);
+        if (!is_array($meta) || ($meta['expires']??0)<=($this->clock)() || !is_array($meta['headers']??null)) return null;
         $guard = $this->guard(); if (!$guard) return null;
         try {
             $generation = $this->generation();
-            $file = $this->entry($key);
-            if (!$generation || !is_file($file) || filesize($file)>self::SHARD_BYTES) return null;
-            $raw = @file_get_contents($file); if (!is_string($raw)) return null;
-            $newline = strpos($raw,"\n"); if ($newline===false || $newline>8192) return null;
-            $meta = json_decode(substr($raw,0,$newline),true);
-            if (!is_array($meta) || ($meta['generation']??'')!==$generation || ($meta['expires']??0)<=($this->clock)() || !is_array($meta['headers']??null)) return null;
+            if (!$generation || ($meta['generation']??'')!==$generation) return null;
         } finally { flock($guard,LOCK_UN); fclose($guard); }
-        // The atomic file snapshot and generation were checked under the guard.
+        // Atomic rename gives an immutable snapshot; its generation was checked under the guard.
         // CPU work must not serialize unrelated readers or exclude real writers.
         $html = @gzdecode(substr($raw,$newline+1),self::MAX_HTML);
         if (!is_string($html) || hash('sha256',$html)!==($meta['hash']??'')) return null;
@@ -171,20 +172,31 @@ final class HtmlPageCache
         $json=json_encode($meta,JSON_UNESCAPED_SLASHES);if ($json===false) return false;
         $data=$json."\n".$compressed;
         if (strlen($data)>self::SHARD_BYTES) return false;
-        // Compress/validate before locking; reject if a mutation happened meanwhile.
-        $guard=$this->guard(); if (!$guard) return false;
+        // Stage disk I/O outside the global guard. A shard lock only coordinates
+        // its own disk budget; atomic rename is the guarded publication point.
+        $file=$this->entry($key);$shard=dirname($file);
+        if (!is_dir($shard) && !@mkdir($shard,0700,true) && !is_dir($shard)) return false;
+        $tmp=@tempnam($shard,'.html-');if($tmp===false)return false;
+        $shardLock=null;
         try {
-            if ($this->generation()!==$generation || $expires<=($this->clock)()) return false;
-            $file=$this->entry($key);$shard=dirname($file);
-            if (!is_dir($shard) && !@mkdir($shard,0700,true) && !is_dir($shard)) return false;
+            if (@file_put_contents($tmp,$data)!==strlen($data)) return false;
+            $shardLock=@fopen($shard.'/write.lock','c');
+            if(!$shardLock||!flock($shardLock,LOCK_EX|LOCK_NB))return false;
             $files=glob($shard.'/*.htmlcache')?:[];$bytes=0;$times=[];
             foreach ($files as $old) { if ($old===$file) continue; $bytes+=(int)@filesize($old);$times[$old]=(int)@filemtime($old); }
             asort($times);
             while ($times && (count($times)>=self::SHARD_FILES || $bytes+strlen($data)>self::SHARD_BYTES)) {
                 $old=array_key_first($times);$size=(int)@filesize($old);if (!@unlink($old)) return false;unset($times[$old]);$bytes-=$size;
             }
-            return $this->atomic($file,$data);
-        } finally { flock($guard,LOCK_UN); fclose($guard); }
+            $guard=$this->guard();if(!$guard)return false;
+            try {
+                if ($this->generation()!==$generation || $expires<=($this->clock)()) return false;
+                return @rename($tmp,$file);
+            } finally { flock($guard,LOCK_UN);fclose($guard); }
+        } finally {
+            if($shardLock){flock($shardLock,LOCK_UN);fclose($shardLock);}
+            if(is_file($tmp))@unlink($tmp);
+        }
     }
     private function emit(array $entry, string $method): void
     {
