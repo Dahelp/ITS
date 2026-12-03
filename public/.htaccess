@@ -1,6 +1,9 @@
 AddDefaultCharset utf-8
 ErrorDocument 404 /error/404.php
 
+# Beget account Redis for the production site's object cache.
+SetEnvIfNoCase Host "^its-center\.ru(:443)?$" ITS_REDIS_HOST=127.0.0.1 ITS_REDIS_PORT=6379
+
 # 1) Без «мультиязычного» сопоставления, чтобы Apache не искал расширения
 Options -MultiViews
 

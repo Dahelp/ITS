@@ -1,12 +1,7 @@
 {
-  "app/views/itscenter/layouts/watches.php": {
-    "before": "d2e90f0a5823513046ecc53d6c72ae883dd1b50a41ada7724ef9e2625f21b345",
-    "before_lf": "d2e90f0a5823513046ecc53d6c72ae883dd1b50a41ada7724ef9e2625f21b345",
-    "after": "70165dffd5995a0bb6c03c286bebf3ee5999cb9644bcf32833e70d1f3a45b3c1"
-  },
-  "public/css/public.min.json": {
-    "before": "30bca09fa0402a6a166156ab4b28977c15594561070b39abe3e475e76ce371d0",
-    "before_lf": "30bca09fa0402a6a166156ab4b28977c15594561070b39abe3e475e76ce371d0",
-    "after": "856a2bc63ae5d62685a207ee8521ccce5f9700fe832a2b56cfa8bd8a6f1d6d54"
+  "public/.htaccess": {
+    "before": "e996545b7be9bf9a663ba6d1a8d14e2baff95adba1d2993515bcc64d779cf7f3",
+    "before_lf": "60e86006a770d0ac32e13d3ad664523fcdbc83f3e80fee1267553005a390aba6",
+    "after": "158aa1d16323ed34a7cd3ded2a4c3f689822e887e9e81c5ea1f2cc95e3499267"
   }
 }

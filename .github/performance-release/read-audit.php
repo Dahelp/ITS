@@ -16,6 +16,44 @@ for($sample=0;$sample<20;$sample++){
  if($sample<19)usleep(500000);
 }
 file_put_contents(__DIR__.'/reports/cache-samples.json',json_encode($cacheSamples,JSON_PRETTY_PRINT));
+// Verify the site's own object keys, without printing their names or values.
+$redisReport=['at'=>gmdate('c'),'reachable'=>false,'web_requests'=>[]];
+if (class_exists('Redis')) try {
+ $redis=new Redis();
+ if ($redis->connect('127.0.0.1',6379,0.15)) {
+  $redis->setOption(Redis::OPT_READ_TIMEOUT,0.2);
+  $redisReport['reachable']=(bool)$redis->ping();
+  $epoch=trim((string)@file_get_contents($cacheDir.'/generation'));
+  if(preg_match('/^[a-f0-9]{32}$/D',$epoch)) {
+   $prefix='itscenter:obj2:'.substr(hash('sha256',$root),0,12).':'.$epoch.':';
+   $keys=[];
+   foreach(['cats','currencies_front_v1','banners_front_v2'] as $name)$keys[$name]=$prefix.hash('sha256',$name);
+   $inspect=static function()use($keys,$redis):array{
+    $result=[];
+    foreach($keys as $name=>$key){
+     $idle=$redis->rawCommand('OBJECT','IDLETIME',$key);
+     $result[$name]=['ttl_s'=>$redis->ttl($key),'idle_s'=>is_numeric($idle)?(int)$idle:null];
+    }
+    return $result;
+   };
+   $redisReport['before']=$inspect();
+   for($i=0;$i<2;$i++){
+    if($i===1){sleep(3);$redisReport['before_second']=$inspect();}
+    $cacheStatus=null;
+    $request=curl_init('https://its-center.ru/catalog/shiny');
+    curl_setopt_array($request,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>10,CURLOPT_HTTPHEADER=>['Cache-Control: no-cache'],CURLOPT_HEADERFUNCTION=>static function($ch,$line)use(&$cacheStatus){if(stripos($line,'X-Page-Cache:')===0)$cacheStatus=trim(substr($line,13));return strlen($line);}]);
+    curl_exec($request);
+    $redisReport['web_requests'][]=['status'=>curl_getinfo($request,CURLINFO_HTTP_CODE),'html_cache'=>$cacheStatus,'objects_after'=>$inspect()];
+    curl_close($request);
+   }
+   $memory=$redis->info('memory');$stats=$redis->info('stats');
+   $redisReport['used_memory_bytes']=$memory['used_memory']??null;
+   $redisReport['maxmemory_bytes']=$memory['maxmemory']??null;
+   $redisReport['evicted_keys']=$stats['evicted_keys']??null;
+  }
+ }
+} catch(Throwable $e){$redisReport['probe_error']=get_class($e);}
+file_put_contents(__DIR__.'/reports/redis-object-cache.json',json_encode($redisReport,JSON_PRETTY_PRINT));
 require $root.'/config/init.php';$cfg=require $root.'/config/config_db.php';
 $db=new PDO($cfg['dsn'],$cfg['user'],$cfg['pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
 try{$processes=[];foreach($db->query('SHOW PROCESSLIST')as$row){$sql=(string)($row['Info']??'');preg_match('/^\s*([A-Za-z]+)/',$sql,$verb);$processes[]=['id'=>(int)$row['Id'],'command'=>$row['Command'],'seconds'=>(int)$row['Time'],'state'=>$row['State'],'sql_verb'=>strtoupper($verb[1]??'')];}file_put_contents(__DIR__.'/reports/database-process-metadata.json',json_encode($processes,JSON_PRETTY_PRINT));}catch(Throwable$ignored){}
