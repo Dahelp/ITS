@@ -1,22 +1,12 @@
 {
-  "app/services/PageCacheTiming.php": {
-    "before": null,
-    "before_lf": null,
-    "after": "389bab842298200d49f9374f3805ab7b03f29a9c194c77b1b8d15617881b3f4c"
-  },
-  "app/services/SessionPolicy.php": {
-    "before": "1430953dec4a8955b01179d1dc4acac2d8f24d0ac746139a9844795a4e05aa6a",
-    "before_lf": "1430953dec4a8955b01179d1dc4acac2d8f24d0ac746139a9844795a4e05aa6a",
-    "after": "7e640da5a8535097b26825448a3ebac9c2f1393d0aa5e8220fb487fcca1c9dca"
-  },
   "app/views/itscenter/layouts/watches.php": {
-    "before": "ed9e87771738dc0bfee8b7b6a048bcebc5aebef6f367bd7fa5ee3be88d82d829",
-    "before_lf": "ed9e87771738dc0bfee8b7b6a048bcebc5aebef6f367bd7fa5ee3be88d82d829",
-    "after": "d2e90f0a5823513046ecc53d6c72ae883dd1b50a41ada7724ef9e2625f21b345"
+    "before": "d2e90f0a5823513046ecc53d6c72ae883dd1b50a41ada7724ef9e2625f21b345",
+    "before_lf": "d2e90f0a5823513046ecc53d6c72ae883dd1b50a41ada7724ef9e2625f21b345",
+    "after": "70165dffd5995a0bb6c03c286bebf3ee5999cb9644bcf32833e70d1f3a45b3c1"
   },
   "public/css/public.min.json": {
-    "before": "fcc978d5df0ff2d05c77bae5eb07730237dd1ea9aa070f0c0e4b29724e760276",
-    "before_lf": "fcc978d5df0ff2d05c77bae5eb07730237dd1ea9aa070f0c0e4b29724e760276",
-    "after": "30bca09fa0402a6a166156ab4b28977c15594561070b39abe3e475e76ce371d0"
+    "before": "30bca09fa0402a6a166156ab4b28977c15594561070b39abe3e475e76ce371d0",
+    "before_lf": "30bca09fa0402a6a166156ab4b28977c15594561070b39abe3e475e76ce371d0",
+    "after": "856a2bc63ae5d62685a207ee8521ccce5f9700fe832a2b56cfa8bd8a6f1d6d54"
   }
 }

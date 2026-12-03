@@ -143,6 +143,10 @@
 		html.ui-early:not(.has-cookie-consent) #cookie-bar.cookie-bar:has(#accept-cookies) { display: flex !important; }
 		#cookie-bar.cookie-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
 		@media(max-width:767px) {
+			/* Reserve the SVG box before its intrinsic size arrives. A block link
+			   also removes the baseline gap from the mobile header grid row. */
+			.site-header--modern .header-logo .header-logo__link { display: block; }
+			.site-header--modern .header-logo .header-logo__img { width: min(100%, 218.4px); aspect-ratio: 260 / 50; }
 			.site-header--modern .header-search .header-search__form .tt-input,
 			.site-header--modern .header-search .header-search__form .tt-hint { height: 44px; }
 			.breadcrumb-blok .breadcrumb { font-family: Arial, sans-serif; }
