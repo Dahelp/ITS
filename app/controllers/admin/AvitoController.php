@@ -12,6 +12,32 @@ class AvitoController extends AppController
     public function indexAction()
     {
         Avito::ensureSchema();
+        // Refresh remote states while the authenticated list is used, at most every 15 minutes.
+        $stamp = ROOT . '/tmp/cache/avito-publication-refresh.time';
+        $lock = fopen(ROOT . '/tmp/cache/avito-publication-refresh.lock', 'c');
+        if ($lock && flock($lock, LOCK_EX | LOCK_NB)) {
+            if (!is_file($stamp) || filemtime($stamp) < time() - 900) {
+                try {
+                    $client = new \app\services\AvitoApiClient();
+                    for ($page = 1; $page <= 100; $page++) {
+                        $response = $client->api('GET', '/core/v1/items?status=active,old,removed,blocked,rejected&page=' . $page . '&per_page=100', ['rate_limit_retries'=>0]);
+                        $items = $response['resources'] ?? null;
+                        if (!is_array($items)) throw new \RuntimeException('Avito: отсутствует список объявлений');
+                        foreach ($items as $item) {
+                            $status = Avito::extractAvitoPublicationStatus($item);
+                            if ($status === '' || empty($item['id'])) continue;
+                            \R::exec('UPDATE avito_ad SET avito_publication_status=?, avito_status_updated_at=NOW() WHERE avito_id=? OR ad_external_id=?', [$status,(string)$item['id'],(string)$item['id']]);
+                        }
+                        if (count($items) < (int)($response['meta']['per_page'] ?? 100)) break;
+                    }
+                    touch($stamp);
+                } catch (\Throwable $e) {
+                    $_SESSION['error'] = 'Статусы Avito не обновлены: ' . $e->getMessage();
+                }
+            }
+            flock($lock, LOCK_UN);
+        }
+        if ($lock) fclose($lock);
         $publicationSummary = Avito::publicationSummary();
         $this->setMeta('AVITO — мои объявления');
         $this->set(compact('publicationSummary'));

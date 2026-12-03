@@ -1872,7 +1872,7 @@ class Avito extends AppModel
 
         do {
             try {
-                $response = $client->api('GET', '/core/v1/items?page=' . $page . '&per_page=' . $perPage);
+                $response = $client->api('GET', '/core/v1/items?status=active,old,removed,blocked,rejected&page=' . $page . '&per_page=' . $perPage);
             } catch (\Throwable $e) {
                 break;
             }
