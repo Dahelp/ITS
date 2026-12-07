@@ -2,6 +2,54 @@
 if(PHP_SAPI!=='cli')exit(1);
 $root=realpath($argv[1]??'');if(!$root)throw new RuntimeException('Invalid audit root');
 @mkdir(__DIR__.'/reports',0700,true);
+// Historic incident evidence. Export only normalized categories and public paths,
+// never IP addresses, log messages, query strings, user agents or credentials.
+$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[]];
+$incidentDates=['2026-11-24','2026-12-03','2026-12-04','2026-12-05'];
+$logPaths=[];
+foreach([$root,dirname($root),$root.'/logs',dirname($root).'/logs',$root.'/public',$root.'/tmp'] as $dir){
+ foreach(glob($dir.'/*')?:[] as $candidate){
+  if(is_file($candidate)&&!is_link($candidate)&&preg_match('~(?:access.*log|error.*log|php_fatal\.log|slow\.log|\.log(?:\.\d+)?(?:\.gz)?$)~i',basename($candidate)))$logPaths[$candidate]=basename($dir).'/'.basename($candidate);
+ }
+}
+foreach(array_slice($logPaths,0,100,true) as $path=>$label){
+ if(!is_readable($path)||!preg_match('~^[A-Za-z0-9._/-]+$~D',$label))continue;
+ $compressed=str_ends_with($path,'.gz');$handle=$compressed?@gzopen($path,'rb'):@fopen($path,'rb');if(!$handle)continue;
+ $size=(int)filesize($path);$limit=32*1024*1024;$tail=!$compressed&&$size>$limit;
+ if($tail){fseek($handle,-$limit,SEEK_END);fgets($handle);}
+ $bytes=0;$dates=[];$first=null;$last=null;
+ while($bytes<$limit&&($line=($compressed?gzgets($handle,32768):fgets($handle,32768)))!==false){
+  $bytes+=strlen($line);$day=null;$minute=null;
+  if(preg_match('~\[(\d{2})/(Nov|Dec)/2026:(\d\d:\d\d):\d\d ([+-]\d{4})\]~',$line,$m)){$day='2026-'.($m[2]==='Nov'?'11':'12').'-'.$m[1];$minute=$m[3].' '.$m[4];}
+  elseif(preg_match('~\[(2026[-/]\d\d[-/]\d\d)[ T](\d\d:\d\d)~',$line,$m)){$day=str_replace('/','-',$m[1]);$minute=$m[2];}
+  elseif(preg_match('~\[(?:[A-Za-z]{3} )(Nov|Dec)\s+(\d{1,2}) (\d\d:\d\d):[^ ]+ 2026\]~',$line,$m)){$day='2026-'.($m[1]==='Nov'?'11':'12').'-'.str_pad($m[2],2,'0',STR_PAD_LEFT);$minute=$m[3];}
+  if($day===null)continue;$first=min($first??$day,$day);$last=max($last??$day,$day);
+  if(!in_array($day,$incidentDates,true))continue;$dates[$day]=($dates[$day]??0)+1;
+  if(preg_match('~"(?:GET|HEAD|POST) ([^\s"]+) HTTP/[0-9.]+"\s+(\d{3})\s~',$line,$request)){
+   $code=$request[2];$agent=strpos($line,'YandexBot')!==false?'yandexbot-ua':'other';
+   $incident['status_counts'][$day][$agent][$code]=($incident['status_counts'][$day][$agent][$code]??0)+1;
+   $uri=explode('?',$request[1],2)[0];
+   if((int)$code>=500&&count($incident['access_5xx'])<200&&preg_match('~^/(?:category/|technics/|$)[a-zA-Z0-9/._%+-]{0,130}$~D',$uri))$incident['access_5xx'][]=[$day,$minute,$uri,$code,$agent];
+   continue;
+  }
+  if(!preg_match('~fatal|exception|Текст ошибки|AH\d+|503|500|timeout|max.?clients|resource limit|session_start~i',$line))continue;
+  $kind=match(true){
+   (bool)preg_match('~Allowed memory size|out of memory~i',$line)=>'memory',
+   (bool)preg_match('~session_start|session data~i',$line)=>'session',
+   (bool)preg_match('~HtmlPageCache|html-page-cache|PageCacheTiming~i',$line)=>'page-cache',
+   (bool)preg_match('~SQLSTATE|database connection|DB connection|mysqli~i',$line)=>'database',
+   (bool)preg_match('~timeout|execution time|max.?clients|resource limit~i',$line)=>'timeout-or-limit',
+   (bool)preg_match('~undefined|not found|не найд~i',$line)=>'undefined-or-not-found',
+   default=>'other-application-or-server'
+  };
+  $locations=[];if(preg_match_all('~(?:/|\\\\)((?:app|public|vendor/ishop)/[A-Za-z0-9_./-]+\.php)(?::(\d+))?~',$line,$matches,PREG_SET_ORDER))foreach(array_slice($matches,0,2)as$loc)$locations[]=$loc[1].(isset($loc[2])?':'.$loc[2]:'');
+  $group=$kind.($locations?' '.implode(' ',$locations):'');
+  $incident['php_errors'][$day][$group]=($incident['php_errors'][$day][$group]??0)+1;
+ }
+ if($compressed)gzclose($handle);else fclose($handle);
+ $incident['files'][]=['log'=>$label,'size'=>$size,'scan_limited'=>$tail||$bytes>=$limit,'earliest_date'=>$first,'latest_date'=>$last,'target_date_lines'=>$dates];
+}
+file_put_contents(__DIR__.'/reports/historic-5xx.json',json_encode($incident,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 $cacheDir=$root.'/tmp/html-page-cache';
 $cacheState=['at'=>gmdate('c'),'directory_exists'=>is_dir($cacheDir),'writable'=>is_writable($cacheDir),'disabled'=>is_file($cacheDir.'/disabled'),'disk_free_bytes'=>disk_free_space($root),'writer_lock_exists'=>is_file($cacheDir.'/writers.lock'),'writer_busy'=>null,'generation_age_seconds'=>is_file($cacheDir.'/generation')?time()-filemtime($cacheDir.'/generation'):null];
 if($cacheState['writer_lock_exists']){ $probe=@fopen($cacheDir.'/writers.lock','r');if($probe){$acquired=flock($probe,LOCK_EX|LOCK_NB);$cacheState['writer_busy']=!$acquired;if($acquired)flock($probe,LOCK_UN);fclose($probe);} }
