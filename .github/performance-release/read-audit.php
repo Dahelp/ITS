@@ -4,10 +4,10 @@ $root=realpath($argv[1]??'');if(!$root)throw new RuntimeException('Invalid audit
 @mkdir(__DIR__.'/reports',0700,true);
 // Historic incident evidence. Export only normalized categories and public paths,
 // never IP addresses, log messages, query strings, user agents or credentials.
-$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[],'db_failures_by_minute'=>[],'public_fatal_responses'=>[],'sync_slow_by_minute'=>[]];
+$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[],'db_failures_by_minute'=>[],'public_fatal_responses'=>[],'sync_slow_by_minute'=>[],'inventory_cron'=>[]];
 $incidentDates=['2026-11-24','2026-12-03','2026-12-04','2026-12-05'];
 $logPaths=[];
-foreach([$root,dirname($root),$root.'/logs',dirname($root).'/logs',$root.'/public',$root.'/tmp'] as $dir){
+foreach([$root,dirname($root),$root.'/logs',dirname($root).'/logs',$root.'/public',$root.'/tmp',$root.'/public/cron/logs'] as $dir){
  foreach(glob($dir.'/*')?:[] as $candidate){
   if(is_file($candidate)&&!is_link($candidate)&&preg_match('~(?:access.*log|error.*log|php_fatal\.log|slow\.log|\.log(?:\.\d+)?(?:\.gz)?$)~i',basename($candidate)))$logPaths[$candidate]=basename($dir).'/'.basename($candidate);
  }
@@ -22,9 +22,19 @@ foreach(array_slice($logPaths,0,100,true) as $path=>$label){
   $bytes+=strlen($line);$day=null;$minute=null;
   if(preg_match('~\[(\d{2})/(Nov|Dec)/2026:(\d\d:\d\d):\d\d ([+-]\d{4})\]~',$line,$m)){$day='2026-'.($m[2]==='Nov'?'11':'12').'-'.$m[1];$minute=$m[3].' '.$m[4];}
   elseif(preg_match('~\[(2026[-/]\d\d[-/]\d\d)[ T](\d\d:\d\d)~',$line,$m)){$day=str_replace('/','-',$m[1]);$minute=$m[2];}
+  elseif(preg_match('~^(2026-\d\d-\d\d)T(\d\d:\d\d):\d\d[+-]\d\d:\d\d \| ~',$line,$m)){$day=$m[1];$minute=$m[2];}
   elseif(preg_match('~\[(?:[A-Za-z]{3} )(Nov|Dec)\s+(\d{1,2}) (\d\d:\d\d):[^ ]+ 2026\]~',$line,$m)){$day='2026-'.($m[1]==='Nov'?'11':'12').'-'.str_pad($m[2],2,'0',STR_PAD_LEFT);$minute=$m[3];}
   if($day===null)continue;$first=min($first??$day,$day);$last=max($last??$day,$day);
   if(!in_array($day,$incidentDates,true))continue;$dates[$day]=($dates[$day]??0)+1;
+  if(preg_match('~^([^ ]+) \| (START|DONE_API|DONE|ERROR) id=(3|5|36|38|39)(?: |$)~',$line,$cron)){
+   $stats=null;
+   if($cron[2]==='DONE_API'&&($position=strpos($line,' stats='))!==false){
+    $values=json_decode(substr($line,$position+7),true);
+    if(is_array($values))$stats=array_intersect_key($values,array_flip(['api','changed','updated','modifications_updated']));
+   }
+   $incident['inventory_cron'][$day][]=[$cron[1],(int)$cron[3],$cron[2],$stats];
+   continue;
+  }
   if(basename($path)==='slow.log'&&preg_match('~^\[[^\]]+\] ([0-9.]+)s (\d{3}) (?:GET|POST) /cron/(?:refresh-tovars|run-task|sync)[a-z0-9-]*(?:[/? ]|$)~i',$line,$slow)){
    $bucket=&$incident['sync_slow_by_minute'][$day][$minute];
    $bucket=['count'=>($bucket['count']??0)+1,'max_s'=>max($bucket['max_s']??0,(float)$slow[1]),'last_status'=>(int)$slow[2]];
@@ -72,6 +82,11 @@ foreach(array_slice($logPaths,0,100,true) as $path=>$label){
 file_put_contents(__DIR__.'/reports/historic-5xx.json',json_encode($incident,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 $cacheDir=$root.'/tmp/html-page-cache';
 $cacheState=['at'=>gmdate('c'),'directory_exists'=>is_dir($cacheDir),'writable'=>is_writable($cacheDir),'disabled'=>is_file($cacheDir.'/disabled'),'disk_free_bytes'=>disk_free_space($root),'writer_lock_exists'=>is_file($cacheDir.'/writers.lock'),'writer_busy'=>null,'generation_age_seconds'=>is_file($cacheDir.'/generation')?time()-filemtime($cacheDir.'/generation'):null];
+$cacheState['php_int_bytes']=PHP_INT_SIZE;
+if(function_exists('shell_exec')&&is_dir($cacheDir)){
+ $type=trim((string)@shell_exec('stat -f -c %T -- '.escapeshellarg($cacheDir).' 2>/dev/null'));
+ if(preg_match('~^[a-zA-Z0-9._/-]{1,40}$~D',$type))$cacheState['filesystem']=$type;
+}
 if($cacheState['writer_lock_exists']){ $probe=@fopen($cacheDir.'/writers.lock','r');if($probe){$acquired=flock($probe,LOCK_EX|LOCK_NB);$cacheState['writer_busy']=!$acquired;if($acquired)flock($probe,LOCK_UN);fclose($probe);} }
 file_put_contents(__DIR__.'/reports/cache-state.json',json_encode($cacheState,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 require_once __DIR__.'/writer-audit.php';
