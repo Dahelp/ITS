@@ -35,8 +35,9 @@ class TechnicsController extends AppController
     $page = max(1, (int)($_GET['page'] ?? 1));
     $perpage = (int)App::$app->getProperty('pagination');
 
-    $title = "Шины на {$type->name} {$manufacturer->name} {$technics->model}";
-    $description = "Компания «ИТС-Центр» предлагает купить новую высококачественную и надежную резину на спецтехнику по выгодным ценам. {$type->name} {$manufacturer->name} {$technics->model} отличается удобным управлением, простотой обслуживания и долговечностью.";
+    $seo = \app\services\TechnicsMetadata::build((string)$type->name, (string)$manufacturer->name, (string)$technics->model);
+    $title = $seo['title'];
+    $description = $seo['description'];
     $keywords = "купить шины, на {$type->name}, {$manufacturer->name} {$technics->model}";
 
     $path_controller = $this->buildPathPart($this->route['controller'] ?? '', true);
