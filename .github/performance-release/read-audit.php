@@ -4,7 +4,7 @@ $root=realpath($argv[1]??'');if(!$root)throw new RuntimeException('Invalid audit
 @mkdir(__DIR__.'/reports',0700,true);
 // Historic incident evidence. Export only normalized categories and public paths,
 // never IP addresses, log messages, query strings, user agents or credentials.
-$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[],'db_failures_by_minute'=>[]];
+$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[],'db_failures_by_minute'=>[],'public_fatal_responses'=>[],'sync_slow_by_minute'=>[]];
 $incidentDates=['2026-11-24','2026-12-03','2026-12-04','2026-12-05'];
 $logPaths=[];
 foreach([$root,dirname($root),$root.'/logs',dirname($root).'/logs',$root.'/public',$root.'/tmp'] as $dir){
@@ -25,6 +25,11 @@ foreach(array_slice($logPaths,0,100,true) as $path=>$label){
   elseif(preg_match('~\[(?:[A-Za-z]{3} )(Nov|Dec)\s+(\d{1,2}) (\d\d:\d\d):[^ ]+ 2026\]~',$line,$m)){$day='2026-'.($m[1]==='Nov'?'11':'12').'-'.str_pad($m[2],2,'0',STR_PAD_LEFT);$minute=$m[3];}
   if($day===null)continue;$first=min($first??$day,$day);$last=max($last??$day,$day);
   if(!in_array($day,$incidentDates,true))continue;$dates[$day]=($dates[$day]??0)+1;
+  if(basename($path)==='slow.log'&&preg_match('~^\[[^\]]+\] ([0-9.]+)s (\d{3}) (?:GET|POST) /cron/(?:refresh-tovars|run-task|sync)[a-z0-9-]*(?:[/? ]|$)~i',$line,$slow)){
+   $bucket=&$incident['sync_slow_by_minute'][$day][$minute];
+   $bucket=['count'=>($bucket['count']??0)+1,'max_s'=>max($bucket['max_s']??0,(float)$slow[1]),'last_status'=>(int)$slow[2]];
+   unset($bucket);
+  }
   if(preg_match('~"(?:GET|HEAD|POST) ([^\s"]+) HTTP/[0-9.]+"\s+(\d{3})\s~',$line,$request)){
    $code=$request[2];$agent=strpos($line,'YandexBot')!==false?'yandexbot-ua':'other';
    $incident['status_counts'][$day][$agent][$code]=($incident['status_counts'][$day][$agent][$code]??0)+1;
@@ -47,6 +52,16 @@ foreach(array_slice($logPaths,0,100,true) as $path=>$label){
   $locations=[];if(preg_match_all('~(?:/|\\\\)((?:app|public|vendor/ishop)/[A-Za-z0-9_./-]+\.php)(?::(\d+))?~',$line,$matches,PREG_SET_ORDER))foreach(array_slice($matches,0,2)as$loc)$locations[]=$loc[1].(isset($loc[2])?':'.$loc[2]:'');
   $group=$kind.($locations?' '.implode(' ',$locations):'');
   $incident['php_errors'][$day][$group]=($incident['php_errors'][$day][$group]??0)+1;
+  if(basename($path)==='php_fatal.log'&&preg_match('~^\[[^\]]+\] FATAL (GET|HEAD) (/[^\s?]*)(?:\?\S*)? (5\d{2}) \|~',$line,$fatal)){
+   $uri=$fatal[2];
+   if(preg_match('~^/(?:category/[a-z0-9._%/-]{1,140}|technics(?:/[a-z0-9._%/-]{1,140})?|)$~D',$uri)){
+    $bucket=&$incident['public_fatal_responses'][$day][$uri];
+    $bucket=['count'=>($bucket['count']??0)+1,'kinds'=>($bucket['kinds']??[]),'statuses'=>($bucket['statuses']??[]),'first_minute'=>min($bucket['first_minute']??$minute,$minute),'last_minute'=>max($bucket['last_minute']??$minute,$minute)];
+    $bucket['kinds'][$kind]=($bucket['kinds'][$kind]??0)+1;
+    $bucket['statuses'][$fatal[3]]=($bucket['statuses'][$fatal[3]]??0)+1;
+    unset($bucket);
+   }
+  }
   if(str_starts_with($kind,'database')){
    $incident['db_failures_by_minute'][$day][$minute][$kind]=($incident['db_failures_by_minute'][$day][$minute][$kind]??0)+1;
   }
