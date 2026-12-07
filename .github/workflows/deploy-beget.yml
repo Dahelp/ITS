@@ -549,7 +549,7 @@ jobs:
           path: /tmp/seo-metadata-reports/*.json
           retention-days: 30
 
-      - name: Apply exact CSV Titles and restore previous descriptions
+      - name: Publish common equipment Title template
         if: inputs.verify_only != true && inputs.seo_metadata_mode == 'csv_titles'
         shell: bash
         run: |
@@ -564,7 +564,7 @@ jobs:
           mkdir -p /tmp/csv-title-receipt
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/receipt.json" /tmp/csv-title-receipt/
 
-      - name: Save exact CSV Title publication receipt
+      - name: Save common Title publication receipt
         if: always() && inputs.seo_metadata_mode == 'csv_titles'
         uses: actions/upload-artifact@v4
         with:
