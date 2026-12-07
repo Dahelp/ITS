@@ -1,16 +1,14 @@
 <?php
 require dirname(__DIR__).'/vendor/autoload.php';
 use app\services\TechnicsMetadata;
-$seen = [];
-foreach ([['Мини-погрузчик','New Holland','L185'], ['Телескопический погрузчик','JCB','525-60'], ['Квадроцикл','CFMOTO','X8']] as [$type,$brand,$model]) {
-    $seo = TechnicsMetadata::build($type,$brand,$model);
-    if ($seo['title'] === "Шины на $type $brand $model") throw new RuntimeException('Title repeats H1');
-    foreach ($seo as $value) {
-        if (!str_contains($value,"$brand $model") || preg_match('/[{}]/u',$value)) throw new RuntimeException('Missing model or unresolved placeholder');
-    }
-    if (isset($seen[$seo['description']])) throw new RuntimeException('Duplicate description');
-    $seen[$seo['description']] = true;
+$rules=json_decode(file_get_contents(dirname(__DIR__).'/app/data/title-h1-csv-20261207.json'),true,512,JSON_THROW_ON_ERROR);
+$count=0;
+foreach($rules as $path=>$rule){
+ if(!str_starts_with($path,'/technics/'))continue;
+ $alias=substr($path,strlen('/technics/'));
+ if(TechnicsMetadata::titleForAlias($alias,$rule['before'])!==$rule['after'])throw new RuntimeException('CSV value mismatch '.$path);
+ if(TechnicsMetadata::titleForAlias($alias,'Already edited title')!=='Already edited title')throw new RuntimeException('Unrelated title changed');
+ $count++;
 }
-$seo = TechnicsMetadata::build(' Мини-погрузчик ', 'New  Holland', ' L185 ');
-if (!str_contains($seo['title'], 'мини-погрузчик New Holland L185')) throw new RuntimeException('Whitespace/case normalization');
-echo "Technics metadata: model identity, distinct title/H1, descriptions and normalization OK\n";
+if($count!==56||TechnicsMetadata::titleForAlias('not-in-the-csv','Unchanged title')!=='Unchanged title')throw new RuntimeException('Scope mismatch');
+echo "56 equipment Titles exactly match CSV; other aliases and changed source titles remain untouched\n";

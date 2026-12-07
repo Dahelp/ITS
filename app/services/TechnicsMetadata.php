@@ -1,16 +1,17 @@
 <?php
 namespace app\services;
 
-/** Shared metadata for every equipment model page; independent of product InSEO. */
+/** Literal Title corrections from the supplied CSV; no description changes. */
 final class TechnicsMetadata
 {
-    public static function build(string $type, string $manufacturer, string $model): array
+    public static function titleForAlias(string $alias, string $fallback): string
     {
-        $type = mb_strtolower(trim($type), 'UTF-8');
-        $machine = trim(preg_replace('/\s+/u', ' ', $type.' '.trim($manufacturer).' '.trim($model)));
-        return [
-            'title' => "Шины на {$machine} — подбор и цены | ИТС-Центр",
-            'description' => "Подберите шины на {$machine}: штатные и альтернативные размеры, характеристики и цены. Уточните совместимость и наличие в ИТС-Центре.",
-        ];
+        static $rules = null;
+        if ($rules === null) {
+            $rules = json_decode(file_get_contents(dirname(__DIR__).'/data/title-h1-csv-20261207.json'), true, 512, JSON_THROW_ON_ERROR);
+        }
+        $rule = $rules['/technics/'.$alias] ?? null;
+        if (!$rule || trim($fallback) !== trim($rule['before'])) return $fallback;
+        return (string)$rule['after'];
     }
 }
