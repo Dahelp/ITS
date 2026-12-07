@@ -21,12 +21,14 @@ namespace {
     \R::exec('CREATE TABLE modification(id INTEGER PRIMARY KEY,product_id INTEGER,article TEXT,price REAL,spec_price REAL,opt_price REAL,quantity INTEGER,inventory_quantity INTEGER)');
     \R::exec("INSERT INTO modification VALUES(1,2,'M',100,100,100,10,10)");\R::freeze(true);
     $cache=new HtmlPageCache($dir.'/html');HtmlCacheInvalidator::attach(\R::getDatabaseAdapter(),new HtmlCacheInvalidator($cache,$dir.'/objects'));
-    $client=new class($cache){
+    $initialGeneration=$cache->stamp();
+    $client=new class($cache,$initialGeneration){
         public array $seen=[];private HtmlPageCache $cache;
-        public function __construct(HtmlPageCache $cache){$this->cache=$cache;}
+        public function __construct(HtmlPageCache $cache, private string $initialGeneration){$this->cache=$cache;}
         public function fetch(string $article): array {
             // First fetch must also be free of the zero-row fixed-stock UPDATE lock.
             $stamp=$this->cache->stamp();if($stamp===null)throw new \RuntimeException('Writer held across API wait for '.$article);
+            if (!$this->seen && $stamp!==$this->initialGeneration) throw new \RuntimeException('Unchanged fixed stock invalidated the cache');
             $key=hash('sha256','during-api');$html='<!doctype html><html><body>Committed</body></html>';
             if(!$this->cache->write($key,$stamp,$html,[])||!$this->cache->read($key))throw new \RuntimeException('No HIT during network phase');
             $this->seen[]=$article;
@@ -37,6 +39,10 @@ namespace {
     $stats=$service->run(1,'*','live');
     if($client->seen!==['A','B','M']||$stats['updated']!==2||$stats['modifications_updated']!==1||$cache->stamp()===null)throw new \RuntimeException('Incomplete inventory pass');
     if((int)\R::getCell('SELECT inventory_quantity FROM product WHERE id=1')!==999||(int)\R::getCell('SELECT inventory_quantity FROM product WHERE id=2')!==20)throw new \RuntimeException('Inventory behavior changed');
+    $stamp=$cache->stamp();
+    $fixed=new \ReflectionMethod($service,'enforceFixedStock');
+    $changes=HtmlCacheInvalidator::withAutocommitBoundary(fn()=>$fixed->invoke($service,[1=>998]));
+    if($changes!==1||$stamp===$cache->stamp()||(int)\R::getCell('SELECT inventory_rest FROM product WHERE id=1')!==998)throw new \RuntimeException('Real fixed-stock update must invalidate cache');
     \R::close();
-    echo "PASS: actual InventorySyncService releases zero-row fixed stock, product and modification writes before each API wait; quantities preserved; no remote API calls\n";
+    echo "PASS: unchanged fixed stock preserves the cache generation; real writes release the cache before API waits; no remote API calls\n";
 }

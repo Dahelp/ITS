@@ -128,11 +128,14 @@ final class InventorySyncService
     private function enforceFixedStock(array $fixedStockByCategoryId): int
     {
         $updated = 0;
+        $where = 'WHERE category_id = ? AND (inventory_quantity <> ? OR inventory_rest <> ? OR reserve <> 0 OR stock_status_id <> 1)';
         foreach ($fixedStockByCategoryId as $categoryId => $quantity) {
+            // RedBean emits its write event before executing SQL, even when UPDATE matches zero rows.
+            $conditions = [$categoryId, $quantity, $quantity];
+            if (!\R::getCell('SELECT 1 FROM product '.$where.' LIMIT 1', $conditions)) continue;
             $updated += \R::exec(
-                'UPDATE product SET inventory_quantity = ?, inventory_rest = ?, reserve = 0, stock_status_id = 1 '
-                . 'WHERE category_id = ? AND (inventory_quantity <> ? OR inventory_rest <> ? OR reserve <> 0 OR stock_status_id <> 1)',
-                [$quantity, $quantity, $categoryId, $quantity, $quantity]
+                'UPDATE product SET inventory_quantity = ?, inventory_rest = ?, reserve = 0, stock_status_id = 1 '.$where,
+                [$quantity, $quantity, ...$conditions]
             );
         }
 

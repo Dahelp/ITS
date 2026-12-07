@@ -12,6 +12,9 @@ final class PageCacheTiming
         $groups = array_fill_keys(['HIT','MISS','BYPASS'], ['count'=>0,'microseconds'=>0]);
         $oldest = null;
         $firstHour = null;
+        $reasons = [];
+        $attributedSince = null;
+        $missedHours = 0;
         foreach (glob($dir.'/*.log') ?: [] as $file) {
             $handle = @fopen($file, 'rb');
             if (!$handle) continue;
@@ -19,14 +22,19 @@ final class PageCacheTiming
                 $hour = (int)fgets($handle, 32);
                 if ($hour > 0) $firstHour = min($firstHour ?? $hour, $hour);
                 while (($line = fgets($handle, 96)) !== false) {
-                    if (!preg_match('/^(\d+) (HIT|MISS|BYPASS) (\d+)\n$/D', $line, $match)) continue;
+                    if (!preg_match('/^(\d+) (HIT|MISS|BYPASS) (\d+)(?: ([a-z-]+))?\n$/D', $line, $match)) continue;
                     $time = (int)$match[1];
                     if ($time < $from || $time > $now) continue;
                     $oldest = min($oldest ?? $time, $time);
                     $groups[$match[2]]['count']++;
                     $groups[$match[2]]['microseconds'] += (int)$match[3];
+                    if (isset($match[4])) {
+                        $attributedSince = min($attributedSince ?? $time, $time);
+                        $reason = $match[4];
+                        $reasons[$match[2]][$reason] = ($reasons[$match[2]][$reason] ?? 0) + 1;
+                    }
                 }
-            }
+            } else $missedHours++;
             fclose($handle);
         }
         $count = array_sum(array_column($groups, 'count'));
@@ -37,7 +45,8 @@ final class PageCacheTiming
         }
         unset($group);
         return ['from'=>gmdate('c',$from),'to'=>gmdate('c',$now),'first_sample'=>($oldest===null ? null : gmdate('c',$oldest)),
-            'history_started_by_hour'=>($firstHour===null ? null : gmdate('c',$firstHour*3600)), 'requests'=>$count,'groups'=>$groups];
+            'history_started_by_hour'=>($firstHour===null ? null : gmdate('c',$firstHour*3600)), 'requests'=>$count,'groups'=>$groups,
+            'reason_counts_from'=>$attributedSince===null ? null : gmdate('c',$attributedSince),'reasons'=>$reasons,'skipped_slots'=>$missedHours];
     }
 
     public static function record(string $path, string $method, array $headers): void
@@ -66,7 +75,8 @@ final class PageCacheTiming
                 fwrite($handle, $hour."\n");
             }
             if (fseek($handle, 0, SEEK_END) !== 0 || ftell($handle) >= self::MAX_HOURLY_BYTES) return;
-            fwrite($handle, (int)$now." $status $elapsed\n");
+            $reason = $status==='HIT' ? 'served' : (class_exists(HtmlPageCache::class, false) ? HtmlPageCache::lastReason() : 'unknown');
+            fwrite($handle, (int)$now." $status $elapsed $reason\n");
         } finally {
             fclose($handle);
         }

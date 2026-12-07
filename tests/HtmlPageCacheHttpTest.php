@@ -30,7 +30,10 @@ try{
  }
  $r=pageRequest('/catalog/shiny',[],false,'HEAD');cacheCheck(($r['headers']['x-page-cache']??'')==='HIT'&&$r['body']==='','HEAD reuses representation without body');
  $r=pageRequest('/catalog/shiny',['Cookie: its_traffic_source=metadata; cookie_accepted=true']);cacheCheck(($r['headers']['x-page-cache']??'')==='HIT','analytics do not create personal cache variants');
- foreach([['Cookie: recentlyViewed=1'],['Cookie: currency=RUB'],['Cookie: private_state=1'],['X-Requested-With: XMLHttpRequest'],['Cache-Control: no-cache']]as$headers){$r=pageRequest('/catalog/shiny',$headers);cacheCheck(($r['headers']['x-page-cache']??'')==='BYPASS','personal/AJAX/revalidation bypass');}
+ $clean=pageRequest('/catalog/shiny');
+ $history=pageRequest('/catalog/shiny',['Cookie: recentlyViewed=1.2']);
+ cacheCheck(($history['headers']['x-page-cache']??'')==='HIT' && $history['body']===$clean['body'] && empty($history['headers']['set-cookie']),'listing history cookie uses identical public HTML');
+ foreach([['Cookie: recentlyViewed=1; currency=RUB'],['Cookie: private_state=1'],['X-Requested-With: XMLHttpRequest'],['Cache-Control: no-cache']]as$headers){$r=pageRequest('/catalog/shiny',$headers);cacheCheck(($r['headers']['x-page-cache']??'')==='BYPASS','personal/AJAX/revalidation bypass');}
  $r=pageRequest('/catalog/shiny?sort=price');cacheCheck(($r['headers']['x-page-cache']??'')==='BYPASS','query variations bypass rather than reuse wrong page');
  $r=pageRequest('/catalog/shiny?lead_form=1');cacheCheck(($r['headers']['x-page-cache']??'')==='BYPASS'&&str_contains($r['headers']['cache-control']??'','private'),'no-JS form setup never enters shared cache');
  pageRequest('/session/lead-token',['X-Requested-With: XMLHttpRequest','Origin: '.$base],true,'POST',['scope'=>'callback']);

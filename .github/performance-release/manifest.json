@@ -1,7 +1,17 @@
 {
-  "public/.htaccess": {
-    "before": "e996545b7be9bf9a663ba6d1a8d14e2baff95adba1d2993515bcc64d779cf7f3",
-    "before_lf": "60e86006a770d0ac32e13d3ad664523fcdbc83f3e80fee1267553005a390aba6",
-    "after": "158aa1d16323ed34a7cd3ded2a4c3f689822e887e9e81c5ea1f2cc95e3499267"
+  "app/services/HtmlPageCache.php": {
+    "before": "864d0f9852941bff5f6295542fb1dcfac672a81e003b831cf068c4ea3457df54",
+    "before_lf": "864d0f9852941bff5f6295542fb1dcfac672a81e003b831cf068c4ea3457df54",
+    "after": "f96674f23a2136a021598889e2a17d478327360708eb59b786b655906481df19"
+  },
+  "app/services/PageCacheTiming.php": {
+    "before": "389bab842298200d49f9374f3805ab7b03f29a9c194c77b1b8d15617881b3f4c",
+    "before_lf": "389bab842298200d49f9374f3805ab7b03f29a9c194c77b1b8d15617881b3f4c",
+    "after": "f916153faba2ca2c8ea2c4523d0a8f17c01191bf00f2be5fd8caff3e237cf9d6"
+  },
+  "app/services/InventorySyncService.php": {
+    "before": "f8e2a6655430aa3c37110c56700e9f82474d4c38adbe22aa8d64cc556e95a502",
+    "before_lf": "f8e2a6655430aa3c37110c56700e9f82474d4c38adbe22aa8d64cc556e95a502",
+    "after": "d9a5460a42e7f7e94bff5f8ac0b78e9006fb7eb5cb21bcc4648a325931e28ecf"
   }
 }
