@@ -7,6 +7,7 @@ final class HtmlPageCache
     private const MAX_HTML = 2097152;
     private const SHARD_BYTES = 1048576;
     private const SHARD_FILES = 48;
+    private const RENDER_WAIT_NS = 450_000_000;
     private static ?self $instance = null;
     private static string $lastReason = 'unknown';
     private string $dir;
@@ -21,9 +22,14 @@ final class HtmlPageCache
     public function limitUntil(int $timestamp): void { if($timestamp>0)$this->notAfter=min($this->notAfter??PHP_INT_MAX,$timestamp); }
     public function stamp(): ?string
     {
-        if(!$this->ready())return null;
-        $guard=$this->guard();if(!$guard)return null;
-        try{return $this->generation();}finally{flock($guard,LOCK_UN);fclose($guard);}
+        try {
+            if(!$this->ready())return null;
+            $guard=$this->guard();if(!$guard)return null;
+            try{return $this->generation();}finally{fclose($guard);}
+        } catch (\Throwable $error) {
+            error_log('Cache generation unavailable: '.get_class($error));
+            return null;
+        }
     }
 
     public function __construct(?string $dir = null, int $ttl = 300, ?callable $clock = null)
@@ -72,30 +78,46 @@ final class HtmlPageCache
     }
     private function atomic(string $file, string $content): bool
     {
-        $tmp = @tempnam(dirname($file), '.html-');
+        $tmp = $this->temporaryIn(dirname($file));
         if ($tmp === false) return false;
-        $ok = @file_put_contents($tmp,$content) === strlen($content) && @rename($tmp,$file);
-        if (!$ok) @unlink($tmp);
-        return $ok;
+        try {
+            return @file_put_contents($tmp,$content) === strlen($content) && @rename($tmp,$file);
+        } finally {
+            if (is_file($tmp)) @unlink($tmp);
+        }
+    }
+
+    private function temporaryIn(string $directory): string|false
+    {
+        $tmp = @tempnam($directory, '.html-');
+        if ($tmp === false || realpath(dirname($tmp)) === realpath($directory)) return $tmp;
+        // tempnam can fall back to the system directory. Publication must stay on the same filesystem.
+        @unlink($tmp);
+        return false;
     }
     private function generation(): ?string
     {
         $value = @file_get_contents($this->dir.'/generation');
         if (is_string($value) && preg_match('/^[a-f0-9]{32}$/D',$value)) return $value;
         $lock = @fopen($this->dir.'/generation.lock','c');
-        if (!$lock || !flock($lock,LOCK_EX)) { if ($lock) fclose($lock); return null; }
-        $value = @file_get_contents($this->dir.'/generation');
-        if (!is_string($value) || !preg_match('/^[a-f0-9]{32}$/D',$value)) {
-            $value = bin2hex(random_bytes(16));
-            if (!$this->atomic($this->dir.'/generation',$value)) $value = null;
-        }
-        flock($lock,LOCK_UN); fclose($lock);
-        return $value;
+        if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) { if ($lock) fclose($lock); return null; }
+        try {
+            $value = @file_get_contents($this->dir.'/generation');
+            if (!is_string($value) || !preg_match('/^[a-f0-9]{32}$/D',$value)) {
+                $value = bin2hex(random_bytes(16));
+                if (!$this->atomic($this->dir.'/generation',$value)) return null;
+            }
+            return $value;
+        } finally { fclose($lock); }
     }
     public function invalidate(): bool
     {
-        if (!$this->ready()) return false;
-        if ($this->atomic($this->dir.'/generation',bin2hex(random_bytes(16)))) return true;
+        try {
+            if (!$this->ready()) return false;
+            if ($this->atomic($this->dir.'/generation',bin2hex(random_bytes(16)))) return true;
+        } catch (\Throwable $error) {
+            error_log('Cache invalidation failed: '.get_class($error));
+        }
         // Missing generation never resolves to an old/default namespace.
         @unlink($this->dir.'/generation');
         @file_put_contents($this->dir.'/disabled','invalidation failed');
@@ -118,7 +140,13 @@ final class HtmlPageCache
         if (!$this->writer) return;
         $callbacks=$this->mutationCallbacks;$this->mutationCallbacks=[];
         try {
-            foreach ($callbacks as $callback) $callback();
+            foreach ($callbacks as $callback) {
+                try {
+                    $callback();
+                } catch (\Throwable $error) {
+                    error_log('Cache cleanup failed: '.get_class($error));
+                }
+            }
         } finally {
             // Invalidate after commit, including when an object-cache callback fails.
             try { $this->invalidate(); }
@@ -146,11 +174,12 @@ final class HtmlPageCache
         $file = $this->entry($key);
         if (!is_file($file)) { $reason='no-entry'; return null; }
         $reason = 'invalid-entry';
-        if (filesize($file)>self::SHARD_BYTES) return null;
-        $raw = @file_get_contents($file); if (!is_string($raw) || strlen($raw)>self::SHARD_BYTES) return null;
+        $raw = @file_get_contents($file,false,null,0,self::SHARD_BYTES+1);
+        if (!is_string($raw) || strlen($raw)>self::SHARD_BYTES) return null;
         $newline = strpos($raw,"\n"); if ($newline===false || $newline>8192) return null;
         $meta = json_decode(substr($raw,0,$newline),true);
-        if (!is_array($meta) || !isset($meta['expires']) || !is_array($meta['headers']??null)) return null;
+        if (!is_array($meta) || !is_int($meta['expires']??null) || !is_int($meta['created']??null)
+            || !is_array($meta['headers']??null)) return null;
         if ($meta['expires']<=($this->clock)()) { $reason='expired'; return null; }
         $guard = $this->guard(); if (!$guard) { $reason='writer-lock'; return null; }
         try {
@@ -189,7 +218,7 @@ final class HtmlPageCache
         // its own disk budget; atomic rename is the guarded publication point.
         $file=$this->entry($key);$shard=dirname($file);
         if (!is_dir($shard) && !@mkdir($shard,0700,true) && !is_dir($shard)) return false;
-        $tmp=@tempnam($shard,'.html-');if($tmp===false)return false;
+        $tmp=$this->temporaryIn($shard);if($tmp===false)return false;
         $shardLock=null;
         try {
             if (@file_put_contents($tmp,$data)!==strlen($data)) return false;
@@ -233,11 +262,12 @@ final class HtmlPageCache
         @mkdir($this->dir.'/locks',0700,true);
         $lock=@fopen($this->dir.'/locks/'.substr($key,0,3).'.lock','c');
         if (!$lock) { self::$lastReason='render-lock'; header('X-Page-Cache: BYPASS'); return false; }
-        $deadline=microtime(true)+15;
+        $deadline=hrtime(true)+self::RENDER_WAIT_NS;
         while (!flock($lock,LOCK_EX|LOCK_NB)) {
             if ($entry=$this->read($key)) { fclose($lock);$this->emit($entry,$method);return true; }
-            if (microtime(true)>=$deadline) { self::$lastReason='render-lock'; fclose($lock);header('X-Page-Cache: BYPASS');return false; }
-            usleep(50000);
+            $left=$deadline-hrtime(true);
+            if ($left<=0) { self::$lastReason='render-lock'; fclose($lock);header('X-Page-Cache: BYPASS');return false; }
+            usleep((int)min(50000,ceil($left/1000)));
         }
         if ($entry=$this->read($key,self::$lastReason)) { flock($lock,LOCK_UN);fclose($lock);$this->emit($entry,$method);return true; }
         $guard=$this->guard();

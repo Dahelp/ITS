@@ -91,7 +91,20 @@ if ($method === 'GET' || $method === 'HEAD') {
 $needSession = \app\services\SessionPolicy::needsSession($pathOnly, $method, $_COOKIE, $_GET);
 
 if ($needSession && session_status() === PHP_SESSION_NONE) {
-    session_start();
+    try { $sessionStarted = @session_start(); }
+    catch (\Throwable $error) { $sessionStarted = false; }
+    if (!$sessionStarted) {
+        error_log('Session storage unavailable at request bootstrap');
+        if (!\app\services\SessionPolicy::mayRenderAsGuest($pathOnly,$method,$_GET)) {
+            http_response_code(503);
+            header('Retry-After: 30');
+            header('Content-Type: text/plain; charset=UTF-8');
+            if ($method !== 'HEAD') echo 'Сессия временно недоступна. Повторите запрос позже.';
+            exit;
+        }
+        $_SESSION = [];
+        if (session_status() === PHP_SESSION_NONE) session_id('');
+    }
 }
 
 if (!empty($_GET['debug'])) {
@@ -186,16 +199,16 @@ foreach ($legacyFilterRedirects as $prefix => $targetUrl) {
 }
 
 
-require_once dirname(__DIR__) . '/app/services/HtmlPageCache.php';
-require_once dirname(__DIR__) . '/app/services/PublicViewCounter.php';
-\app\services\PublicViewCounter::record($_SERVER);
-$htmlPageCache = \app\services\HtmlPageCache::instance();
-// Covers admin modules using PDO directly as well as stateful legacy GET actions.
-if ((str_starts_with($pathOnly,'/admin/') && ($method==='POST' || preg_match('~/(?:add|edit|delete|save|update|import|copy|clear|refresh|change|apply|sync|set)[a-z-]*(?:/|$)~i',$pathOnly)))
-    || preg_match('~^/cron/(?:refresh|import|sync|update)~i',$pathOnly)) {
-    $htmlPageCache->beginMutation();
-}
 try {
+    require_once dirname(__DIR__) . '/app/services/HtmlPageCache.php';
+    require_once dirname(__DIR__) . '/app/services/PublicViewCounter.php';
+    \app\services\PublicViewCounter::record($_SERVER);
+    $htmlPageCache = \app\services\HtmlPageCache::instance();
+    // Covers admin modules using PDO directly as well as stateful legacy GET actions.
+    if ((str_starts_with($pathOnly,'/admin/') && ($method==='POST' || preg_match('~/(?:add|edit|delete|save|update|import|copy|clear|refresh|change|apply|sync|set)[a-z-]*(?:/|$)~i',$pathOnly)))
+        || preg_match('~^/cron/(?:refresh|import|sync|update)~i',$pathOnly)) {
+        $htmlPageCache->beginMutation();
+    }
     if ($htmlPageCache->handle($_SERVER,$_COOKIE)) exit;
 } catch (\Throwable $cacheError) {
     header('X-Page-Cache: BYPASS');

@@ -22,6 +22,10 @@ check(SessionPolicy::needsSession('/cart/show','GET',[session_name()=>'0'],[]),'
 check(SessionPolicy::needsSession('/cart/show','POST',[],[]),'POST remains stateful');
 check(SessionPolicy::needsSession('/cart/show','GET',[],['lead_form'=>'1']),'explicit preparation still starts session');
 check(SessionPolicy::needsSession('/cart/add','GET',[],[]),'adding to guest cart starts session');
+check(SessionPolicy::mayRenderAsGuest('/category/test','GET',[]),'public listing can degrade to guest on storage failure');
+foreach ([['/cart/show','GET',[]],['/category/test','POST',[]],['/category/test','GET',['lead_form'=>'1']],['/cron/sync','GET',[]]] as [$path,$method,$query]) {
+    check(!SessionPolicy::mayRenderAsGuest($path,$method,$query),'stateful requests never degrade to guest: '.$path);
+}
 $_SERVER['REQUEST_URI']='/catalog/shiny?utm_source=test'; $_GET=['catalog/shiny'=>''];
 $field=LeadForm::tokenField('callback');
 check(session_status()===PHP_SESSION_NONE && str_contains($field,'value=""'),'public render remains session-free');

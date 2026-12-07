@@ -4,7 +4,7 @@ $root=realpath($argv[1]??'');if(!$root)throw new RuntimeException('Invalid audit
 @mkdir(__DIR__.'/reports',0700,true);
 // Historic incident evidence. Export only normalized categories and public paths,
 // never IP addresses, log messages, query strings, user agents or credentials.
-$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[]];
+$incident=['files'=>[],'status_counts'=>[],'php_errors'=>[],'access_5xx'=>[],'db_failures_by_minute'=>[]];
 $incidentDates=['2026-11-24','2026-12-03','2026-12-04','2026-12-05'];
 $logPaths=[];
 foreach([$root,dirname($root),$root.'/logs',dirname($root).'/logs',$root.'/public',$root.'/tmp'] as $dir){
@@ -34,6 +34,8 @@ foreach(array_slice($logPaths,0,100,true) as $path=>$label){
   }
   if(!preg_match('~fatal|exception|Текст ошибки|AH\d+|503|500|timeout|max.?clients|resource limit|session_start~i',$line))continue;
   $kind=match(true){
+   (bool)preg_match('~Нет соединения с БД~iu',$line)=>'database-connection-test-failed',
+   (bool)preg_match('~Too many connections|SQLSTATE\[HY000\].*1040~i',$line)=>'database-connection-limit',
    (bool)preg_match('~Allowed memory size|out of memory~i',$line)=>'memory',
    (bool)preg_match('~session_start|session data~i',$line)=>'session',
    (bool)preg_match('~HtmlPageCache|html-page-cache|PageCacheTiming~i',$line)=>'page-cache',
@@ -45,6 +47,9 @@ foreach(array_slice($logPaths,0,100,true) as $path=>$label){
   $locations=[];if(preg_match_all('~(?:/|\\\\)((?:app|public|vendor/ishop)/[A-Za-z0-9_./-]+\.php)(?::(\d+))?~',$line,$matches,PREG_SET_ORDER))foreach(array_slice($matches,0,2)as$loc)$locations[]=$loc[1].(isset($loc[2])?':'.$loc[2]:'');
   $group=$kind.($locations?' '.implode(' ',$locations):'');
   $incident['php_errors'][$day][$group]=($incident['php_errors'][$day][$group]??0)+1;
+  if(str_starts_with($kind,'database')){
+   $incident['db_failures_by_minute'][$day][$minute][$kind]=($incident['db_failures_by_minute'][$day][$minute][$kind]??0)+1;
+  }
  }
  if($compressed)gzclose($handle);else fclose($handle);
  $incident['files'][]=['log'=>$label,'size'=>$size,'scan_limited'=>$tail||$bytes>=$limit,'earliest_date'=>$first,'latest_date'=>$last,'target_date_lines'=>$dates];

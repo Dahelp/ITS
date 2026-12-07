@@ -56,9 +56,19 @@ final class SessionPolicy
                 header('Cache-Control: no-cache');
             }
             if ($method === 'GET' && http_response_code() === 200) {
-                require_once __DIR__.'/PageCacheTiming.php';
-                PageCacheTiming::record($path, $method, $headers);
+                try {
+                    require_once __DIR__.'/PageCacheTiming.php';
+                    PageCacheTiming::record($path, $method, $headers);
+                } catch (\Throwable $error) {
+                    error_log('Cache timing unavailable: '.get_class($error));
+                }
             }
         });
+    }
+
+    public static function mayRenderAsGuest(string $path, string $method, array $query): bool
+    {
+        return in_array($method, ['GET','HEAD'],true) && ($query['lead_form'] ?? null) !== '1'
+            && (bool)preg_match('~^/(?:$|(?:catalog|category|product|cross|technics|pages|news|articles|services|promo)(?:/[a-z0-9._%+-]+)*/?$)~iD',$path);
     }
 }

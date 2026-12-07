@@ -66,7 +66,26 @@ check($cache->read($key)===null && (int)\RedBeanPHP\R::getCell('SELECT price FRO
 // A failed cleanup must not strand writers.lock for the rest of the process.
 $cache->beginMutation();
 $cache->onMutationEnd('fixture-failure',static function():void{throw new RuntimeException('expected cleanup failure');});
-try{$cache->endMutation();throw new RuntimeException('Cleanup error was not propagated');}
-catch(RuntimeException $expected){check($expected->getMessage()==='expected cleanup failure','unexpected cleanup error');}
+$remainingCleanupRan=false;
+$cache->onMutationEnd('fixture-remaining',static function()use(&$remainingCleanupRan):void{$remainingCleanupRan=true;});
+$cache->endMutation();
+check($remainingCleanupRan,'a failing cleanup does not skip the remaining callbacks');
 check($cache->stamp()!==null,'cleanup failure still invalidates and releases writer lock');
+$coldServer=array_replace($server,['REQUEST_URI'=>'/category/test/queue-probe']);
+$coldKey=HtmlPageCache::identity($coldServer,[]);
+mkdir($dir.'/locks');
+$lock=fopen($dir.'/locks/'.substr($coldKey,0,3).'.lock','c');
+check(flock($lock,LOCK_EX|LOCK_NB),'fixture holds cold render lock');
+$start=hrtime(true);
+try {
+    check(!$cache->handle($coldServer,[]) && HtmlPageCache::lastReason()==='render-lock','occupied render lock falls back to application');
+} finally {
+    fclose($lock);
+}
+$elapsed=(hrtime(true)-$start)/1e9;
+check($elapsed>=0.35 && $elapsed<1.5,'render wait has a short deadline: '.$elapsed);
+$blockedPath=$dir.'/not-a-directory';
+file_put_contents($blockedPath,'fixture');
+$unavailable=new HtmlPageCache($blockedPath);
+check(!$unavailable->handle($coldServer,[]) && $unavailable->stamp()===null,'unavailable cache fails open');
 echo "HTML cache: safe identities, cookie/query isolation, exact body, TTL, mutation race, token defence, corruption, kill switch and disk budget OK\n";
