@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Обращения · ITS Center</title>
+<title><?= isset($ws) ? 'Стратегия продвижения' : 'Обращения' ?> · ITS Center</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142c39;background:#f3f5f7;font:15px/1.5 system-ui}
 main,.bar{width:min(1120px,93%);margin:auto}header{background:#102e3d;color:white;padding:16px 0}
@@ -17,14 +17,15 @@ td,th{padding:12px;border-bottom:1px solid #e4ebee}th,small{color:#516675}.late{
 </style>
 <header><div class="bar"><strong><b>ITS</b> Center</strong>Учебная база
 <form method="post"><?= fields('role') ?><select name="actor" aria-label="Сотрудник"><?= options($people,$actor) ?></select><button>Сменить роль</button></form></div></header>
-<main><nav><a href="/">Обращения</a><a href="/?day=1">Мой день (<?= count($day) ?>)</a></nav>
+<main><nav><a href="/">Обращения</a><a href="/?day=1">Мой день (<?= count($day) ?>)</a><?php if ($strategyEnabled): ?><a href="/?strategy=1">Стратегия продвижения</a><?php endif ?></nav>
 <?php if ($flash): ?><p role="status" class="notice"><?= esc($flash) ?></p><?php endif ?>
-<?php if ($id !== ''): require __DIR__.'/Qualification.php';
+<?php if (isset($ws)): require __DIR__.'/Workspace.php';
+elseif ($id !== ''): require __DIR__.'/Qualification.php';
 elseif (isset($_GET['day'])): ?>
 <h1>Мой день</h1>
 <?php if (!$day): ?><section>Открытых задач нет</section><?php endif ?>
-<?php foreach ($day as $t): ?><section><a href="/?id=<?= esc($t['context_id']) ?>"><?= esc($t['title']) ?></a>
-<span class="<?= $t['overdue']?'late':'' ?>"><?= $t['overdue']?'Просрочено · ':'' ?><?= date('d.m.Y H:i',$t['due']) ?> МСК</span></section><?php endforeach ?>
+<?php foreach ($day as $t): ?><section><a href="<?= $t['kind']==='initiative' ? '/?strategy=1&amp;task='.esc($t['id']) : '/?id='.esc($t['context_id']) ?>"><?= esc($t['title']) ?></a>
+<span class="<?= $t['overdue']?'late':'' ?>"><?= $t['overdue']?'Просрочено · ':'' ?><?= $t['due'] ? date('d.m.Y H:i',$t['due']).' МСК' : 'Без срока' ?></span></section><?php endforeach ?>
 <?php else: ?>
 <div class="bar" style="width:100%"><h1>Обращения</h1>
 <?php if ($actor === 11): ?>

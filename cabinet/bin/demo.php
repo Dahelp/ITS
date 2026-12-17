@@ -31,6 +31,11 @@ if (!is_file($file)) {
 }
 $db = new Store(new PDO('sqlite:'.$file));
 $db->db->exec('PRAGMA foreign_keys=ON');
+$strategyEnabled = getenv('ITS_STRATEGY_DISABLED') !== '1';
+if (!$strategyEnabled && isset($_GET['strategy'])) {
+    http_response_code(503);
+    exit('Раздел временно отключён');
+}
 $actor = $_SESSION['actor'] ?? 11;
 $people = [11=>'Руководитель',12=>'Анна',13=>'Михаил'];
 $states = ['new'=>'Новые','working'=>'В работе','qualified'=>'Квалифицированы','closed'=>'Закрыты'];
@@ -65,9 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'role' && isset($people[(int)$_POST['actor']])) {
         $_SESSION['actor'] = (int)$_POST['actor'];
 
-        header('Location: /',true,303);
+        header(isset($_GET['strategy']) ? 'Location: /?strategy=1' : 'Location: /',true,303);
         exit;
     }
+    if (isset($_GET['strategy'])) require __DIR__.'/strategy.php';
     if ($action === 'sample' && $actor === 11) {
         $intent = $_POST['intent'] ?? '';
         if (!is_string($intent) || !preg_match('/^[a-f0-9]{64}$/D',$intent)) {
@@ -112,6 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
+if (isset($_GET['strategy'])) require __DIR__.'/strategy.php';
 $filter = array_intersect_key($_GET,array_flip(['from','to','source','owner'])) + ReportFixture::FILTER;
 foreach (['owner','source'] as $key) {
     if (($filter[$key] ?? '') === '') unset($filter[$key]);
@@ -131,4 +138,7 @@ if (isset($_GET['export'])) {
 $flash = $_SESSION['flash'] ?? '';
 unset($_SESSION['flash']);
 $day = $tasks->day($actor,time());
+if (!$strategyEnabled) {
+    $day = array_filter($day,static fn($task)=>$task['kind']==='lead');
+}
 require dirname(__DIR__).'/views/Report.php';
