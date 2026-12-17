@@ -12,7 +12,7 @@ $admin = $policy->has('team');
 $workId = (string)($_GET['task'] ?? '');
 $base = '/?strategy=1';
 $tabs = ['table'=>'Таблица','board'=>'Доска','calendar'=>'Календарь','day'=>'Мой день'];
-if ($admin) $tabs += ['plan'=>'Цели и инициативы','import'=>'Импорт','metrics'=>'Метрики','regular'=>'Повторы и проверки'];
+if ($admin) $tabs += ['plan'=>'Цели и инициативы','import'=>'Импорт','metrics'=>'Метрики','regular'=>'Повторы и проверки','progress'=>'Разработка ITS'];
 $tab = isset($tabs[$_GET['view'] ?? '']) ? $_GET['view'] : 'table';
 $keys = array_flip(['q','display','direction','priority','owner','context_id','late']);
 $filters = array_intersect_key($_GET,$keys);
@@ -81,6 +81,11 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 $ws->bulk($ids,$priority,$hash);
                 unset($_SESSION['bulk']);
                 break;
+            case 'undo':
+                $kept = $import->undo((string)$_POST['batch']);
+                $message = $kept ? 'Сохранены для ручной сверки · '.implode(', ',$kept) : 'Откат выполнен';
+                $next = $base.'&view=import';
+                break;
             case 'apply':
                 if (getenv('ITS_IMPORT_DISABLED')==='1') throw new DomainException('Импорт выключен');
                 $n = $import->apply(ImportService::registry(),(int)$_POST['goal'],$_POST['token'],$_POST['choices'] ?? []);
@@ -131,7 +136,7 @@ $all = !$filters && $tab!=='day' ? $rows : $ws->rows();
 $goals = $initiatives = [];
 if ($admin) {
     $goals = $db->query('SELECT * FROM goals WHERE team=1 ORDER BY id')->fetchAll();
-    $initiatives = $db->query('SELECT i.* FROM initiatives i JOIN contexts c ON i.id=c.id WHERE c.team=1 ORDER BY i.rowid')->fetchAll();
+    $initiatives = $db->query('SELECT i.* FROM initiatives i JOIN contexts c ON i.id=c.id WHERE c.team=1 AND i.id NOT IN (SELECT object_id FROM archived_imports) ORDER BY i.rowid')->fetchAll();
 }
 $work = $all[$workId] ?? null;
 $labels = GraphModel::STATES;

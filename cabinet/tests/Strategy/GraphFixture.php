@@ -18,7 +18,7 @@ final class GraphFixture
 
     public static function install(Store $db): void
     {
-        foreach (['measurements'=>'Metrics','occurrences'=>'Recurrence'] as $table=>$migration) {
+        foreach (['archived_imports'=>'Undo','measurements'=>'Metrics','occurrences'=>'Recurrence'] as $table=>$migration) {
             if (!$db->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",[$table])->fetchColumn()) {
                 $db->atomic(fn()=>$db->db->exec(file_get_contents(__DIR__."/../../database/$migration.sql")));
             }

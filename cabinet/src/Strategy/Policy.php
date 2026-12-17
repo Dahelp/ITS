@@ -37,7 +37,7 @@ final class Policy
     public function task(string $id): array
     {
         $row = $this->db->query('SELECT t.*,w.*,i.title AS initiative FROM tasks t JOIN work w ON t.id=w.task
-            JOIN initiatives i ON i.id=t.context_id WHERE t.id=? AND t.team=?',[$id,$this->team])->fetch();
+            JOIN initiatives i ON i.id=t.context_id WHERE t.id=? AND t.team=? AND t.id NOT IN (SELECT object_id FROM archived_imports)',[$id,$this->team])->fetch();
         $this->check();
         if (!$row || (!$this->has('team') && $row['owner'] !== $this->actor
             && !($row['state']==='review' && $row['reviewer']===$this->actor))) {

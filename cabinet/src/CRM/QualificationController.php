@@ -32,6 +32,9 @@ final class QualificationController
                 return [409,[]];
             }
             return [200,$this->service->change($actor,$id,$version,$action,$data)];
+        } catch (\PDOException $error) {
+            if ($error->getCode() !== '23000') throw $error;
+            return [409,[]];
         } catch (\DomainException $error) {
             return [match ($error->getMessage()) {
                 'hidden'=>404, 'denied'=>403, 'conflict'=>409, default=>422

@@ -14,7 +14,7 @@ $taskLabels = ['ready'=>'К работе','active'=>'В работе','done'=>'�
 <?php if ($card['product']): ?><p><?= esc($card['product']['name']) ?> × <?= esc($card['quantity']) ?></p><?php endif ?>
 <?php if ($card['need']): ?><p>Потребность — <?= esc($card['need']) ?></p><?php endif ?>
 <?php if ($card['reason']): ?><p>Причина закрытия — <?= esc($card['reason']) ?></p><?php endif ?>
-<?php if ($card['client_id']): ?><p>Клиент — <?= esc($card['client_name']) ?></p><?php endif ?>
+<?php if ($card['client_id']): ?><p>Клиент — <?= esc($card['client_name']) ?> <?php if ($salesEnabled): ?><a href="/?sales=1&amp;client=<?= esc($card['client_id']) ?>">К сделкам</a><?php endif ?></p><?php endif ?>
 <?php if ($actor === 11 && $open): ?>
 <section><h2>Назначение и клиент</h2>
 <form method="post"><?= fields('assign',$v) ?>

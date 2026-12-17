@@ -19,6 +19,7 @@ if ($at<=time() && isset($all[$key]) && !in_array($all[$key]['state'],['done','c
 <?php endif; endforeach ?>
 <nav class="tabs"><?php foreach ($tabs as $k=>$label): ?><a class="<?= !$workId && $tab===$k?'chosen':'' ?>" href="<?= esc($base.'&view='.$k.($k==='day'?'':'&'.http_build_query($filters))) ?>"><?= esc($label) ?></a><?php endforeach ?></nav>
 <?php if ($workId!==''): require __DIR__.'/Review.php';
+elseif ($tab==='progress'): require __DIR__.'/Progress.php';
 elseif ($tab==='metrics'): require __DIR__.'/Metrics.php';
 elseif ($tab==='regular'): require __DIR__.'/Recurrence.php';
 elseif ($tab==='plan'): require __DIR__.'/Graph.php';

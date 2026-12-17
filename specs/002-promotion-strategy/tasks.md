@@ -60,8 +60,8 @@ FR-004 · STR-06 · SC-003. Независимая проверка на фик�
 - [x] T023 [P] [US4] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/Strategy/ImportContractTest.php.
 - [x] T024 [P] [US4] Подготовить независимый набор и ожидаемые результаты US4 из quickstart.md в cabinet/tests/Strategy/ImportFixture.php.
 - [x] T025 [US4] Реализовать модель, ограничения и индексы проекции в cabinet/src/Strategy/ImportModel.php и необходимые изменения схемы в cabinet/database/Import.sql. По data-model.md — Origin.key.
-- [ ] T026 [US4] Сверять три версии по полям, применять подтверждённый пакет идемпотентно и сохранять журнал отката. Файл cabinet/src/Strategy/ImportService.php.
-- [ ] T027 [US4] Подключить предпросмотр с выбором конфликтов и итогом пакета через cabinet/src/Strategy/ImportController.php и cabinet/views/Import.php по contracts/interface.md.
+- [x] T026 [US4] Сверять три версии по полям, применять подтверждённый пакет идемпотентно и сохранять журнал отката. Файл cabinet/src/Strategy/ImportService.php.
+- [x] T027 [US4] Подключить предпросмотр с выбором конфликтов и итогом пакета через cabinet/src/Strategy/ImportController.php и cabinet/views/Import.php по contracts/interface.md.
 - [x] T028 [US4] Проверить сценарий фазы и граничные случаи в cabinet/tests/Strategy/ImportFlowTest.php, сверить результат с quickstart.md.
 
 ## Phase 7 — US5 · Недельный эффект (P2)
@@ -93,7 +93,7 @@ FR-006 · STR-07 · SC-003. Независимая проверка на фик�
 ## Phase 9 — Polish
 
 - [ ] T041 Выполнить все SC из quickstart.md, записать фактические результаты, ошибки и замеры в docs/cabinet/StrategyAcceptance.md.
-- [ ] T042 Отрепетировать отключение и сверку по plan.md, зафиксировать условия остановки и восстановления в docs/cabinet/StrategyRollback.md.
+- [x] T042 Отрепетировать отключение и сверку по plan.md, зафиксировать условия остановки и восстановления в docs/cabinet/StrategyRollback.md.
 
 ## Dependencies & Execution Order
 

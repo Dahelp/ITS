@@ -52,7 +52,7 @@ final class GraphService
         $this->p->check('team');
         return $this->db->atomic(function () use ($d) {
             $context = $d['initiative'] ?? '';
-            if (!$this->db->query('SELECT 1 FROM initiatives i JOIN contexts c ON i.id=c.id WHERE i.id=? AND c.team=?',
+            if (!$this->db->query('SELECT 1 FROM initiatives i JOIN contexts c ON i.id=c.id WHERE i.id=? AND c.team=? AND i.id NOT IN (SELECT object_id FROM archived_imports)',
                 [$context,$this->p->team])->fetchColumn()) throw new DomainException('Выберите инициативу');
             $owner = empty($d['owner']) ? null : (int)$d['owner'];
             $reviewer = empty($d['reviewer']) ? null : (int)$d['reviewer'];

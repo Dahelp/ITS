@@ -36,6 +36,8 @@ if (!$strategyEnabled && isset($_GET['strategy'])) {
     http_response_code(503);
     exit('Раздел временно отключён');
 }
+$salesEnabled = getenv('ITS_SALES_DISABLED') !== '1';
+if ($salesEnabled) ITS\CRM\SalesService::install($db);
 $actor = $_SESSION['actor'] ?? 11;
 $people = [11=>'Руководитель',12=>'Анна',13=>'Михаил'];
 $states = ['new'=>'Новые','working'=>'В работе','qualified'=>'Квалифицированы','closed'=>'Закрыты'];
@@ -74,6 +76,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     if (isset($_GET['strategy'])) require __DIR__.'/strategy.php';
+    if ($salesEnabled && isset($_GET['sales'])) {
+        $service = new ITS\CRM\SalesService($db,$actor);
+        try {
+            if ($action==='profile') {
+                $service->profile((string)$_POST['lead'],(string)$_POST['client'],$v,$_POST);
+            } elseif ($action==='deal') {
+                $service->create((string)$_POST['lead'],$v,$_POST);
+            } elseif ($action==='stage') {
+                $service->advance((int)$_POST['deal'],$v,(string)$_POST['next'],(string)($_POST['reason'] ?? ''));
+            } else {
+                throw new DomainException('invalid');
+            }
+            $_SESSION['flash'] = $action==='profile' ? 'Профиль сохранён' : 'Сделка сохранена';
+        } catch (DomainException $error) {
+            $_SESSION['flash'] = match ($error->getMessage()) {
+                'hidden','denied'=>'Нет доступа', 'invalid'=>'Заполните обязательные поля и причину проигрыша',
+                default=>$error->getMessage()
+            };
+        } catch (PDOException | TypeError) {
+            $_SESSION['flash'] = 'Не удалось сохранить. Обновите список.';
+        }
+        header('Location: /?sales=1',true,303);
+        exit;
+    }
     if ($action === 'sample' && $actor === 11) {
         $intent = $_POST['intent'] ?? '';
         if (!is_string($intent) || !preg_match('/^[a-f0-9]{64}$/D',$intent)) {
