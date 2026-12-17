@@ -46,10 +46,12 @@ $insightsEnabled = $catalogEnabled && getenv('ITS_INSIGHTS_DISABLED')!=='1';
 $automationEnabled = getenv('ITS_AUTOMATION_DISABLED')!=='1';
 if ($automationEnabled) ITS\Automation\Automation::install($db);
 $storefrontEnabled = $catalogEnabled && getenv('ITS_STOREFRONT_DISABLED')!=='1';
+$checkoutEnabled = $catalogEnabled && getenv('ITS_CHECKOUT_DISABLED')!=='1';
 $actor = $_SESSION['actor'] ?? 11;
+$checkout = new ITS\Storefront\Checkout($db,$_SESSION['checkout_key'] ??= bin2hex(random_bytes(32)),$actor);
 $people = [11=>'Руководитель',12=>'Анна',13=>'Михаил'];
 $states = ['new'=>'Новые','working'=>'В работе','qualified'=>'Квалифицированы','closed'=>'Закрыты'];
-$sources = ['search'=>'Поиск','unknown'=>'Неизвестно'];
+$sources = ['storefront'=>'Учебная витрина','search'=>'Поиск','unknown'=>'Неизвестно'];
 $api = new QualificationController(new QualificationService($db),$csrf);
 $tasks = new Tasks($db);
 $id = (string)($_GET['id'] ?? '');
@@ -75,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         http_response_code(403);
         exit;
     }
+    if (isset($_GET['store'])) require __DIR__.'/checkout.php';
     $action = (string)($_POST['action'] ?? '');
     $v = (int)($_POST['version'] ?? 0);
     $code = 422;

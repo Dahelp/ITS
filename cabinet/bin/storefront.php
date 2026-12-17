@@ -27,7 +27,7 @@ try {
     $comparison = [];
 }
 $routes = $audit->routes();
-$checks = $audit->products(static function ($product,$sku,$catalog) {
+$checks = $audit->products(static function ($product,$sku,$catalog) use ($checkout,$checkoutEnabled,$csrf,$actor) {
     ob_start();
     try {
         require __DIR__.'/../views/Product.php';

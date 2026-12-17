@@ -11,7 +11,10 @@ $taskLabels = ['ready'=>'К работе','active'=>'В работе','done'=>'�
 <a href="?<?= esc(http_build_query($filter)) ?>">← К выборке</a>
 <h1>Обращение № <?= esc($id) ?></h1>
 <p><?= esc($states[$card['status']]) ?> · <?= esc($people[$card['owner']] ?? 'Без назначения') ?> · <?= esc($card['phone']) ?> · <?= esc($sources[$card['source']] ?? $card['source']) ?></p>
-<?php if ($card['product']): ?><p><?= esc($card['product']['name']) ?> × <?= esc($card['quantity']) ?></p><?php endif ?>
+<?php if ($card['product']): ?><p><?= esc($card['product']['name']) ?> × <?= esc($card['quantity']) ?>
+<?php if (isset($card['product']['sku'],$card['product']['price'])): ?>
+· <?= esc($card['product']['sku']) ?> · <?= number_format((float)$card['product']['price'],2,',',' ') ?> ₽ за шт.
+<?php endif ?></p><?php endif ?>
 <?php if ($card['need']): ?><p>Потребность — <?= esc($card['need']) ?></p><?php endif ?>
 <?php if ($card['reason']): ?><p>Причина закрытия — <?= esc($card['reason']) ?></p><?php endif ?>
 <?php if ($card['client_id']): ?><p>Клиент — <?= esc($card['client_name']) ?> <?php if ($salesEnabled): ?><a href="/?sales=1&amp;client=<?= esc($card['client_id']) ?>">К сделкам</a><?php endif ?></p><?php endif ?>

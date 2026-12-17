@@ -39,6 +39,10 @@ try {
     exit;
 }
 if (isset($product)) {
+    if (isset($_GET['store'])) {
+        $receipt = $_SESSION['receipt'][$sku] ?? null;
+        unset($_SESSION['receipt'][$sku]);
+    }
     require __DIR__.'/../views/Product.php';
     exit;
 }

@@ -1,8 +1,8 @@
 <?php
 if (!$admin) return;
 $packages = ['001-crm-lead-intake'=>'CRM · приём обращений','002-promotion-strategy'=>'Стратегия продвижения',
-    '003-sales-pipeline'=>'Клиенты и сделки','004-quotes-orders'=>'КП и заказы','005-catalog-cms'=>'Каталог и CMS','006-seo-analytics'=>'SEO и аналитика','007-automation'=>'Автоматизация','008-storefront'=>'Перенос витрины'];
-$proof = ['001-crm-lead-intake'=>'CRMAcceptance','002-promotion-strategy'=>'StrategyAcceptance','003-sales-pipeline'=>'SalesAcceptance','004-quotes-orders'=>'OrderAcceptance','005-catalog-cms'=>'CatalogAcceptance','006-seo-analytics'=>'InsightsAcceptance','007-automation'=>'AutomationAcceptance','008-storefront'=>'StorefrontAcceptance'];
+    '003-sales-pipeline'=>'Клиенты и сделки','004-quotes-orders'=>'КП и заказы','005-catalog-cms'=>'Каталог и CMS','006-seo-analytics'=>'SEO и аналитика','007-automation'=>'Автоматизация','008-storefront'=>'Перенос витрины','009-storefront-intake'=>'Заявки с витрины'];
+$proof = ['001-crm-lead-intake'=>'CRMAcceptance','002-promotion-strategy'=>'StrategyAcceptance','003-sales-pipeline'=>'SalesAcceptance','004-quotes-orders'=>'OrderAcceptance','005-catalog-cms'=>'CatalogAcceptance','006-seo-analytics'=>'InsightsAcceptance','007-automation'=>'AutomationAcceptance','008-storefront'=>'StorefrontAcceptance','009-storefront-intake'=>'CheckoutAcceptance'];
 $repo = 'https://github.com/Dahelp/ITS/blob/planning/crm-spec-kit-test/';
 ?>
 <h2>Разработка ITS</h2>

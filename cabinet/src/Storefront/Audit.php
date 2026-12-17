@@ -51,13 +51,13 @@ final class Audit
                 continue;
             }
             $html = $render($product,$sku,$catalog);
-            $issues = self::inspect($html,$base);
+            $issues = self::inspect($html,$base,Checkout::path($sku));
             $rows[] = ['sku'=>$sku,'status'=>200,'issues'=>$issues,'revision'=>$product['live']];
         }
         return $rows;
     }
 
-    public static function inspect(string $html,array $base): array
+    public static function inspect(string $html,array $base,?string $path=null): array
     {
         $doc = new \DOMDocument();
         $doc->loadHTML('<?xml encoding="utf-8" ?>'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);
@@ -69,17 +69,22 @@ final class Audit
                 $issues[] = ['seo'=>'Title','title'=>'H1','description'=>'Метаописание'][$key].' отличается от версии 1';
             }
         }
-        if (!$xpath->query('//link[@rel="canonical" and normalize-space(@href)!=""]')->length) $issues[] = 'Нет canonical';
+        $links = $xpath->query('//link[@rel="canonical" and normalize-space(@href)!=""]/@href');
+        if (!$links->length) $issues[] = 'Нет canonical';
+        elseif ($links->length!==1 || ($path!==null && $links->item(0)->textContent!=='http://'.($_SERVER['HTTP_HOST'] ?? '').$path)) {
+            $issues[] = 'Неверный canonical';
+        }
         $form = $xpath->query('//form[.//input[@name="oneclick"]]')->item(0);
         if (!$form instanceof \DOMElement) {
             $issues[] = 'Нет формы oneclick';
         } else {
             if (strtoupper($form->getAttribute('method'))!=='POST') $issues[] = 'Метод oneclick отличается';
-            foreach (['quantity','product_id','tell_modal'] as $name) {
+            if ($path!==null && $form->getAttribute('action')!==$path) $issues[] = 'Неверный адрес oneclick';
+            foreach (['quantity','product_id','tell_modal','csrf','consent','intent','signature'] as $name) {
                 if (!$xpath->query('.//*[@name="'.$name.'"]',$form)->length) $issues[] = 'Нет поля '.$name;
             }
         }
-        if (!str_contains($html,'VKORZINU')) $issues[] = 'Не найден маркер цели VKORZINU';
+        if (!$xpath->query('//form[@data-goal="VKORZINU" and .//input[@name="action" and @value="cart"]]')->length) $issues[] = 'Не найден маркер цели VKORZINU';
         return $issues;
     }
 }

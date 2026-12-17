@@ -37,6 +37,7 @@ $money = static fn($n)=>number_format($n/100,2,',',' ').' ₽';
 <?php endforeach ?></tbody></table>
 <small>Запрет обхода не заменяет noindex. При запрете робот может не прочитать директиву на странице.</small></section>
 <section id="events"><h2>Сверка заявок · CRM и журнал событий</h2>
+<?php if ($checkoutEnabled): ?><p>Добавлений в учебную корзину (VKORZINU) · <?= count($_SESSION['basket']['events'] ?? []) ?>. События остаются в этой сессии.</p><?php endif ?>
 <p>Заявка учитывается один раз при наличии серверного события lead.created. Начальные учебные записи загружены без событий.</p>
 <table><thead><tr><th>Источник</th><th>В CRM</th><th>Подтверждено</th><th>Без события</th><th>Лишние события</th></tr></thead>
 <tbody><?php foreach ($channels as $ch): ?><tr><td><?= esc($sources[$ch['channel']] ?? 'Другие') ?></td>

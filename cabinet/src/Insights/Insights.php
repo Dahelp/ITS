@@ -74,7 +74,7 @@ final class Insights
     {
         $this->authorize();
         return $this->db->query("WITH matched AS (
-            SELECT l.number,CASE WHEN l.source='search' THEN 'search' WHEN l.source='unknown' THEN 'unknown'
+            SELECT l.number,CASE WHEN l.source='search' THEN 'search' WHEN l.source='unknown' THEN 'unknown' WHEN l.source='storefront' THEN 'storefront'
                 ELSE 'other' END AS channel, count(a.event_id) AS n
             FROM leads l LEFT JOIN activity a ON a.lead_id=l.number AND a.change_code='lead.created'
             WHERE l.team=1 GROUP BY l.number,l.source)
