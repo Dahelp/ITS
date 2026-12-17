@@ -47,6 +47,7 @@ $automationEnabled = getenv('ITS_AUTOMATION_DISABLED')!=='1';
 if ($automationEnabled) ITS\Automation\Automation::install($db);
 $storefrontEnabled = $catalogEnabled && getenv('ITS_STOREFRONT_DISABLED')!=='1';
 $checkoutEnabled = $catalogEnabled && getenv('ITS_CHECKOUT_DISABLED')!=='1';
+$dashboardEnabled = getenv('ITS_DASHBOARD_DISABLED')!=='1';
 $actor = $_SESSION['actor'] ?? 11;
 $checkout = new ITS\Storefront\Checkout($db,$_SESSION['checkout_key'] ??= bin2hex(random_bytes(32)),$actor);
 $people = [11=>'Руководитель',12=>'Анна',13=>'Михаил'];
@@ -71,6 +72,7 @@ function options(array $items, mixed $current): string {
     return $html;
 }
 
+if ($_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['dashboard'])) require __DIR__.'/dashboard.php';
 if ($_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['orders'],$_GET['print'])) require __DIR__.'/orders.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_string($_POST['csrf'] ?? null) || !hash_equals($csrf,$_POST['csrf'])) {
@@ -84,6 +86,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'role' && isset($people[(int)$_POST['actor']])) {
         $_SESSION['actor'] = (int)$_POST['actor'];
 
+        if (isset($_GET['dashboard']) && $dashboardEnabled) {
+            header('Location: /?dashboard=1',true,303);
+            exit;
+        }
         header(isset($_GET['strategy']) ? 'Location: /?strategy=1' : 'Location: /',true,303);
         exit;
     }
