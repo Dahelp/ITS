@@ -1,18 +1,18 @@
 # Tasks — CRM-пилот
 
-Пути от корня репозитория. Все изменения относятся к будущей реализации. [План](plan.md) · [Интерфейс](contracts/interface.md) · [Приёмка](quickstart.md)
+Пути от корня репозитория. Отметки T002–T013 относятся к локальному стенду. Утверждение production-стека, сетевое подключение и пользовательская приёмка не проводились. См. [стек](../../docs/cabinet/stack.md), [проверки](../../cabinet/README.md) и [восстановление](../../docs/cabinet/restore.md). [План](plan.md) · [Интерфейс](contracts/interface.md) · [Приёмка](quickstart.md)
 
 ## Phase 1 — Setup
 
 - [x] T001 Зафиксировать в docs/cabinet/discovery.md инвентарь маршрутов, источников, 1С, внешней CRM, URL и baseline без предположений о production.
-- [ ] T002 В docs/cabinet/stack.md проверить ADR-01, согласовать правила, выбрать стек и прототип UI, подготовить cabinet/composer.json и lock.
+- [x] T002 В docs/cabinet/stack.md проверить ADR-01, согласовать правила, выбрать стек и прототип UI, подготовить cabinet/composer.json и lock.
 
 ## Phase 2 — Foundation
 
-- [ ] T003 Подготовить изолированный стенд и CI в cabinet/ci/check.php с lint, анализом, audit, PHPUnit, проверкой миграций, запретом исходящих вызовов и синтетическим cabinet/bin/fixture.php.
-- [ ] T004 Создать миграцию cabinet/database/Core.sql и политику cabinet/src/Core/Access.php с отказом по умолчанию, привязкой сотрудников и аудитом. По data-model.md — Member.scope, Task.context, Task.owner, Task.due, Task.state, Task.version, Activity.subject, Material.task, Outbox.key.
-- [ ] T005 Реализовать общие переходы, обсуждения, файлы, чек-листы, уведомления, повторы доставки и выборку дня в cabinet/src/Core/Tasks.php и cabinet/src/Core/Outbox.php.
-- [ ] T006 Доказать в cabinet/tests/Core/IsolationTest.php восстановление стенда, разделение команд, отзыв доступа, безопасный replay и отключение отправок. Записать время восстановления в docs/cabinet/restore.md.
+- [x] T003 Подготовить изолированный стенд и CI в cabinet/ci/check.php с lint, анализом, audit, PHPUnit, проверкой миграций, запретом исходящих вызовов и синтетическим cabinet/bin/fixture.php.
+- [x] T004 Создать миграцию cabinet/database/Core.sql и политику cabinet/src/Core/Access.php с отказом по умолчанию, привязкой сотрудников и аудитом. По data-model.md — Member.scope, Task.context, Task.owner, Task.due, Task.state, Task.version, Activity.subject, Material.task, Outbox.key.
+- [x] T005 Реализовать общие переходы, обсуждения, файлы, чек-листы, уведомления, повторы доставки и выборку дня в cabinet/src/Core/Tasks.php и cabinet/src/Core/Outbox.php.
+- [x] T006 Доказать в cabinet/tests/Core/IsolationTest.php восстановление стенда, разделение команд, отзыв доступа, безопасный replay и отключение отправок. Записать время восстановления в docs/cabinet/restore.md.
 
 ## Phase 3 — US1 · Сохранить обращение (P1)
 
@@ -20,13 +20,13 @@ FR-001, FR-002, FR-003, FR-009 · SC-001, SC-002. Независимая про�
 
 Параллельно после входа в фазу можно выполнить T007 и T008.
 
-- [ ] T007 [P] [US1] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/CRM/IntakeContractTest.php.
-- [ ] T008 [P] [US1] Подготовить независимый набор и ожидаемые результаты US1 из quickstart.md в cabinet/tests/CRM/IntakeFixture.php.
-- [ ] T009 [US1] Реализовать модель, ограничения и индексы проекции в cabinet/src/CRM/IntakeModel.php и необходимые изменения схемы в cabinet/database/Intake.sql. По data-model.md — Intent.key, Lead.contact, Lead.snapshot, Lead.source, Lead.team.
-- [ ] T010 [US1] Атомарно принять намерение, снимок, историю и outbox с обработкой гонки и потери ответа. Файл cabinet/src/CRM/IntakeService.php.
-- [ ] T011 [US1] Подключить приём от адаптера и очередь руководителя через cabinet/src/CRM/IntakeController.php и cabinet/views/Intake.php по contracts/interface.md.
-- [ ] T012 [US1] В app/controllers/UserController.php и app/controllers/ProductController.php подключить app/services/CabinetIntake.php до guard по ADR-02, проверить старый путь при выключенном флаге и отсутствие двойной записи.
-- [ ] T013 [US1] Проверить сценарий фазы и граничные случаи в cabinet/tests/CRM/IntakeFlowTest.php, сверить результат с quickstart.md.
+- [x] T007 [P] [US1] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/CRM/IntakeContractTest.php.
+- [x] T008 [P] [US1] Подготовить независимый набор и ожидаемые результаты US1 из quickstart.md в cabinet/tests/CRM/IntakeFixture.php.
+- [x] T009 [US1] Реализовать модель, ограничения и индексы проекции в cabinet/src/CRM/IntakeModel.php и необходимые изменения схемы в cabinet/database/Intake.sql. По data-model.md — Intent.key, Lead.contact, Lead.snapshot, Lead.source, Lead.team.
+- [x] T010 [US1] Атомарно принять намерение, снимок, историю и outbox с обработкой гонки и потери ответа. Файл cabinet/src/CRM/IntakeService.php.
+- [x] T011 [US1] Подключить приём от адаптера и очередь руководителя через cabinet/src/CRM/IntakeController.php и cabinet/views/Intake.php по contracts/interface.md.
+- [x] T012 [US1] В app/controllers/UserController.php и app/controllers/ProductController.php подключить app/services/CabinetIntake.php до guard по ADR-02, проверить старый путь при выключенном флаге и отсутствие двойной записи.
+- [x] T013 [US1] Проверить сценарий фазы и граничные случаи в cabinet/tests/CRM/IntakeFlowTest.php, сверить результат с quickstart.md.
 
 ## Phase 4 — US2 · Назначить и квалифицировать (P2)
 

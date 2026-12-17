@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>ITS Center · Рабочий кабинет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#182934;font:16px/1.5 system-ui}
+header{background:#122938;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+b{color:#61e0b5}main{max-width:980px;margin:5vh auto;padding:0 5%}
+nav{display:flex;gap:24px;border-bottom:1px solid #ccd5dc}
+button,input,textarea{font:inherit;border:1px solid #becbd4;background:white;border-radius:6px;padding:10px 14px}
+button{cursor:pointer}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:12px 0}
+[aria-pressed=true]{color:#056451;border-color:#087960;font-weight:650}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:8px 0 24px;letter-spacing:-.03em}
+article{margin-top:32px}section{display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+aside,form{padding:24px;background:white;border:1px solid #dfe5ea;border-radius:10px}
+h2{font-size:18px;margin:0 0 16px}label,small{display:block;color:#506573}
+input,textarea{display:block;width:100%;margin:5px 0 18px;color:inherit}textarea{resize:vertical}
+form button{background:#06644f;color:white;border:0}output{display:block;margin-top:12px;color:#065742;overflow-wrap:anywhere}
+@media(max-width:680px){section{grid-template-columns:1fr}header,nav{font-size:14px}}
+</style>
+<header><strong><b>ITS</b> Center</strong>Тестовый кабинет</header>
+<main><nav><button aria-pressed="true">Клиент</button><button aria-pressed="false">Товар</button></nav>
+<article><small>Обращение № 104 · В работе</small><h1>Тестовая компания «Север»</h1>
+<section><aside><h2>История обращения</h2><small>10:15 · Один клик</small><p>Две шины для погрузчика. Уточнить срок поставки.</p><small>10:18 · Назначение</small><p>Менеджер отдела продаж</p></aside>
+<form><h2>Следующий шаг</h2><label>Действие<input required maxlength="120" placeholder="Уточнить наличие у поставщика"></label>
+<label>Срок<input type="datetime-local" required></label><button>Назначить себе</button><output></output></form></section></article>
+<article hidden><small>Каталог · SKU DEMO-02</small><h1>Карточка товара</h1>
+<section><aside><h2>Предпросмотр</h2><strong id="title">Шина для погрузчика</strong><p id="description">Для складской техники</p><small>Остаток из 1С · только чтение</small></aside>
+<form><h2>Редакционные поля</h2><label>Название<input required maxlength="120" value="Шина для погрузчика"></label>
+<label>Описание<textarea rows="3" required>Для складской техники</textarea></label><button>Обновить предпросмотр</button><output></output></form></section></article>
+<p><small>Демонстрационные данные. Изменения действуют до перезагрузки страницы.</small></p></main>
+<script>
+const tabs=document.querySelectorAll('nav button');
+tabs.forEach((tab,i)=>tab.onclick=()=>tabs.forEach((item,j)=>{
+  item.setAttribute('aria-pressed',String(i===j));
+  document.querySelectorAll('article')[j].hidden=i!==j;
+}));
+document.querySelectorAll('form').forEach((form,i)=>form.onsubmit=event=>{
+  event.preventDefault();
+  const [a,b]=form.elements;
+  if(!a.value.trim()||!b.value.trim()) return;
+  if(i){
+    document.getElementById('title').textContent=a.value;
+    document.getElementById('description').textContent=b.value;
+  }
+  form.querySelector('output').textContent=i?'Предпросмотр обновлён':'Назначено · '+a.value+' · '+b.value.replace('T',' ');
+});
+</script></html>

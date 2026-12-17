@@ -137,6 +137,14 @@ class ProductController extends AppController
         if (isset($post['oneclick'])) {
             if (session_status() !== PHP_SESSION_ACTIVE) session_start();
             try {
+                if (class_exists(\app\services\CabinetIntake::class, false) || isset($_SESSION['cabinet_tickets'])) {
+                    $number = \app\services\CabinetIntake::submit('oneclick', $post, $product);
+                    if ($number !== null) {
+                        $_SESSION['success'] = 'Заявка принята. Номер ' . $number;
+                        redirect();
+                        return;
+                    }
+                }
                 \app\services\LeadForm::guard('oneclick', $post);
                 if ($politika !== 'pk') throw new \DomainException('Подтвердите согласие на обработку данных.');
                 $tell_modal = \app\services\LeadForm::phone($post['tell_modal'] ?? '');

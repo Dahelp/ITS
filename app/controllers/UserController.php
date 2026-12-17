@@ -1005,6 +1005,14 @@ class UserController extends AppController {
     public function zvonokAction(){
         if (session_status() !== PHP_SESSION_ACTIVE) session_start();
         try {
+            if (class_exists(\app\services\CabinetIntake::class, false) || isset($_SESSION['cabinet_tickets'])) {
+                $number = \app\services\CabinetIntake::submit('callback', $_POST);
+                if ($number !== null) {
+                    $_SESSION['success'] = 'Заявка принята. Номер ' . $number;
+                    redirect();
+                    return;
+                }
+            }
             \app\services\LeadForm::guard('callback', $_POST);
             $phone = \app\services\LeadForm::phone($_POST['phone'] ?? '');
             $name = \app\services\LeadForm::text($_POST['name'] ?? '', 200);

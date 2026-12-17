@@ -28,7 +28,14 @@ final class LeadForm
     public static function token(string $scope): string
     {
         if (session_status() !== PHP_SESSION_ACTIVE && !session_start()) throw new \RuntimeException('Cannot start lead session');
-        return $_SESSION['lead_tokens'][$scope] ??= bin2hex(random_bytes(32));
+        if (!isset($_SESSION['lead_tokens'][$scope])) {
+            $token = bin2hex(random_bytes(32));
+            if (class_exists(CabinetIntake::class, false)) {
+                CabinetIntake::issue($scope, $token);
+            }
+            $_SESSION['lead_tokens'][$scope] = $token;
+        }
+        return $_SESSION['lead_tokens'][$scope];
     }
 
     public static function phone($value): string
