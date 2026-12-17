@@ -4,7 +4,7 @@
 
 ## Phase 1 — Setup
 
-- [ ] T001 Зафиксировать в docs/cabinet/discovery.md инвентарь маршрутов, источников, 1С, внешней CRM, URL и baseline без предположений о production.
+- [x] T001 Зафиксировать в docs/cabinet/discovery.md инвентарь маршрутов, источников, 1С, внешней CRM, URL и baseline без предположений о production.
 - [ ] T002 В docs/cabinet/stack.md проверить ADR-01, согласовать правила, выбрать стек и прототип UI, подготовить cabinet/composer.json и lock.
 
 ## Phase 2 — Foundation
