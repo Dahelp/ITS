@@ -13,7 +13,7 @@ function checkCommand(array $cmd): void
     }
 }
 
-foreach (['src','bin','tests','ci'] as $dir) {
+foreach (['src','bin','tests','ci','views'] as $dir) {
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir)) as $file) {
         if ($file->getExtension() === 'php') {
             checkCommand([PHP_BINARY,'-l',$file->getPathname()]);

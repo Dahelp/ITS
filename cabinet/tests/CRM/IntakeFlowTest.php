@@ -67,7 +67,20 @@ final class IntakeFlowTest extends TestCase
         self::assertSame('55.00',json_decode($snapshot,true)['product']['price']);
         CabinetIntake::sandbox(null);
         self::assertNull(CabinetIntake::submit('callback',['lead_token'=>'legacy']));
-        $this->expectException(\DomainException::class);
-        CabinetIntake::submit('callback',$post);
+        try {
+            CabinetIntake::submit('callback',$post);
+            self::fail('disabled adapter must not return to legacy');
+        } catch (\DomainException) {
+            self::assertSame(2,$db->query('SELECT count(*) FROM leads')->fetchColumn());
+        }
+        // Re-enable delivery after reconciliation. No second write for a pinned intent.
+        CabinetIntake::sandbox(static function ($data,$limited) use ($controller,$key) {
+            $body = json_encode($data,JSON_THROW_ON_ERROR);
+            return $controller->post($body,hash_hmac('sha256',$body,$key),$limited);
+        });
+        self::assertSame($number,CabinetIntake::submit('callback',$post));
+        foreach (['leads','outbox','activity'] as $table) {
+            self::assertSame(2,$db->query("SELECT count(*) FROM $table")->fetchColumn());
+        }
     }
 }

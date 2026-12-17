@@ -1,6 +1,6 @@
 # Tasks — CRM-пилот
 
-Пути от корня репозитория. Отметки T002–T013 относятся к локальному стенду. Утверждение production-стека, сетевое подключение и пользовательская приёмка не проводились. См. [стек](../../docs/cabinet/stack.md), [проверки](../../cabinet/README.md) и [восстановление](../../docs/cabinet/restore.md). [План](plan.md) · [Интерфейс](contracts/interface.md) · [Приёмка](quickstart.md)
+Пути от корня репозитория. Отметки T002–T025 и T027 относятся к локальному стенду. Утверждение production-стека, сетевое подключение и пользовательская приёмка не проводились. См. [стек](../../docs/cabinet/stack.md), [проверки](../../cabinet/README.md) и [восстановление](../../docs/cabinet/restore.md). [План](plan.md) · [Интерфейс](contracts/interface.md) · [Приёмка](quickstart.md)
 
 ## Phase 1 — Setup
 
@@ -34,12 +34,12 @@ FR-004, FR-005, FR-006, FR-007, FR-008, FR-011, FR-012 · SC-002, SC-003, SC-005
 
 Параллельно после входа в фазу можно выполнить T014 и T015.
 
-- [ ] T014 [P] [US2] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/CRM/QualificationContractTest.php.
-- [ ] T015 [P] [US2] Подготовить независимый набор и ожидаемые результаты US2 из quickstart.md в cabinet/tests/CRM/QualificationFixture.php.
-- [ ] T016 [US2] Реализовать модель, ограничения и индексы проекции в cabinet/src/CRM/QualificationModel.php и необходимые изменения схемы в cabinet/database/Qualification.sql. По data-model.md — Lead.owner, Lead.status, Lead.version, Client.contact, Lead.client.
-- [ ] T017 [US2] Проверять назначение, сопоставление клиента, квалификацию с задачей, закрытие и конфликт версий. Файл cabinet/src/CRM/QualificationService.php.
-- [ ] T018 [US2] Подключить карточку с историей, назначением, кандидатами и задачами дня через cabinet/src/CRM/QualificationController.php и cabinet/views/Qualification.php по contracts/interface.md.
-- [ ] T019 [US2] Проверить сценарий фазы и граничные случаи в cabinet/tests/CRM/QualificationFlowTest.php, сверить результат с quickstart.md.
+- [x] T014 [P] [US2] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/CRM/QualificationContractTest.php.
+- [x] T015 [P] [US2] Подготовить независимый набор и ожидаемые результаты US2 из quickstart.md в cabinet/tests/CRM/QualificationFixture.php.
+- [x] T016 [US2] Реализовать модель, ограничения и индексы проекции в cabinet/src/CRM/QualificationModel.php и необходимые изменения схемы в cabinet/database/Qualification.sql. По data-model.md — Lead.owner, Lead.status, Lead.version, Client.contact, Lead.client.
+- [x] T017 [US2] Проверять назначение, сопоставление клиента, квалификацию с задачей, закрытие и конфликт версий. Файл cabinet/src/CRM/QualificationService.php.
+- [x] T018 [US2] Подключить карточку с историей, назначением, кандидатами и задачами дня через cabinet/src/CRM/QualificationController.php и cabinet/views/Qualification.php по contracts/interface.md.
+- [x] T019 [US2] Проверить сценарий фазы и граничные случаи в cabinet/tests/CRM/QualificationFlowTest.php, сверить результат с quickstart.md.
 
 ## Phase 5 — US3 · Контролировать обработку (P3)
 
@@ -47,17 +47,19 @@ FR-008, FR-010 · SC-004, SC-005. Независимая проверка на �
 
 Параллельно после входа в фазу можно выполнить T020 и T021.
 
-- [ ] T020 [P] [US3] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/CRM/ReportContractTest.php.
-- [ ] T021 [P] [US3] Подготовить независимый набор и ожидаемые результаты US3 из quickstart.md в cabinet/tests/CRM/ReportFixture.php.
-- [ ] T022 [US3] Реализовать проекцию без собственной таблицы в cabinet/src/CRM/ReportModel.php и индексы исходных таблиц в cabinet/database/Report.sql. По data-model.md — Report.range.
-- [ ] T023 [US3] Построить общую выборку списка, отчёта и разрешённого экспорта с подсчётом уникальных лидов. Файл cabinet/src/CRM/ReportService.php.
-- [ ] T024 [US3] Подключить фильтры, переход из счётчика в список и экспорт через cabinet/src/CRM/ReportController.php и cabinet/views/Report.php по contracts/interface.md.
-- [ ] T025 [US3] Проверить сценарий фазы и граничные случаи в cabinet/tests/CRM/ReportFlowTest.php, сверить результат с quickstart.md.
+- [x] T020 [P] [US3] Зафиксировать ответы, ошибки и отказы доступа из contracts/interface.md в cabinet/tests/CRM/ReportContractTest.php.
+- [x] T021 [P] [US3] Подготовить независимый набор и ожидаемые результаты US3 из quickstart.md в cabinet/tests/CRM/ReportFixture.php.
+- [x] T022 [US3] Реализовать проекцию без собственной таблицы в cabinet/src/CRM/ReportModel.php и индексы исходных таблиц в cabinet/database/Report.sql. По data-model.md — Report.range.
+- [x] T023 [US3] Построить общую выборку списка, отчёта и разрешённого экспорта с подсчётом уникальных лидов. Файл cabinet/src/CRM/ReportService.php.
+- [x] T024 [US3] Подключить фильтры, переход из счётчика в список и экспорт через cabinet/src/CRM/ReportController.php и cabinet/views/Report.php по contracts/interface.md.
+- [x] T025 [US3] Проверить сценарий фазы и граничные случаи в cabinet/tests/CRM/ReportFlowTest.php, сверить результат с quickstart.md.
 
 ## Phase 6 — Polish
 
+[Протокол приёмки](../../docs/cabinet/CRMAcceptance.md) · SC-002 и SC-003 ожидают измерений. [Репетиция отключения](../../docs/cabinet/CRMRollback.md).
+
 - [ ] T026 Выполнить все SC из quickstart.md, записать фактические результаты, ошибки и замеры в docs/cabinet/CRMAcceptance.md.
-- [ ] T027 Отрепетировать отключение и сверку по plan.md, зафиксировать условия остановки и восстановления в docs/cabinet/CRMRollback.md.
+- [x] T027 Отрепетировать отключение и сверку по plan.md, зафиксировать условия остановки и восстановления в docs/cabinet/CRMRollback.md.
 
 ## Dependencies & Execution Order
 

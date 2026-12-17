@@ -20,6 +20,10 @@ final class Store
 
     public function atomic(callable $work): mixed
     {
+        // Nested operations participate in the caller transaction and propagate failures.
+        if ($this->db->inTransaction()) {
+            return $work();
+        }
         $this->db->beginTransaction();
         try {
             $result = $work();
