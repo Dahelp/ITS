@@ -2,6 +2,7 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= match (true) {
     isset($ws)=>'Стратегия продвижения',
+    isset($audit)=>'Перенос витрины',
     isset($engine)=>'Автоматизация',
     isset($insights)=>'SEO и аналитика',
     isset($_GET['catalog'])=>'Каталог и CMS',
@@ -23,9 +24,10 @@ td,th{padding:12px;border-bottom:1px solid #e4ebee}th,small{color:#516675}.late{
 </style>
 <header><div class="bar"><strong><b>ITS</b> Center</strong>Учебная база
 <form method="post"><?= fields('role') ?><select name="actor" aria-label="Сотрудник"><?= options($people,$actor) ?></select><button>Сменить роль</button></form></div></header>
-<main><nav><a href="/">Обращения</a><?php if ($salesEnabled): ?><a href="/?sales=1">Клиенты и сделки</a><?php endif ?><?php if ($ordersEnabled): ?><a href="/?orders=1">КП и заказы</a><?php endif ?><?php if ($catalogEnabled && in_array($actor,[11,12],true)): ?><a href="/?catalog=1">Каталог и CMS</a><?php endif ?><?php if ($insightsEnabled && $actor===11): ?><a href="/?insights=1">SEO и аналитика</a><?php endif ?><?php if ($automationEnabled && $actor===11): ?><a href="/?automation=1">Автоматизация</a><?php endif ?><a href="/?day=1">Мой день (<?= count($day) ?>)</a><?php if ($strategyEnabled): ?><a href="/?strategy=1">Стратегия продвижения</a><?php endif ?></nav>
+<main><nav><a href="/">Обращения</a><?php if ($salesEnabled): ?><a href="/?sales=1">Клиенты и сделки</a><?php endif ?><?php if ($ordersEnabled): ?><a href="/?orders=1">КП и заказы</a><?php endif ?><?php if ($catalogEnabled && in_array($actor,[11,12],true)): ?><a href="/?catalog=1">Каталог и CMS</a><?php endif ?><?php if ($insightsEnabled && $actor===11): ?><a href="/?insights=1">SEO и аналитика</a><?php endif ?><?php if ($automationEnabled && $actor===11): ?><a href="/?automation=1">Автоматизация</a><?php endif ?><?php if ($storefrontEnabled && $actor===11): ?><a href="/?storefront=1">Перенос витрины</a><?php endif ?><a href="/?day=1">Мой день (<?= count($day) ?>)</a><?php if ($strategyEnabled): ?><a href="/?strategy=1">Стратегия продвижения</a><?php endif ?></nav>
 <?php if ($flash): ?><p role="status" class="notice"><?= esc($flash) ?></p><?php endif ?>
 <?php if (isset($ws)): require __DIR__.'/Workspace.php';
+elseif (isset($audit)): require __DIR__.'/Storefront.php';
 elseif (isset($engine)): require __DIR__.'/Automation.php';
 elseif (isset($insights)): require __DIR__.'/Insights.php';
 elseif (isset($card) && isset($_GET['catalog'])): require __DIR__.'/Catalog.php';

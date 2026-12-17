@@ -45,6 +45,7 @@ if ($catalogEnabled) ITS\Catalog\Catalog::install($db);
 $insightsEnabled = $catalogEnabled && getenv('ITS_INSIGHTS_DISABLED')!=='1';
 $automationEnabled = getenv('ITS_AUTOMATION_DISABLED')!=='1';
 if ($automationEnabled) ITS\Automation\Automation::install($db);
+$storefrontEnabled = $catalogEnabled && getenv('ITS_STOREFRONT_DISABLED')!=='1';
 $actor = $_SESSION['actor'] ?? 11;
 $people = [11=>'Руководитель',12=>'Анна',13=>'Михаил'];
 $states = ['new'=>'Новые','working'=>'В работе','qualified'=>'Квалифицированы','closed'=>'Закрыты'];
@@ -81,6 +82,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['actor'] = (int)$_POST['actor'];
 
         header(isset($_GET['strategy']) ? 'Location: /?strategy=1' : 'Location: /',true,303);
+        exit;
+    }
+    if (isset($_GET['storefront'])) {
+        require __DIR__.'/storefront.php';
+        $flash = '';
+        $day = $tasks->day($actor,time());
+        require dirname(__DIR__).'/views/Report.php';
         exit;
     }
     if (isset($_GET['strategy'])) require __DIR__.'/strategy.php';
@@ -158,6 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (isset($_GET['strategy'])) require __DIR__.'/strategy.php';
 if (isset($_GET['catalog']) || isset($_GET['store'])) require __DIR__.'/catalog.php';
 if (isset($_GET['automation'])) require __DIR__.'/automation.php';
+if (isset($_GET['storefront'])) require __DIR__.'/storefront.php';
 if (isset($_GET['insights'])) require __DIR__.'/insights.php';
 $filter = array_intersect_key($_GET,array_flip(['from','to','source','owner'])) + ReportFixture::FILTER;
 foreach (['owner','source'] as $key) {
