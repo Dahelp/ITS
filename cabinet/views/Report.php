@@ -17,9 +17,10 @@ td,th{padding:12px;border-bottom:1px solid #e4ebee}th,small{color:#516675}.late{
 </style>
 <header><div class="bar"><strong><b>ITS</b> Center</strong>Учебная база
 <form method="post"><?= fields('role') ?><select name="actor" aria-label="Сотрудник"><?= options($people,$actor) ?></select><button>Сменить роль</button></form></div></header>
-<main><nav><a href="/">Обращения</a><?php if ($salesEnabled): ?><a href="/?sales=1">Клиенты и сделки</a><?php endif ?><a href="/?day=1">Мой день (<?= count($day) ?>)</a><?php if ($strategyEnabled): ?><a href="/?strategy=1">Стратегия продвижения</a><?php endif ?></nav>
+<main><nav><a href="/">Обращения</a><?php if ($salesEnabled): ?><a href="/?sales=1">Клиенты и сделки</a><?php endif ?><?php if ($ordersEnabled): ?><a href="/?orders=1">КП и заказы</a><?php endif ?><a href="/?day=1">Мой день (<?= count($day) ?>)</a><?php if ($strategyEnabled): ?><a href="/?strategy=1">Стратегия продвижения</a><?php endif ?></nav>
 <?php if ($flash): ?><p role="status" class="notice"><?= esc($flash) ?></p><?php endif ?>
 <?php if (isset($ws)): require __DIR__.'/Workspace.php';
+elseif ($ordersEnabled && isset($_GET['orders'])): require __DIR__.'/Orders.php';
 elseif ($salesEnabled && isset($_GET['sales'])): require __DIR__.'/Sales.php';
 elseif ($id !== ''): require __DIR__.'/Qualification.php';
 elseif (isset($_GET['day'])): ?>

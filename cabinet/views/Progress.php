@@ -1,8 +1,8 @@
 <?php
 if (!$admin) return;
 $packages = ['001-crm-lead-intake'=>'CRM · приём обращений','002-promotion-strategy'=>'Стратегия продвижения',
-    '003-sales-pipeline'=>'Клиенты и сделки'];
-$proof = ['001-crm-lead-intake'=>'CRMAcceptance','002-promotion-strategy'=>'StrategyAcceptance','003-sales-pipeline'=>'SalesAcceptance'];
+    '003-sales-pipeline'=>'Клиенты и сделки','004-quotes-orders'=>'КП и заказы'];
+$proof = ['001-crm-lead-intake'=>'CRMAcceptance','002-promotion-strategy'=>'StrategyAcceptance','003-sales-pipeline'=>'SalesAcceptance','004-quotes-orders'=>'OrderAcceptance'];
 $repo = 'https://github.com/Dahelp/ITS/blob/planning/crm-spec-kit-test/';
 ?>
 <h2>Разработка ITS</h2>

@@ -38,6 +38,8 @@ if (!$strategyEnabled && isset($_GET['strategy'])) {
 }
 $salesEnabled = getenv('ITS_SALES_DISABLED') !== '1';
 if ($salesEnabled) ITS\CRM\SalesService::install($db);
+$ordersEnabled = $salesEnabled && getenv('ITS_ORDERS_DISABLED')!=='1';
+if ($ordersEnabled) ITS\CRM\OrderService::install($db);
 $actor = $_SESSION['actor'] ?? 11;
 $people = [11=>'Руководитель',12=>'Анна',13=>'Михаил'];
 $states = ['new'=>'Новые','working'=>'В работе','qualified'=>'Квалифицированы','closed'=>'Закрыты'];
@@ -61,6 +63,7 @@ function options(array $items, mixed $current): string {
     return $html;
 }
 
+if ($_SERVER['REQUEST_METHOD']==='GET' && isset($_GET['orders'],$_GET['print'])) require __DIR__.'/orders.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_string($_POST['csrf'] ?? null) || !hash_equals($csrf,$_POST['csrf'])) {
         http_response_code(403);
@@ -76,6 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     if (isset($_GET['strategy'])) require __DIR__.'/strategy.php';
+    if (isset($_GET['orders'])) require __DIR__.'/orders.php';
     if ($salesEnabled && isset($_GET['sales'])) {
         $service = new ITS\CRM\SalesService($db,$actor);
         try {

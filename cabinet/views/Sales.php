@@ -36,6 +36,7 @@ $money = static fn($n)=>$n===null?'Сумма не указана':number_format
 <p><?= esc($r['need']) ?></p>
 <?php foreach ($r['tasks'] as $task): ?><p>Следующий шаг · <?= esc($task['title']) ?> · <?= date('d.m.Y H:i',$task['due']) ?> МСК</p><?php endforeach ?>
 <?php if ($r['id']): ?>
+<?php if ($ordersEnabled): ?><a href="/?orders=1&amp;deal=<?= $r['id'] ?>">КП и заказы</a><?php endif ?>
 <h3><?= esc($r['subject']) ?> · <?= esc(SalesService::STAGES[$r['stage']]) ?> · <?= $money($r['amount']) ?></h3>
 <p>Ожидаемая дата · <?= esc($r['expected']) ?> <?= $r['probability']!==null?' · '.esc($r['probability'].'% · '.$r['basis']):'' ?></p>
 <?php if ($r['competitors']): ?><p>Конкуренты · <?= esc($r['competitors']) ?></p><?php endif ?>
