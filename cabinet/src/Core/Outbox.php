@@ -7,7 +7,7 @@ final class Outbox
 {
     public function __construct(private Store $store) {}
 
-    public function record(int $actor, string $task, ?int $owner, string $change, string $kind = 'task'): void
+    public function record(int $actor, string $task, ?int $owner, string $change, string $kind = 'task'): string
     {
         $event = bin2hex(random_bytes(16));
         $this->store->query('INSERT INTO activity VALUES(?,?,?,?,?,?)', [$event,$kind === 'task' ? $task : null,$kind === 'lead' ? $task : null,$actor,time(),$change]);
@@ -15,13 +15,17 @@ final class Outbox
             $this->store->query("INSERT INTO outbox(event_id,recipient,state,available) VALUES(?,?,'pending',?)",
                 [$event,$owner,time()]);
         }
+        return $event;
     }
 
-    public function claim(int $now): ?array
+    public function claim(int $now, ?string $command = null): ?array
     {
-        return $this->store->atomic(function () use ($now) {
+        return $this->store->atomic(function () use ($now,$command) {
+            $scope = $command===null
+                ? "event_id NOT IN (SELECT event_id FROM activity WHERE change_code='automation.dispatch')"
+                : "event_id=? AND event_id IN (SELECT event_id FROM activity WHERE change_code='automation.dispatch')";
             $row = $this->store->query("SELECT * FROM outbox WHERE state IN ('pending','retry','leased')
-                AND available<=? ORDER BY available,event_id LIMIT 1", [$now])->fetch();
+                AND available<=? AND $scope ORDER BY available,event_id LIMIT 1", $command===null?[$now]:[$now,$command])->fetch();
             if (!$row) {
                 return null;
             }

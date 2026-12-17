@@ -55,6 +55,8 @@ $label = match (true) {
     str_starts_with($code,'assign.')=>'Назначение · '.($people[(int)substr(strstr($code,'>'),1)] ?? ''),
     str_starts_with($code,'create.')=>'Создан клиент',
     str_starts_with($code,'link.')=>'Подтверждена связь с клиентом',
+    $code==='automation.dispatch'=>'Команда добавлена в очередь автоматизации',
+    $code==='sla.overdue'=>'Напоминание о просрочке в разделе «Мой день»',
     default=>['new>working'=>'Принято в работу','working>qualified'=>'Квалификация','created'=>'Создана задача',
         'ready>active'=>'Начата задача','active>done'=>'Задача выполнена','lead.created'=>'Заявка принята'][$code]
         ?? (str_ends_with($code,'>closed')?'Обращение закрыто':$code)
