@@ -1,6 +1,6 @@
 <?php
 if(PHP_SAPI!=='cli')exit(1);
-$root='/home/s/shinaspec/its-center.ru/public_html';$package='/home/s/shinaspec/ct08-auto-20261112';
+$root='/home/s/shinaspec/its-center.ru/public_html';$package='/home/s/shinaspec/.its-system/releases/ct08-auto-20261112';
 $manifest=json_decode(file_get_contents($package.'/current-manifest.json'),true,512,JSON_THROW_ON_ERROR);
 $changes=[
  'app/controllers/CategoryController.php'=>['array_slice(array_values($products), 10)'=>'array_slice(array_values($products), 12)'],

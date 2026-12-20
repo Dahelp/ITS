@@ -93,7 +93,7 @@ copy(__DIR__.'/yandex_cabinet_release_check.php',$stage.'/check.php');
 $files=[];foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage,FilesystemIterator::SKIP_DOTS))as$f){$p=str_replace('\\','/',substr($f->getPathname(),strlen($stage)+1));$files[$p]=base64_encode(file_get_contents($f->getPathname()));}
 $runner=<<<'CODE'
 <?php
-if(PHP_SAPI!=='cli')exit(1);$package='/home/s/shinaspec/catalog-yandex-20261113';if(file_exists($package.'/receipt.json'))throw new RuntimeException('Already applied');if(!is_dir($package))mkdir($package,0700,true);foreach(json_decode(base64_decode('__FILES__'),true)as$p=>$data){if(str_contains($p,'..'))throw new RuntimeException('Path');$dest=$package.'/'.$p;if(!is_dir(dirname($dest)))mkdir(dirname($dest),0700,true);file_put_contents($dest,base64_decode($data));}
+if(PHP_SAPI!=='cli')exit(1);$package='/home/s/shinaspec/.its-system/releases/catalog-yandex-20261113';if(file_exists($package.'/receipt.json'))throw new RuntimeException('Already applied');if(!is_dir($package))mkdir($package,0700,true);foreach(json_decode(base64_decode('__FILES__'),true)as$p=>$data){if(str_contains($p,'..'))throw new RuntimeException('Path');$dest=$package.'/'.$p;if(!is_dir(dirname($dest)))mkdir(dirname($dest),0700,true);file_put_contents($dest,base64_decode($data));}
 passthru('/usr/local/bin/php8.2 '.escapeshellarg($package.'/check.php').' before',$code);if($code)throw new RuntimeException('Preflight failed');require$package.'/install.php';
 passthru('/usr/local/bin/php8.2 '.escapeshellarg($package.'/check.php').' after',$code);if($code)throw new RuntimeException('Verification failed; inspect private backup before further changes');
 CODE;

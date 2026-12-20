@@ -26,7 +26,7 @@ $payload=base64_encode(json_encode($files,JSON_UNESCAPED_SLASHES));
 $runner=<<<'CODE'
 <?php
 if(PHP_SAPI!=='cli')exit(1);
-$package='/home/s/shinaspec/ct08-auto-20261112';
+$package='/home/s/shinaspec/.its-system/releases/ct08-auto-20261112';
 if(file_exists($package.'/receipt.json'))throw new RuntimeException('Release already applied');
 if(!is_dir($package))mkdir($package,0700,true);
 $files=json_decode(base64_decode('__PAYLOAD__',true),true,512,JSON_THROW_ON_ERROR);

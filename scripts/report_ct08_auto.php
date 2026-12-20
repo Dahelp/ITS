@@ -1,6 +1,6 @@
 <?php
 if(PHP_SAPI!=='cli')exit(1);
-$root='/home/s/shinaspec/its-center.ru/public_html';$package='/home/s/shinaspec/ct08-auto-20261112';
+$root='/home/s/shinaspec/its-center.ru/public_html';$package='/home/s/shinaspec/.its-system/releases/ct08-auto-20261112';
 require $root.'/config/init.php';require CONF.'/db_bootstrap.php';
 $manifest=file_get_contents($package.'/current-manifest.json');$all=json_decode($manifest,true,512,JSON_THROW_ON_ERROR);
 foreach($all as$path=>$hash)if(hash_file('sha256',$root.'/'.$path)!==$hash['after'])throw new RuntimeException('Hash mismatch '.$path);

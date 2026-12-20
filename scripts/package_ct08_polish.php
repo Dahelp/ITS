@@ -4,7 +4,7 @@ $installer=str_replace("'/ct08-manifest.json'","'/manifest.json'",file_get_conte
 $verify=<<<'CODE'
 <?php
 $root='/home/s/shinaspec/its-center.ru/public_html';$package=__DIR__;
-$all=json_decode(file_get_contents('/home/s/shinaspec/ct08-auto-20261112/current-manifest.json'),true,512,JSON_THROW_ON_ERROR);$latest=json_decode(file_get_contents($package.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);$all=array_replace($all,$latest);
+$all=json_decode(file_get_contents('/home/s/shinaspec/.its-system/releases/ct08-auto-20261112/current-manifest.json'),true,512,JSON_THROW_ON_ERROR);$latest=json_decode(file_get_contents($package.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);$all=array_replace($all,$latest);
 foreach($all as$path=>$hash)if(hash_file('sha256',$root.'/'.$path)!==$hash['after'])throw new RuntimeException('Hash mismatch '.$path);
 file_put_contents($package.'/current-manifest.json',json_encode($all,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 echo "Polish verified: ".count($all)." published file hashes; no database writes\n";
@@ -14,7 +14,7 @@ $files=[];foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($
 $runner=<<<'CODE'
 <?php
 if(PHP_SAPI!=='cli')exit(1);
-$package='/home/s/shinaspec/ct08-polish-20261112';if(file_exists($package.'/receipt.json'))throw new RuntimeException('Already applied');if(!is_dir($package))mkdir($package,0700,true);
+$package='/home/s/shinaspec/.its-system/releases/ct08-polish-20261112';if(file_exists($package.'/receipt.json'))throw new RuntimeException('Already applied');if(!is_dir($package))mkdir($package,0700,true);
 $files=json_decode(base64_decode('__FILES__',true),true,512,JSON_THROW_ON_ERROR);foreach($files as$path=>$data){if(str_contains($path,'..')||!preg_match('~^[a-zA-Z0-9_./-]+$~D',$path))throw new RuntimeException('Invalid path');$dest=$package.'/'.$path;if(!is_dir(dirname($dest)))mkdir(dirname($dest),0700,true);file_put_contents($dest,base64_decode($data,true));}
 require $package.'/install.php';require $package.'/verify.php';
 CODE;
