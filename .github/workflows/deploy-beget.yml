@@ -267,13 +267,13 @@ jobs:
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-lead-forms.php
-          release="lead-forms-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          release="/home/s/shinaspec/.its-system/releases/lead-forms-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/lead-forms-package -czf /tmp/lead-forms.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/lead-forms.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
 
       - name: Publish bounded checkout resume release
         if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.checkout_resume_only == true)))))))
@@ -282,13 +282,13 @@ jobs:
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-checkout-resume.php
-          release="checkout-resume-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          release="/home/s/shinaspec/.its-system/releases/checkout-resume-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/checkout-resume-package -czf /tmp/checkout-resume.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/checkout-resume.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
 
       - name: Publish bounded gallery fix release
         if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.verify_only != true && inputs.gallery_fix_only == true)))))))
@@ -297,13 +297,13 @@ jobs:
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-gallery-fix.php
-          release="gallery-fix-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          release="/home/s/shinaspec/.its-system/releases/gallery-fix-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/gallery-fix-package -czf /tmp/gallery-fix.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/gallery-fix.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
 
       - name: Publish bounded gallery zoom release
         if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.verify_only != true && inputs.gallery_zoom_only == true)))))))
@@ -312,13 +312,13 @@ jobs:
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-gallery-zoom.php
-          release="gallery-zoom-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          release="/home/s/shinaspec/.its-system/releases/gallery-zoom-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/gallery-zoom-package -czf /tmp/gallery-zoom.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/gallery-zoom.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
 
       - name: Publish bounded checkout account release
         if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.verify_only != true && inputs.checkout_account_only == true)))))))
@@ -327,13 +327,13 @@ jobs:
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-checkout-account.php
-          release="checkout-account-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          release="/home/s/shinaspec/.its-system/releases/checkout-account-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/checkout-account-package -czf /tmp/checkout-account.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/checkout-account.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
           node .github/scripts/require-current-master.cjs
           mkdir -p /tmp/checkout-account-reports
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/receipt.json" /tmp/checkout-account-reports/
@@ -345,8 +345,8 @@ jobs:
         run: |
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
-          release="checkout-account-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '$release' && php8.2 -d error_reporting=22527 -d display_errors=stderr -d log_errors=0 company-mail-qa.php '${{ secrets.BEGET_PATH }}' --send"
+          release="/home/s/shinaspec/.its-system/releases/checkout-account-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && php8.2 -d error_reporting=22527 -d display_errors=stderr -d log_errors=0 company-mail-qa.php \"\$site\" --send"
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/company-mail-qa.json" /tmp/checkout-account-reports/
 
@@ -367,8 +367,8 @@ jobs:
           set -euo pipefail
           case "$CR10_MODE" in inspect|reset|suspend|restore) ;; *) exit 1 ;; esac
           node .github/scripts/require-current-master.cjs
-          release="checkout-account-maintenance-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          release="/home/s/shinaspec/.its-system/releases/checkout-account-maintenance-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/scripts/checkout-account-maintenance.php "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/maintenance.php"
           node .github/scripts/require-current-master.cjs
@@ -381,13 +381,13 @@ jobs:
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-stock-fix.php
-          release="stock-fix-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          release="/home/s/shinaspec/.its-system/releases/stock-fix-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/stock-fix-package -czf /tmp/stock-fix.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/stock-fix.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
 
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/receipt.json" /tmp/stock-fix-receipt.json
@@ -405,9 +405,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release="favorites-audit-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          release="/home/s/shinaspec/.its-system/releases/favorites-audit-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/scripts/audit-favorites.php "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/audit.php"
           node .github/scripts/require-current-master.cjs
@@ -430,9 +430,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release="favorites-publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          release="/home/s/shinaspec/.its-system/releases/favorites-publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-favorites.php
           node .github/scripts/require-current-master.cjs
@@ -440,7 +440,7 @@ jobs:
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/favorites.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\""
           node .github/scripts/require-current-master.cjs
           mkdir -p /tmp/favorites-reports
           node .github/scripts/require-current-master.cjs
@@ -464,9 +464,9 @@ jobs:
         run: |
           set -euo pipefail
           case "$NEWS_MODE" in audit|publish) ;; *) exit 1 ;; esac
-          release="chain-news-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          release="/home/s/shinaspec/.its-system/releases/chain-news-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/chain-news/news.php .github/chain-news/news.html "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/"
           node .github/scripts/require-current-master.cjs
@@ -499,14 +499,14 @@ jobs:
           case "$PERFORMANCE_MODE" in audit|publish) ;; *) exit 1 ;; esac
           node .github/scripts/require-current-master.cjs
           php .github/scripts/package-performance.php
-          release="performance-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          release="/home/s/shinaspec/.its-system/releases/performance-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           tar -C /tmp/performance-package -czf /tmp/performance.tar.gz .
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/performance.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
           node .github/scripts/require-current-master.cjs
           status=0
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}' '$PERFORMANCE_MODE'" || status=$?
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "site=\$(realpath -e -- '${{ secrets.BEGET_PATH }}') && test -d \"\$site\" && cd '$release' && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php \"\$site\" '$PERFORMANCE_MODE'" || status=$?
           node .github/scripts/require-current-master.cjs
           mkdir -p /tmp/performance-reports
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/reports/*.json" /tmp/performance-reports/
@@ -528,9 +528,9 @@ jobs:
         run: |
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
-          release="seo-metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          release="/home/s/shinaspec/.its-system/releases/seo-metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           mkdir -p /tmp/seo-metadata-reports
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/scripts/seo-metadata-install.php "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/install.php"
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/seo-metadata-plan.json "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/plan.json"
@@ -561,8 +561,8 @@ jobs:
         run: |
           set -euo pipefail
           node .github/scripts/require-current-master.cjs
-          release="csv-titles-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          release="/home/s/shinaspec/.its-system/releases/csv-titles-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/csv-titles/* "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/"
           node .github/scripts/require-current-master.cjs
@@ -587,8 +587,8 @@ jobs:
           set -euo pipefail
           case "$COUNTRY_MODE" in audit|publish) ;; *) exit 1 ;; esac
           node .github/scripts/require-current-master.cjs
-          release="manufacturer-country-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          release="/home/s/shinaspec/.its-system/releases/manufacturer-country-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "sh -s -- '$release'" < .github/scripts/prepare-beget-release.sh
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/manufacturer-country/install.php .github/manufacturer-country/plan.json "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/"
           node .github/scripts/require-current-master.cjs
