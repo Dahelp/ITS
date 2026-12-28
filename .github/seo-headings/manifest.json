@@ -1,0 +1,10 @@
+{
+  "app/views/itscenter/Category/view.php": {
+    "before": "b6a963c4dab7cc1da805883c04b060853e5a0aba8df477ea50431c22d3b6567b",
+    "after": "1d683bcfa4a44575dace14b133a1c46b64ff33c314519d1683700e960fcfe09a"
+  },
+  "app/views/itscenter/Complete/view.php": {
+    "before": "58084f2a3a356b1e1f86388fa3bec300949699fd2a9e54e4b32968d88b29ed4c",
+    "after": "a6ddbabaad65e884ccad7222c13b01bbbbc8098e85b4eaa52c58c26f3d987341"
+  }
+}

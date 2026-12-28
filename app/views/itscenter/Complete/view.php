@@ -444,10 +444,18 @@ $itog_price_complete = max(0, $price_complete - $effective_discount_complete);
 
                         <div class="tab-pane fade" id="pills-opisanie" role="tabpanel" aria-labelledby="pills-opisanie-tab" itemprop="description">
                             <?php
+                            // Rename only the duplicate H3 in complete descriptions; keep heading attributes.
+                            $renderCompleteDescription = static function (string $html): string {
+                                return preg_replace(
+                                    '~(<h3\b[^>]*>)\s*Состав\s+комплекта\s*(</h3\s*>)~iu',
+                                    '$1Что входит в комплект$2',
+                                    $html
+                                ) ?? $html;
+                            };
                             if (!empty($inseo->content)) {
-								echo \ishop\App::seoreplace($inseo->content, $complete->id);
+								echo $renderCompleteDescription((string)\ishop\App::seoreplace($inseo->content, $complete->id));
 							}
-							echo $complete->content ?? '';
+							echo $renderCompleteDescription((string)($complete->content ?? ''));
                             ?>
                         </div>
 

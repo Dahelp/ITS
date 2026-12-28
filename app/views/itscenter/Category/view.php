@@ -289,7 +289,7 @@ $currValue = !empty($curr['value']) ? (float)$curr['value'] : 1.0;
 
           <?php if (!empty($relatedCategories)): ?>
             <section class="related-sizes mb-4">
-              <div class="h4">Смежные категории</div>
+              <h2 class="h4">Смежные категории</h2>
               <div class="related-sizes__items">
                 <?php foreach ($relatedCategories as $relatedCategory): ?>
                   <?php
@@ -311,7 +311,7 @@ $currValue = !empty($curr['value']) ? (float)$curr['value'] : 1.0;
           <?php if (!empty($categoryAlsoViewed)): ?>
             <div class="related_prod">
               <section class="pb-5 mb-2 mb-xl-4 recomend-1">
-                <h3 class="h3 pb-2 mb-grid-gutter text-center">Также смотрят</h3>
+                <div class="h3 pb-2 mb-grid-gutter text-center">Также смотрят</div>
                 <div class="review-wrap">
                   <div class="wrap-container">
                     <div class="inner-container">

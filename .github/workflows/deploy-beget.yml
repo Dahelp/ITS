@@ -9,6 +9,12 @@ on:
       - '.github/workflows/avito-mobile.yml'
   workflow_dispatch:
     inputs:
+      heading_hierarchy_mode:
+        description: Audit or publish only category and complete heading hierarchy
+        type: choice
+        default: none
+        options: [none, audit, publish]
+
       manufacturer_country_mode:
         description: Audit or publish owner-confirmed manufacturing countries and retired brands
         type: choice
@@ -109,6 +115,12 @@ jobs:
       - name: Require current master before accessing server credentials
         run: node .github/scripts/require-current-master.cjs
 
+      - name: Validate heading release mode isolation
+        if: inputs.heading_hierarchy_mode == 'audit' || inputs.heading_hierarchy_mode == 'publish'
+        env:
+          HEADING_INPUTS: ${{ toJSON(inputs) }}
+        run: node .github/seo-headings/validate-mode.cjs
+
       - name: Configure SSH
         shell: bash
         run: |
@@ -133,7 +145,7 @@ jobs:
             "test -d '${{ secrets.BEGET_PATH }}' && printf 'Beget SSH read-only check OK\n'"
 
       - name: Deploy files
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -185,7 +197,7 @@ jobs:
             ./ "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:${{ secrets.BEGET_PATH }}/"
 
       - name: Install Composer dependencies
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -196,7 +208,7 @@ jobs:
             "cd '${{ secrets.BEGET_PATH }}' && composer-php7.4 install --no-dev --no-interaction --optimize-autoloader"
 
       - name: Install product certificates
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -204,7 +216,7 @@ jobs:
           ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '${{ secrets.BEGET_PATH }}' && (php8.2 scripts/install_certificates.php || php8.1 scripts/install_certificates.php || php7.4 scripts/install_certificates.php || php scripts/install_certificates.php) && (php8.2 scripts/seed_ekka_certificate.php || php8.1 scripts/seed_ekka_certificate.php || php7.4 scripts/seed_ekka_certificate.php || php scripts/seed_ekka_certificate.php)"
 
       - name: Install order traffic source
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -212,7 +224,7 @@ jobs:
           ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '${{ secrets.BEGET_PATH }}' && (php8.2 scripts/add_order_traffic_source.php || php8.1 scripts/add_order_traffic_source.php || php7.4 scripts/add_order_traffic_source.php || php scripts/add_order_traffic_source.php)"
 
       - name: Install unified cross references
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -220,7 +232,7 @@ jobs:
           ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '${{ secrets.BEGET_PATH }}' && (php8.2 scripts/install_unified_crosses.php || php8.1 scripts/install_unified_crosses.php || php7.4 scripts/install_unified_crosses.php || php scripts/install_unified_crosses.php)"
 
       - name: Seed wheel cross metadata
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -228,7 +240,7 @@ jobs:
           ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd '${{ secrets.BEGET_PATH }}' && (php8.2 scripts/seed_wheel_cross_metadata.php || php8.1 scripts/seed_wheel_cross_metadata.php || php7.4 scripts/seed_wheel_cross_metadata.php || php scripts/seed_wheel_cross_metadata.php)"
 
       - name: Add article content
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -239,7 +251,7 @@ jobs:
             "cd '${{ secrets.BEGET_PATH }}' && (php8.2 scripts/add_content_image_source.php || php8.1 scripts/add_content_image_source.php || php7.4 scripts/add_content_image_source.php || php scripts/add_content_image_source.php) && (php8.2 scripts/add_tire_wear_article.php || php8.1 scripts/add_tire_wear_article.php || php7.4 scripts/add_tire_wear_article.php || php scripts/add_tire_wear_article.php) && (php8.2 scripts/add_tire_pressure_monitoring_article.php || php8.1 scripts/add_tire_pressure_monitoring_article.php || php7.4 scripts/add_tire_pressure_monitoring_article.php || php scripts/add_tire_pressure_monitoring_article.php) && (php8.2 scripts/apply_seo_strong_tz.php || php8.1 scripts/apply_seo_strong_tz.php || php7.4 scripts/apply_seo_strong_tz.php || php scripts/apply_seo_strong_tz.php)"
 
       - name: Activate Avito messenger webhook
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -250,7 +262,7 @@ jobs:
             "cd '${{ secrets.BEGET_PATH }}' && php8.2 bin/setup_avito_workspace.php && php8.2 bin/setup_avito_webhook.php"
 
       - name: Inventory API production shadow smoke test
-        if: inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true)))))))
+        if: inputs.heading_hierarchy_mode != 'audit' && inputs.heading_hierarchy_mode != 'publish' && (inputs.manufacturer_country_mode != 'audit' && inputs.manufacturer_country_mode != 'publish' && (inputs.seo_metadata_mode != 'csv_titles' && (inputs.seo_metadata_mode != 'audit' && inputs.seo_metadata_mode != 'publish' && (inputs.performance_mode != 'audit' && inputs.performance_mode != 'publish' && (inputs.chain_news_mode != 'audit' && inputs.chain_news_mode != 'publish' && (inputs.favorites_mode != 'audit' && inputs.favorites_mode != 'publish' && (inputs.stock_fix_only != true && (inputs.checkout_account_maintenance != 'suspend' && inputs.checkout_account_maintenance != 'restore' && inputs.checkout_account_maintenance != 'inspect' && inputs.checkout_account_maintenance != 'reset' && inputs.checkout_account_only != true && inputs.gallery_zoom_only != true && inputs.gallery_fix_only != true && inputs.verify_only != true && inputs.lead_forms_only != true && inputs.checkout_resume_only != true))))))))
         shell: bash
         run: |
           set -euo pipefail
@@ -608,4 +620,30 @@ jobs:
         with:
           name: manufacturer-country-reports
           path: /tmp/manufacturer-country-reports/*.json
+          retention-days: 30
+      - name: Audit or publish heading hierarchy
+        if: inputs.verify_only != true && (inputs.heading_hierarchy_mode == 'audit' || inputs.heading_hierarchy_mode == 'publish')
+        shell: bash
+        env:
+          HEADING_MODE: ${{ inputs.heading_hierarchy_mode }}
+        run: |
+          set -euo pipefail
+          case "$HEADING_MODE" in audit|publish) ;; *) exit 1 ;; esac
+          node .github/scripts/require-current-master.cjs
+          release="seo-headings-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir '$release'"
+          node .github/scripts/require-current-master.cjs
+          scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/seo-headings/install.php .github/seo-headings/manifest.json .github/seo-headings/Category.php .github/seo-headings/Complete.php "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/"
+          node .github/scripts/require-current-master.cjs
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "php8.2 -d display_errors=stderr -d log_errors=0 '$release/install.php' '${{ secrets.BEGET_PATH }}' '$HEADING_MODE'"
+          node .github/scripts/require-current-master.cjs
+          mkdir -p /tmp/seo-heading-reports
+          scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/receipt.json" /tmp/seo-heading-reports/
+
+      - name: Save heading hierarchy receipt
+        if: always() && (inputs.heading_hierarchy_mode == 'audit' || inputs.heading_hierarchy_mode == 'publish')
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-heading-receipt
+          path: /tmp/seo-heading-reports/*.json
           retention-days: 30
