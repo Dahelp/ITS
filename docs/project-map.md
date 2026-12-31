@@ -1,7 +1,7 @@
 # Карта проекта: проверенный участок аналитики
 
-Runtime проверен и опубликован 31.12.2026, ревизия `bfcbd9bdc60ee299fba827b842ef05f4c4fe743f`, workflow 53024741012. Первоначальный HEAD основного дерева: `54fad5308c699b448e8b3214bee4534f534f8a15`.
-Актуальный полученный master: `1edeaaba2dd2e981d6093742df0611fb06a740ad`.
+Базовый ecommerce/runtime проверен и опубликован 31.12.2026, ревизия `bfcbd9bdc60ee299fba827b842ef05f4c4fe743f`, workflow 53024741012. Первоначальный HEAD основного дерева: `54fad5308c699b448e8b3214bee4534f534f8a15`.
+Исходный master первого выпуска: `1edeaaba2dd2e981d6093742df0611fb06a740ad` (историческая база). Текущий проверенный JS-runtime: `acfc2b841067e6e2453bf143cb893bd3763aaf32`, 01.01.2027, workflow 53054436294.
 Это частичная карта по исходникам, семантический индекс не создавался. В рабочем дереве есть многочисленные посторонние изменения; они не входят в задачу.
 
 - PHP MVC: `app/controllers`, `app/models`, шаблоны `app/views/itscenter`; автозагрузка PSR-4 в `composer.json`, ядро `vendor/ishop/core`.
@@ -32,3 +32,5 @@ Update выпуска: установщик сравнивает версии/so
 ## Навигационные цели корзины и поиска
 
 main.js: navigateSearch и openCart отмечают подтверждённое намерение; ecommerce.js: navigationGoal и одноразовый flushNavigation передают только goal/path/at через sessionStorage (TTL 30s), проверяют согласие/маршрут/историю и ждут поздний ym. Товарные события неизменны. Проверки: EcommerceNavigationTest.cjs, CartSearchBrowserTest.mjs, CartSearchReleaseTest.cjs. Ограниченный выпуск двух JS: .github/cart-search и navigation_* режимы защищённого workflow. [Отчёт](cart-search-release.md); G-05 отчётов Метрики остаётся открытой до фактического подтверждения.
+
+Навигационный runtime acfc2b841 опубликован 01.01.2027 02:19:36 МСК через workflow 53054436294 (2 JS). Серверный audit без записей, публичные хеши/HTTP и 14 production-проверок вызовов успешны; локально 62 браузерных сценария и связанные регрессии. Сквозная G-05 открыта из-за ERR_CONNECTION_CLOSED загрузки tag.js и отсутствия подтверждения отчётов.

@@ -51,7 +51,10 @@ try{
   await check('quantity increase does not open cart',async()=>{await page.click('.js-store-plus');await new Promise(r=>setTimeout(r,150));},null,0,false);
   await check('quantity decrease does not open cart',async()=>{await page.click('.js-store-minus');await new Promise(r=>setTimeout(r,150));},null,0,false);
   assert(await page.evaluate(()=>window.dataLayer.some(x=>x.ecommerce?.remove)),'remove ecommerce retained');
-  await check('post-add feedback cart link',()=>page.click('#cartFeedback a'),'CART_OPEN');
+  await check('nonempty cart header Enter',async()=>{await page.focus('#header-cart');await page.keyboard.press('Enter');},'CART_OPEN');
+  await page.goBack({waitUntil:'domcontentloaded'});await ready();
+  await check('delete final item does not open cart',async()=>{await page.click('.js-store-minus');await new Promise(r=>setTimeout(r,150));},null,0,false);
+  await check('feedback cart link',()=>page.click('#cartFeedback a'),'CART_OPEN');
   for(const [label,cookie,disabled]of [['no consent','',false],['revoked','cookie_accepted=true; analytics_consent=denied',false],['disabled','cookie_accepted=true',true]]){
    await context.deleteCookie({name:'cookie_accepted',value:'',domain:'127.0.0.1',path:'/'},{name:'analytics_consent',value:'',domain:'127.0.0.1',path:'/'});if(cookie.includes('cookie_accepted=true'))await context.setCookie({name:'cookie_accepted',value:'true',url:base});if(cookie.includes('denied'))await context.setCookie({name:'analytics_consent',value:'denied',url:base});
    const id=await page.evaluateOnNewDocument(value=>{window.ITS_ECOMMERCE_DISABLED=value;},disabled);

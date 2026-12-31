@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T23:17:15.918758+00:00",
+  "generated_at": "2026-12-31T23:31:52.074793+00:00",
   "base_revision": "cc435ce0685c751f96db1e32ac0a856c57282ec5",
   "release_gate": "PASS_FOR_BOUNDED_TWO_JS_RELEASE",
-  "published": false,
+  "published": true,
   "runtime_files": [
     "public/js/ecommerce.js",
     "public/js/main.js"
@@ -175,7 +175,21 @@
         },
         {
           "width": 1280,
-          "scenario": "post-add feedback cart link",
+          "scenario": "nonempty cart header Enter",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "delete final item does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "feedback cart link",
           "expected": 1,
           "actual": 1,
           "goal": "CART_OPEN"
@@ -378,7 +392,21 @@
         },
         {
           "width": 412,
-          "scenario": "post-add feedback cart link",
+          "scenario": "nonempty cart header Enter",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "delete final item does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "feedback cart link",
           "expected": 1,
           "actual": 1,
           "goal": "CART_OPEN"
@@ -570,7 +598,474 @@
     "composer_audit_advisories": 0,
     "trivy_high_critical": 0,
     "yaml_bash": "passed",
-    "deployment_guard": "passed"
+    "deployment_guard": "passed",
+    "production_navigation": {
+      "startedAt": "2026-12-31T23:30:14.356Z",
+      "counter": 87229051,
+      "scope": "public cart/search navigation in fresh guest sessions; standard consent; no cart mutations, orders, leads or payments",
+      "cases": [
+        {
+          "width": 1280,
+          "scenario": "empty header cart nested icon",
+          "at": "2026-12-31T23:30:15.462Z",
+          "path": "/cart/view",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "CART_OPEN",
+              "at": "2026-12-31T23:30:15.866Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "scenario": "cart refresh",
+          "at": "2026-12-31T23:30:16.189Z",
+          "path": "/cart/view",
+          "expected": 0,
+          "actual": 0,
+          "goal": null,
+          "events": []
+        },
+        {
+          "width": 1280,
+          "scenario": "Back",
+          "at": "2026-12-31T23:30:16.682Z",
+          "path": "/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika",
+          "expected": 0,
+          "actual": 0,
+          "goal": null,
+          "events": []
+        },
+        {
+          "width": 1280,
+          "scenario": "independent cart reopen",
+          "at": "2026-12-31T23:30:17.072Z",
+          "path": "/cart/view",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "CART_OPEN",
+              "at": "2026-12-31T23:30:17.306Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "scenario": "search button",
+          "at": "2026-12-31T23:30:17.908Z",
+          "path": "/search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "at": "2026-12-31T23:30:18.167Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "scenario": "independent search Enter",
+          "at": "2026-12-31T23:30:18.487Z",
+          "path": "/search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "at": "2026-12-31T23:30:18.711Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "scenario": "search refresh",
+          "at": "2026-12-31T23:30:18.999Z",
+          "path": "/search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null,
+          "events": []
+        },
+        {
+          "width": 412,
+          "scenario": "empty header cart nested icon",
+          "at": "2026-12-31T23:30:20.163Z",
+          "path": "/cart/view",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "CART_OPEN",
+              "at": "2026-12-31T23:30:20.531Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "scenario": "cart refresh",
+          "at": "2026-12-31T23:30:20.813Z",
+          "path": "/cart/view",
+          "expected": 0,
+          "actual": 0,
+          "goal": null,
+          "events": []
+        },
+        {
+          "width": 412,
+          "scenario": "Back",
+          "at": "2026-12-31T23:30:21.298Z",
+          "path": "/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika",
+          "expected": 0,
+          "actual": 0,
+          "goal": null,
+          "events": []
+        },
+        {
+          "width": 412,
+          "scenario": "independent cart reopen",
+          "at": "2026-12-31T23:30:21.690Z",
+          "path": "/cart/view",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "CART_OPEN",
+              "at": "2026-12-31T23:30:21.923Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "scenario": "search button",
+          "at": "2026-12-31T23:30:22.488Z",
+          "path": "/search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "at": "2026-12-31T23:30:22.762Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "scenario": "independent search Enter",
+          "at": "2026-12-31T23:30:23.073Z",
+          "path": "/search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT",
+          "events": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "at": "2026-12-31T23:30:23.300Z",
+              "arguments": 3
+            }
+          ]
+        },
+        {
+          "width": 412,
+          "scenario": "search refresh",
+          "at": "2026-12-31T23:30:23.589Z",
+          "path": "/search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null,
+          "events": []
+        }
+      ],
+      "collector": [],
+      "networkErrors": [
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "host": "mc.yandex.ru",
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        }
+      ],
+      "pageErrors": [],
+      "dialogs": [
+        {
+          "type": "alert",
+          "width": 1280
+        },
+        {
+          "type": "alert",
+          "width": 1280
+        },
+        {
+          "type": "alert",
+          "width": 1280
+        },
+        {
+          "type": "alert",
+          "width": 1280
+        },
+        {
+          "type": "alert",
+          "width": 412
+        },
+        {
+          "type": "alert",
+          "width": 412
+        },
+        {
+          "type": "alert",
+          "width": 412
+        },
+        {
+          "type": "alert",
+          "width": 412
+        }
+      ],
+      "finishedAt": "2026-12-31T23:30:24.089Z",
+      "siteCallsPassed": true,
+      "transportConfirmed": false,
+      "metrikaReportsVerified": false
+    },
+    "native_search_queue": {
+      "startedAt": "2026-12-31T23:29:47.987Z",
+      "counter": 87229051,
+      "scope": "fresh guest sessions; real search UI; unmodified ym function; native queue observed",
+      "cases": [
+        {
+          "width": 1280,
+          "scenario": "search button",
+          "at": "2026-12-31T23:29:49.108Z",
+          "path": "/search",
+          "queued": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "arguments": 3
+            }
+          ],
+          "markPresent": false
+        },
+        {
+          "width": 1280,
+          "scenario": "independent search Enter",
+          "at": "2026-12-31T23:29:50.109Z",
+          "path": "/search",
+          "queued": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "arguments": 3
+            }
+          ],
+          "markPresent": false
+        },
+        {
+          "width": 412,
+          "scenario": "search button",
+          "at": "2026-12-31T23:29:51.660Z",
+          "path": "/search",
+          "queued": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "arguments": 3
+            }
+          ],
+          "markPresent": false
+        },
+        {
+          "width": 412,
+          "scenario": "independent search Enter",
+          "at": "2026-12-31T23:29:52.801Z",
+          "path": "/search",
+          "queued": [
+            {
+              "counter": 87229051,
+              "goal": "SEARCH_SUBMIT",
+              "arguments": 3
+            }
+          ],
+          "markPresent": false
+        }
+      ],
+      "networkErrors": [
+        {
+          "width": 1280,
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 1280,
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "width": 412,
+          "path": "/metrika/tag.js",
+          "error": "net::ERR_CONNECTION_CLOSED"
+        }
+      ],
+      "collector": [],
+      "stage": "arrival independent search Enter",
+      "dialogs": [
+        {
+          "type": "alert",
+          "stage": "arrival search button"
+        },
+        {
+          "type": "alert",
+          "stage": "arrival independent search Enter"
+        },
+        {
+          "type": "alert",
+          "stage": "arrival search button"
+        },
+        {
+          "type": "alert",
+          "stage": "arrival independent search Enter"
+        }
+      ],
+      "passed": true,
+      "transportConfirmed": false,
+      "reportsVerified": false
+    },
+    "server_audit": {
+      "status": "audited",
+      "revision": "acfc2b841067e6e2453bf143cb893bd3763aaf32",
+      "files": 2,
+      "writes": 0,
+      "at": "2026-12-31T23:18:19+00:00",
+      "http_verified": true
+    }
   },
   "residual_risks": [
     "No authorized Metrika API/cabinet access in current environment: goal report baseline/after not collected",
@@ -578,5 +1073,29 @@
     "Disabled/unavailable sessionStorage causes the navigation goal to be skipped without affecting navigation",
     "Handoff is consumed once and expires in 30 seconds; SDK failure after consumption is not retried"
   ],
-  "authorization": "User explicitly requested implementation, duplicate checks and publication; preserve unrelated changes"
+  "authorization": "User explicitly requested implementation, duplicate checks and publication; preserve unrelated changes",
+  "published_revision": "acfc2b841067e6e2453bf143cb893bd3763aaf32",
+  "published_at_moscow": "2027-01-01T02:19:36+03:00",
+  "audit_workflow": "https://github.com/Dahelp/ITS/actions/runs/53054293287",
+  "publish_workflow": "https://github.com/Dahelp/ITS/actions/runs/53054436294",
+  "receipt": {
+    "status": "published",
+    "revision": "acfc2b841067e6e2453bf143cb893bd3763aaf32",
+    "files": 2,
+    "at_moscow": "2027-01-01T02:19:36+03:00",
+    "http_verified": true,
+    "before": {
+      "public/js/ecommerce.js": {
+        "hash": "43d7111254df20799f51a90b97b56b3bab0bab4da35a01f8297f21a65e50a55e",
+        "mode": 448
+      },
+      "public/js/main.js": {
+        "hash": "41f3e0a5a69dfd6e09705b0985955b0dd7d2a4a86e3f03144c5c25cdd638aba4",
+        "mode": 448
+      }
+    },
+    "previous_release": null,
+    "backup_retained": true
+  },
+  "analytics_acceptance": "G-05 OPEN: native application calls verified; SDK transport and report reaches/visits not verified"
 }
