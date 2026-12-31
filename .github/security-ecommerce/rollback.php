@@ -4,6 +4,12 @@ $base=dirname(__DIR__);$siteArg=$argv[1]??'';$oldArg=$argv[2]??'';
 $resolve=static fn($p)=>realpath(preg_match('~^(?:[A-Za-z]:[\\\\/]|/)~',$p)?$p:$base.'/'.$p);
 $site=$resolve($siteArg);$old=$resolve($oldArg);
 if(!$site||!$old||!preg_match('/^security-ecommerce-[0-9]+-[0-9]+$/D',basename($old)))throw new RuntimeException('Invalid rollback root');
+if(($argv[3]??'')==='diagnose'){
+ $details=[];$vendorPaths=[$site.'/vendor',$site.'/vendor/autoload.php'];foreach(glob($old.'/failed-live-vendor-*')?:[]as$p){$vendorPaths[]=$p;$vendorPaths[]=$p.'/autoload.php';$vendorPaths[]=$p.'/composer';}
+ foreach($vendorPaths as$p)if(file_exists($p))$details[]=['item'=>str_starts_with($p,$site)?'restored/'.substr($p,strlen($site)+1):'failed/'.basename($p),'mode'=>sprintf('%04o',fileperms($p)&0777)];
+ $errors=[];foreach([$site.'/tmp/errors.log',$site.'/public/error_log',$site.'/error_log',$site.'/php_error.log',$site.'/public/php_error.log']as$log){if(!is_file($log))continue;$f=fopen($log,'rb');fseek($f,max(0,filesize($log)-131072));$text=stream_get_contents($f);fclose($f);foreach(explode("\n",$text)as$line){$safe=null;if(preg_match('/Class [\x22\x27]([A-Za-z0-9_\\\\]+)[\x22\x27] not found/',$line,$m))$safe=['kind'=>'missing-class','symbol'=>$m[1]];elseif(preg_match('/Call to undefined (?:function|method) ([A-Za-z0-9_\\\\:]+)\(/',$line,$m))$safe=['kind'=>'undefined-call','symbol'=>$m[1]];elseif(str_contains($line,'Permission denied'))$safe=['kind'=>'permission-denied'];elseif(str_contains($line,'Failed opening required'))$safe=['kind'=>'required-file-unavailable'];elseif(str_contains($line,'Composer detected issues'))$safe=['kind'=>'composer-platform'];elseif(preg_match('/SQLSTATE\[([A-Z0-9]+)\]/',$line,$m))$safe=['kind'=>'sqlstate','code'=>$m[1]];if($safe){if(preg_match('/\[([0-9-]+ [0-9:]+)\]/',$line,$m))$safe['time']=$m[1];$errors[]=$safe;}}}
+ $report=['status'=>'diagnostic','modes'=>$details,'technical_errors'=>array_slice($errors,-10)];file_put_contents(__DIR__.'/rollback-report.json',json_encode($report,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));echo json_encode($report).PHP_EOL;exit;
+}
 $receipt=json_decode(file_get_contents($old.'/receipt.json'),true,512,JSON_THROW_ON_ERROR);
 $manifest=json_decode(file_get_contents($old.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);
 if(($receipt['mode']??'')!=='publish'||is_file($old.'/rollback-receipt.json')||!is_dir($old.'/backup/vendor')||is_link($site.'/vendor'))throw new RuntimeException('Rollback is not available');
