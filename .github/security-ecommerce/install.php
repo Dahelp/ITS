@@ -1,8 +1,13 @@
 <?php
 /** CLI-only bounded release, preflight rehearsal and complete rollback. No application bootstrap/DB/mail. */
 if(PHP_SAPI!=='cli')exit(1);
-$site=realpath($argv[1]??'');$mode=$argv[2]??'';$package=__DIR__;
-if(!$site||!in_array($mode,['audit','publish'],true)||file_exists($package.'/receipt.json'))throw new RuntimeException('Invalid release invocation');
+$package=__DIR__;$requested=$argv[1]??'';$mode=$argv[2]??'';
+if($requested!==''&&!preg_match('~^(?:[A-Za-z]:[\\\\/]|/)~',$requested)){
+ if(!preg_match('~^[A-Za-z0-9_./-]+$~D',$requested)||in_array('..',explode('/',$requested),true))throw new RuntimeException('Unsafe relative site path');
+ $requested=dirname($package).'/'.$requested;
+}
+$site=$requested!==''?realpath($requested):false;
+if(!$site||!in_array($mode,['audit','publish'],true)||file_exists($package.'/receipt.json')){file_put_contents($package.'/report.json',json_encode(['mode'=>$mode,'error'=>'Invalid site root, mode or release replay','writes'=>0]));fwrite(STDERR,"Invalid site root, mode or release replay\n");exit(1);}
 $manifest=json_decode(file_get_contents($package.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);
 $hashes=json_decode(file_get_contents($package.'/dependency-hashes.json'),true,512,JSON_THROW_ON_ERROR);
 function releasePath(string $root,string $relative):string{

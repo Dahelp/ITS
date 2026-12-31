@@ -16,6 +16,7 @@ try{
  const build=php(['.github/security-ecommerce/package.php'],{SECURITY_PACKAGE_DIR:pkg});assert.equal(build.status,0,build.stderr);process.stdout.write(build.stdout);
  const before=Object.fromEntries(Object.entries(manifest.files).filter(([,v])=>v.before!==null).map(([f])=>[f,hash(path.join(site,f))]));
  let result=php([path.join(pkg,'install.php'),site,'audit']);assert.equal(result.status,0,result.stderr+result.stdout);assert.equal(JSON.parse(fs.readFileSync(path.join(pkg,'report.json'))).writes,0);for(const[f,h]of Object.entries(before))assert.equal(hash(path.join(site,f)),h);
+ result=php([path.join(pkg,'install.php'),'site','audit']);assert.equal(result.status,0,'home-relative root: '+result.stderr+result.stdout);for(const[f,h]of Object.entries(before))assert.equal(hash(path.join(site,f)),h);
  // Force a late failure after vendor/application installation to exercise actual rollback.
  fs.mkdirSync(path.join(site,'tmp'),{recursive:true});fs.writeFileSync(path.join(site,'tmp','html-page-cache'),'fixture obstruction');
  result=php([path.join(pkg,'install.php'),site,'publish']);assert.notEqual(result.status,0,'late failure expected');const failure=JSON.parse(fs.readFileSync(path.join(pkg,'report.json')));assert(failure.vendor_restored&&failure.rolled_back>0,JSON.stringify(failure));for(const[f,h]of Object.entries(before))assert.equal(hash(path.join(site,f)),h,'rollback '+f);for(const[f,v]of Object.entries(manifest.files))if(v.before===null)assert(!fs.existsSync(path.join(site,f)),'new file rollback '+f);
