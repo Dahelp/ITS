@@ -234,6 +234,18 @@ $('body').on('click', '.btn-inn', function(){
     return '/search/?s=' + encodeURIComponent(q || '');
   }
 
+  function navigateSearch(q){
+    q = $.trim(q || '');
+    if (!q) return;
+    var target = buildSearchUrl(q);
+    try {
+      if (window.ITSEcommerce && typeof window.ITSEcommerce.navigationGoal === 'function') {
+        window.ITSEcommerce.navigationGoal('SEARCH_SUBMIT', target);
+      }
+    } catch (ignore) {}
+    window.location.href = target;
+  }
+
   function buildProductUrl(item){
     if (item && item.alias) return '/product/' + item.alias;
     return buildSearchUrl(item && item.name ? item.name : '');
@@ -414,7 +426,7 @@ $('body').on('click', '.btn-inn', function(){
 
       var q = $input.typeahead('val') || (item && item.name) || '';
       if (q) {
-        window.location.href = buildSearchUrl(q);
+        navigateSearch(q);
       }
     });
 
@@ -424,7 +436,7 @@ $('body').on('click', '.btn-inn', function(){
       e.preventDefault();
       var q = $.trim($input.typeahead('val') || $input.val() || '');
       if (!q) return false;
-      window.location.href = buildSearchUrl(q);
+      navigateSearch(q);
       return false;
     });
 
@@ -482,7 +494,7 @@ document.addEventListener('click', function(e){
     if (cartLink) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      window.location.href = url('/cart/view');
+      openCart();
     }
   }, true);
 
@@ -490,6 +502,15 @@ document.addEventListener('click', function(e){
   var BASE = (typeof window.PATH !== 'undefined' && window.PATH !== null) ? String(window.PATH) : '';
   if (BASE === '/') BASE = '';
   function url(p){ return BASE + p; }
+  function openCart(){
+    var target = url('/cart/view');
+    try {
+      if (window.ITSEcommerce && typeof window.ITSEcommerce.navigationGoal === 'function') {
+        window.ITSEcommerce.navigationGoal('CART_OPEN', target);
+      }
+    } catch (ignore) {}
+    window.location.href = target;
+  }
 
   // -------------------------
   // Utils
@@ -1261,7 +1282,7 @@ document.addEventListener('click', function(e){
   // PUBLIC for layout onclick="getCart()" / clearCart()
   // -------------------------
   window.getCart = function(){
-    window.location.href = url('/cart/view');
+    openCart();
   };
 
   window.clearCart = function(){

@@ -1,0 +1,582 @@
+{
+  "generated_at": "2026-12-31T23:17:15.918758+00:00",
+  "base_revision": "cc435ce0685c751f96db1e32ac0a856c57282ec5",
+  "release_gate": "PASS_FOR_BOUNDED_TWO_JS_RELEASE",
+  "published": false,
+  "runtime_files": [
+    "public/js/ecommerce.js",
+    "public/js/main.js"
+  ],
+  "goals": {
+    "counter": 87229051,
+    "CART_OPEN": 777941977,
+    "SEARCH_SUBMIT": 777942471,
+    "ids_source": "user-provided specification; cabinet unchanged"
+  },
+  "checks": {
+    "navigation_unit": "passed",
+    "browser": {
+      "passed": true,
+      "scope": "localhost synthetic analytics only",
+      "cases": [
+        {
+          "width": 1280,
+          "scenario": "empty header nested icon",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "refresh",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "same-page hash is not cart open",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "direct cart URL",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "header Enter",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "reopen after Back",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "ordinary cart link",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "legacy #getCart",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "getCart API through user click",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "double click one transition",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "deferred product assets",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "search button",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 1280,
+          "scenario": "search Enter",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 1280,
+          "scenario": "empty result search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 1280,
+          "scenario": "second independent search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 1280,
+          "scenario": "native form submit event",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 1280,
+          "scenario": "double search one transition",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 1280,
+          "scenario": "spaces rejected",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "suggestion opens product",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "add does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "quantity increase does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "quantity decrease does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "post-add feedback cart link",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 1280,
+          "scenario": "no consent cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "no consent search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "revoked cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "revoked search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "disabled cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 1280,
+          "scenario": "disabled search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "empty header nested icon",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "refresh",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "same-page hash is not cart open",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "direct cart URL",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "header Enter",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "reopen after Back",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "ordinary cart link",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "legacy #getCart",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "getCart API through user click",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "double click one transition",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "deferred product assets",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "search button",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 412,
+          "scenario": "search Enter",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 412,
+          "scenario": "empty result search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 412,
+          "scenario": "second independent search",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 412,
+          "scenario": "native form submit event",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 412,
+          "scenario": "double search one transition",
+          "expected": 1,
+          "actual": 1,
+          "goal": "SEARCH_SUBMIT"
+        },
+        {
+          "width": 412,
+          "scenario": "spaces rejected",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "suggestion opens product",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "add does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "quantity increase does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "quantity decrease does not open cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "post-add feedback cart link",
+          "expected": 1,
+          "actual": 1,
+          "goal": "CART_OPEN"
+        },
+        {
+          "width": 412,
+          "scenario": "no consent cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "no consent search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "revoked cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "revoked search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "disabled cart",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        },
+        {
+          "width": 412,
+          "scenario": "disabled search",
+          "expected": 0,
+          "actual": 0,
+          "goal": null
+        }
+      ]
+    },
+    "related_regressions": [
+      {
+        "command": "node tests/SecurityWebPreflightTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/SecurityHealthTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/SecurityManifestTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/SecurityRemediationTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/DependencyCompatibilityTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CronFeedSecurityTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/EcommerceTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/EcommerceTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/EcommerceClaimTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/CartResponseTest.js",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartStateTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartQuantityTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartPromoTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartClearTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartRepeatTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/GuestCartReadTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutGuestFlowTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutPaymentTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/CheckoutProgressTest.js",
+        "exit": 0
+      },
+      {
+        "command": "node tests/CheckoutModeTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutAccountMailTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/OrderPaymentMailTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutCompanyTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CompanyCardDownloadTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/GuestFavoritesTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/LeadFormTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/LeadFormsClientTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CompleteInventoryTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/PdfLazyAssetsTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/DeploymentGuardTest.cjs",
+        "exit": 0
+      }
+    ],
+    "release_rehearsal": "passed: audit, drift refusal, forced late failure/file rollback, publish, preserved unrelated file, replay refusal, explicit rollback",
+    "sast": {
+      "tool": "Semgrep CE 1.190.0",
+      "files": 8,
+      "rules": 5,
+      "findings": 0,
+      "parse_errors": 0
+    },
+    "gitleaks": {
+      "tool": "8.30.1",
+      "targeted_deployment_findings": 0,
+      "targeted_main_findings": 0,
+      "targeted_ecommerce_findings": 1,
+      "unresolved_secrets": 0,
+      "disposition": "public sessionStorage key its-ecommerce-navigation-v1; not a credential; rules not suppressed",
+      "broad_scan_findings": 4,
+      "broad_review": "same public storage key in JS and unit test; unchanged numeric test assignment/assertion and third-party MIME mapping; no credentials"
+    },
+    "composer_audit_advisories": 0,
+    "trivy_high_critical": 0,
+    "yaml_bash": "passed",
+    "deployment_guard": "passed"
+  },
+  "residual_risks": [
+    "No authorized Metrika API/cabinet access in current environment: goal report baseline/after not collected",
+    "Prior mc.yandex.ru/tag.js connection closure may block transport verification; G-05 remains open until actual collector/report confirmation",
+    "Disabled/unavailable sessionStorage causes the navigation goal to be skipped without affecting navigation",
+    "Handoff is consumed once and expires in 30 seconds; SDK failure after consumption is not retried"
+  ],
+  "authorization": "User explicitly requested implementation, duplicate checks and publication; preserve unrelated changes"
+}

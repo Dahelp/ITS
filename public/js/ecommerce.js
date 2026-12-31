@@ -73,6 +73,58 @@
   function goalOnce(name) {
     if (!goals.has(name) && goal(name)) goals.add(name);
   }
+  // Only an explicit navigation may create this handoff. Never persist search text or URLs.
+  var navigationKey = 'its-ecommerce-navigation-v1', navigationTTL = 30000;
+  var navigationRead = false, navigationPending = null, navigationAttempt = null, navigationTimer = null;
+  function navigationPath(name) {
+    return name === 'CART_OPEN' ? '/cart/view' : (name === 'SEARCH_SUBMIT' ? '/search' : null);
+  }
+  function normalizedPath(path) { return path.replace(/\/$/, ''); }
+  function navigationGoal(name, destination) {
+    try {
+      if (!allowed()) { sessionStorage.removeItem(navigationKey); return false; }
+      var path = navigationPath(name), target = new URL(destination, w.location.origin + w.location.pathname);
+      if (!path || target.origin !== w.location.origin || normalizedPath(target.pathname) !== path) return false;
+      if (navigationAttempt && navigationAttempt.goal === name && navigationAttempt.path === path) return true;
+      flushNavigation(); // Read any arrival mark before creating an outgoing mark in this document.
+      // Repeated handlers / double clicks before one page transition share one mark.
+      navigationAttempt = {goal:name, path:path, at:Date.now()};
+      sessionStorage.removeItem(navigationKey);
+      sessionStorage.setItem(navigationKey, JSON.stringify(navigationAttempt));
+      return true;
+    } catch (ignore) { return false; } // Storage failure must never affect navigation.
+  }
+  function flushNavigation() {
+    try {
+      if (!navigationRead) {
+        navigationRead = true;
+        var saved = sessionStorage.getItem(navigationKey);
+        sessionStorage.removeItem(navigationKey); // Consume before any goal call, even if the SDK throws.
+        navigationPending = saved ? JSON.parse(saved) : null;
+        var entries = w.performance && w.performance.getEntriesByType ? w.performance.getEntriesByType('navigation') : [];
+        if (entries.length && /^(reload|back_forward)$/.test(entries[0].type)) navigationPending = null;
+      }
+      if (!navigationPending) return;
+      var age = Date.now() - navigationPending.at;
+      if (!allowed() || !Number.isSafeInteger(navigationPending.at) || age < 0 || age > navigationTTL ||
+          navigationPath(navigationPending.goal) !== navigationPending.path ||
+          normalizedPath(w.location.pathname) !== navigationPending.path) { navigationPending = null; return; }
+      if (typeof w.ym === 'function') {
+        var name = navigationPending.goal;
+        navigationPending = null;
+        goal(name);
+      } else if (!navigationTimer) {
+        navigationTimer = w.setTimeout(function () { navigationTimer = null; flushNavigation(); }, 100);
+      }
+    } catch (ignore) { navigationPending = null; }
+  }
+  if (typeof w.addEventListener === 'function') w.addEventListener('pageshow', function (event) {
+    navigationAttempt = null; // A new deliberate action after Back is independent.
+    if (event.persisted) {
+      navigationPending = null;
+      try { sessionStorage.removeItem(navigationKey); } catch (ignore) {}
+    }
+  });
   function products(value) {
     var rows = (Array.isArray(value) ? value : [value]).map(product);
     return rows.length && rows.every(function (p) {return !!p;}) ? rows : [];
@@ -86,6 +138,7 @@
     });
   }, {threshold:0.1}) : null;
   function scan() {
+    flushNavigation();
     if (!allowed()) return;
     claimPurchase();
     var lead = d.getElementById('ecommerce-lead-goal');
@@ -155,15 +208,18 @@
       if (/^tel:/i.test(href)) goal('CONTACT_PHONE');
       else if (/^mailto:/i.test(href)) goal('CONTACT_EMAIL');
       else if (/^https:\/\/(?:t\.me|wa\.me|api\.whatsapp\.com)\//i.test(href)) goal('CONTACT_MESSENGER');
-      else if (/\/cart\/view\/?$/.test(link.pathname)) goal('CART_OPEN');
+      else if (/^\/cart\/view\/?$/.test(link.pathname) && link.origin === w.location.origin &&
+               href && href.charAt(0) !== '#' &&
+               !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey &&
+               (e.button === undefined || e.button === 0) && (!link.target || link.target === '_self') &&
+               !link.hasAttribute('download')) navigationGoal('CART_OPEN', link.href);
       else if (/\.(?:pdf|xlsx?|docx?|csv)$/i.test(link.pathname)) goal('DOCUMENT_DOWNLOAD');
     } catch (ignore) {}
   });
   d.addEventListener('submit', function (e) {
     if (e.target.id === 'checkoutForm' && !e.defaultPrevented && e.target.checkValidity()) goalOnce('CHECKOUT_SUBMIT');
-    if (e.target.matches('form[action="/search"], form[action$="/search/"]')) goal('SEARCH_SUBMIT');
   });
-  w.ITSEcommerce = {operation:operation, emit:emit, goal:goal, goalOnce:goalOnce};
+  w.ITSEcommerce = {operation:operation, emit:emit, goal:goal, goalOnce:goalOnce, navigationGoal:navigationGoal};
   function start() {
     scan();
     var queued = false;

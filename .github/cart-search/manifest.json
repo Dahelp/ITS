@@ -1,0 +1,13 @@
+{
+  "base_revision": "cc435ce0685c751f96db1e32ac0a856c57282ec5",
+  "files": {
+    "public/js/ecommerce.js": {
+      "before": "43d7111254df20799f51a90b97b56b3bab0bab4da35a01f8297f21a65e50a55e",
+      "after": "8b593a39db27a7b3d208a770e050cefd7b49306986ce376010475fe02bbd79ed"
+    },
+    "public/js/main.js": {
+      "before": "41f3e0a5a69dfd6e09705b0985955b0dd7d2a4a86e3f03144c5c25cdd638aba4",
+      "after": "2d8a40f2e4aa0078ea5363fd5cef8c91e57fe0341968d970f8e96e6137f02aa6"
+    }
+  }
+}

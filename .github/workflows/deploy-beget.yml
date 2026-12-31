@@ -13,7 +13,7 @@ on:
         description: Audit or publish the bounded security and ecommerce release
         type: choice
         default: none
-        options: [none, audit, publish, rollback, diagnose]
+        options: [none, audit, publish, rollback, diagnose, navigation_audit, navigation_publish, navigation_rollback]
 
       heading_hierarchy_mode:
         description: Audit or publish only category and complete heading hierarchy
@@ -106,7 +106,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: inputs.security_ecommerce_mode != 'rollback' && inputs.security_ecommerce_mode != 'diagnose'
+    if: inputs.security_ecommerce_mode != 'rollback' && inputs.security_ecommerce_mode != 'diagnose' && !startsWith(inputs.security_ecommerce_mode, 'navigation_')
     runs-on: ubuntu-latest
     environment: production
     env:
@@ -757,4 +757,74 @@ jobs:
         with:
           name: security-ecommerce-rollback-report
           path: /tmp/security-rollback-report/report.json
+          retention-days: 30
+
+  navigation_goals:
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.security_ecommerce_mode, 'navigation_') && inputs.verify_only != true
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout navigation release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 20
+      - name: Verify navigation release isolation and current master
+        env:
+          NAVIGATION_INPUTS: ${{ toJSON(inputs) }}
+        run: |
+          node .github/scripts/require-current-master.cjs
+          node .github/cart-search/validate-mode.cjs
+      - name: Verify navigation regressions and package
+        run: |
+          node --check public/js/main.js
+          node --check public/js/ecommerce.js
+          node tests/EcommerceNavigationTest.cjs
+          node tests/EcommerceTest.cjs
+          node tests/CartResponseTest.js
+          node tests/DeploymentGuardTest.cjs
+          node tests/CartSearchReleaseTest.cjs
+          umask 077
+          node .github/cart-search/package.cjs
+      - name: Configure navigation SSH
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .github/scripts/require-current-master.cjs
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.PRODUCTION_SSH_KEY }}" > ~/.ssh/beget_deploy_key
+          chmod 600 ~/.ssh/beget_deploy_key
+          cp .github/production-known-hosts ~/.ssh/known_hosts
+          printf 'Host *\n  BatchMode yes\n  ConnectTimeout 25\n  StrictHostKeyChecking yes\n' > ~/.ssh/config
+      - name: Audit publish or rollback only cart and search scripts
+        if: inputs.verify_only != true
+        shell: bash
+        env:
+          NAVIGATION_MODE: ${{ inputs.security_ecommerce_mode }}
+        run: |
+          set -euo pipefail
+          case "$NAVIGATION_MODE" in navigation_audit) mode=audit ;; navigation_publish) mode=publish ;; navigation_rollback) mode=rollback ;; *) exit 1 ;; esac
+          node .github/scripts/require-current-master.cjs
+          release="cart-search-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          tar -C /tmp/cart-search-package -czf /tmp/cart-search.tar.gz .
+          node .github/scripts/require-current-master.cjs
+          scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" /tmp/cart-search.tar.gz "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/package.tar.gz"
+          node .github/scripts/require-current-master.cjs
+          status=0
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && NAVIGATION_HTTP_VERIFY=1 php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}' '$mode'" || status=$?
+          node .github/scripts/require-current-master.cjs
+          mkdir -p /tmp/cart-search-reports
+          scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/report.json" /tmp/cart-search-reports/report.json
+          exit "$status"
+      - name: Save cart search release report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cart-search-release-report
+          path: /tmp/cart-search-reports/report.json
           retention-days: 30
