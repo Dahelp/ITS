@@ -1,4 +1,5 @@
 <?php
+\app\services\Ecommerce::fragment();
 $cart = $_SESSION['cart'] ?? [];
 
 $cartQty = (int)($_SESSION['cart.qty'] ?? 0);

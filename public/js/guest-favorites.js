@@ -77,7 +77,7 @@
             var next = read(), index = next.indexOf(id);
             if (index < 0 && next.length >= 500) { alert('Можно сохранить до 500 товаров.'); return; }
             if (index < 0) next.push(id); else next.splice(index, 1);
-            if (write(next)) { refresh(); notify(index < 0 ? 'Добавлено в избранное. Войдите, чтобы сохранить навсегда.' : 'Товар удалён из избранного.'); }
+            if (write(next)) { if (window.ITSEcommerce) window.ITSEcommerce.goal(index < 0 ? 'WISHLIST_ADD' : 'WISHLIST_REMOVE'); refresh(); notify(index < 0 ? 'Добавлено в избранное. Войдите, чтобы сохранить навсегда.' : 'Товар удалён из избранного.'); }
         }
     };
     $(function () {

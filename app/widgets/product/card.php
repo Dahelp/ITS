@@ -1,4 +1,12 @@
-<div class="card product-card card-static">
+<?php
+$analyticsProduct = null;
+if (!$isCompleteCard) {
+    $analyticsRow = ['name'=>$seoName,'category'=>html_entity_decode($categoryName, ENT_QUOTES, 'UTF-8')];
+    if (($curr['code'] ?? '') === 'RUB' && !\app\services\TsepChainCatalog::priceOnRequest($product)) $analyticsRow['price'] = (!empty($modification) ? $maxP : $final) * $curr['value'];
+    $analyticsProduct = \app\services\Ecommerce::product((string)$pid, $analyticsRow);
+}
+?>
+<div class="card product-card card-static"<?php if ($analyticsProduct || ($isCompleteCard && !empty($analyticsComponents))): ?> data-ecommerce-product="<?= htmlspecialchars(\app\services\Ecommerce::json($analyticsProduct ?: $analyticsComponents), ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?>>
 
     <div class="pc-head">
         <div class="pc-badges">

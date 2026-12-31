@@ -1,4 +1,7 @@
 <?php $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8'); ?>
+<?php if (!empty($result['ecommerce_claim'])): ?>
+<meta name="ecommerce-claim" content="<?= $esc($result['ecommerce_claim']) ?>">
+<?php endif; ?>
 <div class="container checkout-account-page">
  <div class="checkout-account-card">
   <h1>Заказ №<?= $esc($result['number'] ?? $result['order_id']) ?> принят</h1>

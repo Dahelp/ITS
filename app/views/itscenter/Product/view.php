@@ -28,6 +28,17 @@ if ($hasAction) {
     $price = max(0, (float)$price);
 }
 
+$analyticsRow = ['name'=>(string)$product->name,'brand'=>(string)($vendor->name ?? ''),'category'=>(string)($cat_prod->name ?? '')];
+if (($curr['code'] ?? '') === 'RUB' && !$chainPriceOnRequest && empty($mods)) {
+    $analyticsPrice = $price;
+    if ((int)($comp_priceopt['tip'] ?? 0) === 2) {
+        $analyticsPrice = empty($prod_priceopt['znachenie']) ? (float)$product->opt_price : ceil((round($basePrice - ($basePrice / 1.2), 0) * 6 * (1 - (float)$prod_priceopt['znachenie'] / 100)) / 6) * 6;
+    }
+    $analyticsRow['price'] = $analyticsPrice * (float)$curr['value'];
+}
+?>
+<script type="application/json" id="ecommerce-detail"><?= \app\services\Ecommerce::json(\app\services\Ecommerce::product((string)$product->id, $analyticsRow)) ?></script>
+<?php
 $gallery = $gallery ?? [];
 $related = $related ?? [];
 $similar = $similar ?? [];

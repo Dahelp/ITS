@@ -460,46 +460,20 @@ class PlaginsController extends AppController {
 	}
 	
 	public function crossImportConfirmationAction(){
-		if(!empty($_POST)){
-			
-
-			for($i = 0; $i < count($_POST['cross_id']); $i++)
-			{
-			
-				$cross_id = $_POST["cross_id"][$i];
-				$product_id = $_POST["product_id"][$i];
-				$cross_name = $_POST["cross_name"][$i];
-				$cross_abbreviated_name = $_POST["cross_abbreviated_name"][$i];			
-				$vendor_id = $_POST["vendor_id"][$i];
-				$tip_cross = $_POST["tip_cross"][$i]; 
-				$equipment_vendor = $_POST["equipment_vendor"][$i];
-				$crossname = \R::findOne('plagins_cross', 'cross_abbreviated_name = ?', [$_POST['cross_abbreviated_name'][$i]]);
-				
-				if($crossname){						
-					\R::exec("UPDATE plagins_cross SET cross_id='".$cross_id."', product_id='".$product_id."', vendor_id='".$vendor_id."', cross_name='".$cross_name."', cross_abbreviated_name='".$cross_abbreviated_name."', tip_cross='".$tip_cross."', equipment_vendor='".$equipment_vendor."' WHERE id = '".$cross_id."'");
-				}else{
-					$sql_part .= "('".$cross_id."', '".$product_id."', '".$vendor_id."', '".$cross_name."', '".$cross_abbreviated_name."', '".$tip_cross."', '".$equipment_vendor."'),";
-				}
-				
-				// API IndexNow
+		\app\services\AdminActionSecurity::check($_SERVER,$_SESSION,$_POST['_csrf']??null);
+		try { $rows=\app\services\AdminCrossImport::rows($_POST); }
+		catch (\DomainException $e) { $_SESSION['error']=$e->getMessage(); redirect(ADMIN.'/plagins/cross-import'); return; }
+		\app\services\AdminCrossImport::save($rows);
+		CrossReferenceService::syncAllLegacy();
+		foreach ($rows as $row) {
 				$indexnow = new PlaginsIndexnow();
 				$inw = \R::findAll('plagins_indexnow', 'hide = ?', ['show']);
 				foreach($inw as $in){					
-					$search_engine .= $indexnow->indexNowEngine($in->url, 'cross', $cross_abbreviated_name, $in->verification);
+					$indexnow->indexNowEngine($in->url, 'cross', $row['cross_abbreviated_name'], $in->verification);
 				}
-			}
-			
-			$sql_part = rtrim($sql_part, ',');
-			if($sql_part){					
-				\R::exec("INSERT IGNORE INTO plagins_cross (cross_id, product_id, vendor_id, cross_name, cross_abbreviated_name, tip_cross, equipment_vendor) VALUES $sql_part");
-				CrossReferenceService::syncAllLegacy();
-			}				
-						
+		}
 			$_SESSION['success'] = 'Кросс-номера импортированы';
 			redirect(''.ADMIN.'/plagins/cross');					
-		
-			$this->setMeta('Импорт подтверждён');
-		}
 	}
 	
 	public function crossImportAction(){
@@ -1063,31 +1037,19 @@ class PlaginsController extends AppController {
 	
 	public function technicsImportAction(){
 		if(!empty($_POST)){	
-			$fileprod = $_POST["url_file"];
-			$exp = explode("/", $fileprod);
-			$file_name = end($exp); //myimage.jpg
-			
-			$path = "xml/$file_name";
-
-			$ch = curl_init($fileprod);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-			curl_setopt($ch, CURLOPT_HEADER, false);
-			$html = curl_exec($ch);
-			curl_close($ch); 
-
-			file_put_contents($path, $html);
-
-			$xml = simplexml_load_file("xml/$file_name");			 
+			\app\services\AdminActionSecurity::check($_SERVER,$_SESSION,$_POST['_csrf']??null);
+			try {
+				if (!is_string($_POST['url_file']??null)) throw new \DomainException('Укажите URL файла.');
+				$xml=\app\services\SafeRemoteFile::xml(\app\services\SafeRemoteFile::fetch($_POST['url_file']));
+			} catch (\DomainException $e) {$_SESSION['error']=$e->getMessage();redirect();return;}
 
 				foreach ( $xml->shop->offers->offer as $row )  
 				{
 					$technics = new PlaginsTechnics();
 					
-					$technic_id = $row[id];
-					$type_name = $row->tip;
-					$manufacturer_name = $row->name;
-					$model = $row->model;
+					$type_name = (string)$row->tip;
+					$manufacturer_name = (string)$row->name;
+					$model = (string)$row->model;
 					$array_size = explode(',', $row->size);
 					$array_size_back = explode(',', $row->size_back);
 					$array_size_alt = explode(',', $row->size_alt);
@@ -1096,8 +1058,8 @@ class PlaginsController extends AppController {
 					$type = \R::findOne('technics_type', 'name = ?', [$type_name]);
 					if(!$type){
 						
-						\R::exec("INSERT INTO `technics_type`(`name`, `alias`, `hide`, `title`, `description`, `keywords`, `content`, `img`, `seoname_1`, `seoname_2`, `seoname_3`) VALUES ('".$row->tip."','','show','','','','','','','','')");
-						$type["id"] = \R::findLast('technics_manufacturer');
+						\R::exec("INSERT INTO `technics_type`(`name`, `alias`, `hide`, `title`, `description`, `keywords`, `content`, `img`, `seoname_1`, `seoname_2`, `seoname_3`) VALUES (?,'','show','','','','','','','','')",[$type_name]);
+						$type = ['id'=>(int)\R::getInsertID(),'name'=>$type_name];
 						$alias_type = AppModel::createAlias('technics_type', 'alias', ''.$row->tip.'', $type["id"]);
 						$t = \R::load('technics_type', $type["id"]);
 						$t->alias = $alias_type;	
@@ -1108,8 +1070,8 @@ class PlaginsController extends AppController {
 					$manufacturer = \R::findOne('technics_manufacturer', 'name = ?', [$manufacturer_name]);
 					if(!$manufacturer){
 						
-						\R::exec("INSERT INTO `technics_manufacturer`(`name`, `content`, `alias`, `title`, `description`, `keywords`, `hide`, `img`) VALUES ('".$row->name."','','','','','','show','')");
-						$manufacturer["id"] = \R::findLast('technics_manufacturer');
+						\R::exec("INSERT INTO `technics_manufacturer`(`name`, `content`, `alias`, `title`, `description`, `keywords`, `hide`, `img`) VALUES (?,'','','','','','show','')",[$manufacturer_name]);
+						$manufacturer = ['id'=>(int)\R::getInsertID(),'name'=>$manufacturer_name];
 						$alias_manufacturer = AppModel::createAlias('technics_manufacturer', 'alias', ''.$row->name.'', $manufacturer["id"]);
 						$m = \R::load('technics_manufacturer', $manufacturer["id"]);
 						$m->alias = $alias_manufacturer;	
@@ -1395,39 +1357,41 @@ class PlaginsController extends AppController {
 
 /* IMAGES PLAGINS RAZDEL */
 	public function deleteGalleryAction(){
+        \app\services\AdminActionSecurity::check($_SERVER,$_SESSION,$_POST['_csrf']??null);
         $id = isset($_POST['id']) ? $_POST['id'] : null;
         $src = isset($_POST['src']) ? $_POST['src'] : null;
-		$plagins = isset($_POST['plagins']) ? $_POST['plagins'] : null;
+		$plagins = (string)($_POST['plagins'] ?? '');
         if(!$id || !$src){
             return;
         }
-        if(\R::exec("DELETE FROM plagins_".$plagins."_gallery WHERE product_id = ? AND img = ?", [$id, $src])){
-            @unlink(WWW . "/images/$plagins/gallery/$src");
+        $tables=['complete'=>['plagins_complete_gallery','complete_id'],'technics'=>['plagins_technics_gallery','product_id']];
+        if (!isset($tables[$plagins]) || !is_scalar($src) || (int)$id<1) throw new \InvalidArgumentException('Некорректное изображение');
+        [$table,$column]=$tables[$plagins];
+        $file=\app\services\AdminActionSecurity::imagePath(WWW,$plagins,'gallery',(string)$src);
+        if(\R::exec("DELETE FROM {$table} WHERE {$column} = ? AND img = ?", [(int)$id, (string)$src])){
+            if (is_file($file)) unlink($file);
             exit('1');
         }
         return;
     }
 	
 	public function DeleteBaseimgAction(){
+        \app\services\AdminActionSecurity::check($_SERVER,$_SESSION,$_POST['_csrf']??null);
         $id = isset($_POST['id']) ? $_POST['id'] : null;
         $src = isset($_POST['src']) ? $_POST['src'] : null;
-		$plagins = isset($_POST['plagins']) ? $_POST['plagins'] : null;
+		$plagins = (string)($_POST['plagins'] ?? '');
         if(!$id || !$src){
             return;
         }
-		if($plagins == "technics") {
-			if(\R::exec("UPDATE technics SET img = '' WHERE id = ? AND img = ?", [$id, $src])){
-				@unlink(WWW . "/images/$plagins/baseimg/$src");
-				@unlink(WWW . "/images/$plagins/mini/$src");
-				exit('1');
-			}
-		}else{
-			if(\R::exec("UPDATE plagins_".$plagins." SET img = '' WHERE id = ? AND img = ?", [$id, $src])){
-				@unlink(WWW . "/images/$plagins/baseimg/$src");
-				@unlink(WWW . "/images/$plagins/mini/$src");
-				exit('1');
-			}
-		}
+        $tables=['technics'=>'technics','complete'=>'plagins_complete','technics_type'=>'technics_type','technics_manufacturer'=>'technics_manufacturer'];
+        if (!isset($tables[$plagins]) || !is_scalar($src) || (int)$id<1) throw new \InvalidArgumentException('Некорректное изображение');
+        $files=[\app\services\AdminActionSecurity::imagePath(WWW,$plagins,'baseimg',(string)$src)];
+        if (is_dir(WWW.'/images/'.$plagins.'/mini')) $files[]=\app\services\AdminActionSecurity::imagePath(WWW,$plagins,'mini',(string)$src);
+        $table=$tables[$plagins];
+        if (\R::exec("UPDATE {$table} SET img = '' WHERE id = ? AND img = ?",[(int)$id,(string)$src])) {
+            foreach($files as $file) if(is_file($file)) unlink($file);
+            exit('1');
+        }
         return;
     }
 /* AND IMAGES PLAGINS RAZDEL */	

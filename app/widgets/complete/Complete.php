@@ -11,7 +11,7 @@ class Complete
 
     protected function run($complete, $curr)
     {
-        $items = \R::getAll("SELECT cp.qty, cp.price, cp.discount, p.quantity, p.reserve,
+        $items = \R::getAll("SELECT cp.product_id, p.name, cp.qty, cp.price, cp.discount, p.quantity, p.reserve,
             COALESCE((SELECT SUM(m.quantity) FROM modification m WHERE m.product_id = p.id), 0) AS modification_quantity
             FROM plagins_complete_product cp JOIN product p ON p.id = cp.product_id WHERE cp.complete_id = ?", [(int)$complete['id']]);
         $price = $discount = $pieces = 0;
@@ -35,6 +35,13 @@ class Complete
         $productHit = !empty($complete['hit']);
         $productNew = !empty($complete['new_product']);
         $isCompleteCard = true;
+        $analyticsComponents = [];
+        foreach ($items as $item) {
+            $analyticsRow = ['name'=>(string)($item['name'] ?? '')];
+            if (($curr['code'] ?? '') === 'RUB') $analyticsRow['price'] = max(0, (float)$item['price'] - (float)$item['discount']) * (float)($curr['value'] ?? 1);
+            $analyticsItem = \app\services\Ecommerce::product('s'.(int)$complete['id'].'_'.(int)($item['product_id'] ?? 0), $analyticsRow);
+            if ($analyticsItem) $analyticsComponents[] = $analyticsItem;
+        }
         $curr = array_merge(['symbol_left' => '', 'symbol_right' => '₽', 'value' => 1], $curr ?? []);
         require dirname(__DIR__) . '/product/card.php';
     }

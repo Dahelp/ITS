@@ -18,7 +18,15 @@ $availableSets=max(0,(int)($completeInventory['available']??0));$inventoryItems=
 
 $effective_discount_complete = ($isFullAvailable && $discount_complete > 0) ? $discount_complete : 0;
 $itog_price_complete = max(0, $price_complete - $effective_discount_complete);
+$analyticsComponents = [];
+foreach ($prods as $analyticsRow) {
+    $analyticsData = ['name'=>(string)($analyticsRow['name'] ?? '')];
+    if (($curr['code'] ?? '') === 'RUB') $analyticsData['price'] = max(0, (float)$analyticsRow['price_complete'] - ($isFullAvailable ? (float)$analyticsRow['discount'] : 0)) * (float)$curr['value'];
+    $analyticsItem = \app\services\Ecommerce::product('s'.(int)$complete->id.'_'.(int)$analyticsRow['product_id'], $analyticsData);
+    if ($analyticsItem) $analyticsComponents[] = $analyticsItem;
+}
 ?>
+<script type="application/json" id="ecommerce-detail"><?= \app\services\Ecommerce::json($analyticsComponents) ?></script>
 
 <span itemscope itemtype="http://schema.org/Product">
     <meta itemprop="name" content="<?=htmlspecialchars($complete->name ?? '', ENT_QUOTES)?>" />

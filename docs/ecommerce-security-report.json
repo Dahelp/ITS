@@ -1,0 +1,871 @@
+{
+  "generatedAt": "2026-12-31T18:16:53.326Z",
+  "baseRevision": "1edeaaba2dd2e981d6093742df0611fb06a740ad",
+  "localOriginalHead": "54fad5308c699b448e8b3214bee4534f534f8a15",
+  "releaseGate": "PASS_FOR_AUTHORIZED_SCOPE",
+  "published": false,
+  "deploymentEvidence": "pending protected workflow audit and publish receipt",
+  "openHighCriticalWithinReviewedScope": 0,
+  "authorization": "User explicitly approved dependency/admin/cron remediation, checks and publication",
+  "tools": {
+    "php": "8.2.12",
+    "node": "24.24.0",
+    "gitleaks": "8.30.1",
+    "trivy": "0.77.0",
+    "semgrep": "1.190.0"
+  },
+  "dependencyVersions": {
+    "composer/pcre": "3.4.0",
+    "datatables.net/editor-php": "2.0.5",
+    "datatables/datatables": "1.10.21",
+    "doctrine/lexer": "3.0.3",
+    "dompdf/dompdf": "v3.1.6",
+    "dompdf/php-font-lib": "1.0.2",
+    "dompdf/php-svg-lib": "1.0.2",
+    "egulias/email-validator": "4.0.7",
+    "ezyang/htmlpurifier": "v4.19.1",
+    "gabordemooij/redbean": "v5.7.5",
+    "guzzlehttp/guzzle": "7.19.2",
+    "guzzlehttp/promises": "2.6.5",
+    "guzzlehttp/psr7": "2.13.9",
+    "maennchen/zipstream-php": "3.1.2",
+    "markbaker/complex": "3.0.2",
+    "markbaker/matrix": "3.0.1",
+    "masterminds/html5": "2.15.1",
+    "php-imap/php-imap": "2.0.3",
+    "phpoffice/math": "0.3.0",
+    "phpoffice/phpspreadsheet": "1.30.9",
+    "phpoffice/phpword": "1.4.0",
+    "psr/container": "2.0.2",
+    "psr/event-dispatcher": "1.0.0",
+    "psr/http-client": "1.0.3",
+    "psr/http-factory": "1.1.0",
+    "psr/http-message": "2.0",
+    "psr/log": "3.0.2",
+    "psr/simple-cache": "3.0.0",
+    "ralouphie/getallheaders": "3.0.3",
+    "sabberworm/php-css-parser": "v9.5.0",
+    "symfony/deprecation-contracts": "v3.8.1",
+    "symfony/event-dispatcher": "v7.4.17",
+    "symfony/event-dispatcher-contracts": "v3.8.1",
+    "symfony/mailer": "v7.4.28",
+    "symfony/mime": "v7.4.28",
+    "symfony/polyfill-intl-idn": "v1.43.0",
+    "symfony/polyfill-intl-normalizer": "v1.43.0",
+    "symfony/polyfill-mbstring": "v1.44.1",
+    "symfony/polyfill-php80": "v1.43.0",
+    "symfony/service-contracts": "v3.8.1",
+    "vlucas/valitron": "v1.4.0"
+  },
+  "checks": {
+    "composerAudit": {
+      "exit": 0,
+      "advisories": 0
+    },
+    "trivy": {
+      "exit": 0,
+      "highCritical": 0
+    },
+    "frontendTrivy": {
+      "exit": 0,
+      "highCritical": 0,
+      "components": 2,
+      "scope": "declared direct browser components; not a full bundled transitive SBOM"
+    },
+    "gitleaks": {
+      "exit": 0,
+      "findings": 0,
+      "scope": [
+        "app",
+        "config",
+        ".github",
+        "public/js",
+        "vendor/ishop/core"
+      ],
+      "redact": 100
+    },
+    "sast": {
+      "rules": 5,
+      "changedFiles": 42,
+      "changedParseErrors": 0,
+      "changedFindings": [
+        {
+          "line": 1371,
+          "status": "false-positive-reviewed",
+          "evidence": "SQL identifiers selected exclusively from constant allowlists; invalid section rejected by real controller tests; values bound"
+        },
+        {
+          "line": 1391,
+          "status": "false-positive-reviewed",
+          "evidence": "SQL identifiers selected exclusively from constant allowlists; invalid section rejected by real controller tests; values bound"
+        }
+      ],
+      "broadFiles": 637,
+      "broadErrors": [
+        {
+          "type": "Timeout",
+          "path": "pdfmake.js",
+          "disposition": "third-party AST limitation; package provenance/version scans and browser tests used; not counted as successful AST analysis"
+        },
+        {
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "C:\\xampp82\\htdocs\\its-center\\outputs\\security-release\\worktree\\public\\js\\jquery-1.11.0.min.js",
+                "start": {
+                  "line": 3,
+                  "col": 31094,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 3,
+                  "col": 31097,
+                  "offset": 3
+                }
+              },
+              {
+                "path": "C:\\xampp82\\htdocs\\its-center\\outputs\\security-release\\worktree\\public\\js\\jquery-1.11.0.min.js",
+                "start": {
+                  "line": 3,
+                  "col": 31119,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 3,
+                  "col": 31122,
+                  "offset": 3
+                }
+              }
+            ]
+          ],
+          "path": "jquery-1.11.0.min.js",
+          "disposition": "third-party AST limitation; package provenance/version scans and browser tests used; not counted as successful AST analysis"
+        },
+        {
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "C:\\xampp82\\htdocs\\its-center\\outputs\\security-release\\worktree\\public\\js\\swiper-bundle.min.js",
+                "start": {
+                  "line": 13,
+                  "col": 80587,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 13,
+                  "col": 80592,
+                  "offset": 5
+                }
+              }
+            ]
+          ],
+          "path": "swiper-bundle.min.js",
+          "disposition": "third-party AST limitation; package provenance/version scans and browser tests used; not counted as successful AST analysis"
+        }
+      ]
+    },
+    "tests": [
+      {
+        "command": "php tests/SecurityRemediationTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/DependencyCompatibilityTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CronFeedSecurityTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/EcommerceTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/EcommerceTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/EcommerceClaimTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/CartResponseTest.js",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartStateTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartQuantityTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartPromoTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartClearTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CartRepeatTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/GuestCartReadTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutGuestFlowTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutPaymentTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/CheckoutProgressTest.js",
+        "exit": 0
+      },
+      {
+        "command": "node tests/CheckoutModeTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutAccountMailTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/OrderPaymentMailTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CheckoutCompanyTest.php",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CompanyCardDownloadTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/GuestFavoritesTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/LeadFormTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/LeadFormsClientTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "php tests/CompleteInventoryTest.php",
+        "exit": 0
+      },
+      {
+        "command": "node tests/PdfLazyAssetsTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/DeploymentGuardTest.cjs",
+        "exit": 0
+      }
+    ],
+    "browser": [
+      {
+        "width": 1280,
+        "errors": 0,
+        "confirmedAdd": 1,
+        "refusedAdd": 0,
+        "pdfBytes": 8459
+      },
+      {
+        "width": 412,
+        "errors": 0,
+        "confirmedAdd": 1,
+        "refusedAdd": 0,
+        "pdfBytes": 8459
+      }
+    ],
+    "releaseRehearsal": {
+      "passed": true,
+      "scope": "read-only audit, actual late rollback, publish, preserved core/unmanaged files, replay refusal"
+    },
+    "workflow": {
+      "yaml": "passed",
+      "bashSyntax": "passed",
+      "guard": "passed",
+      "modeIsolation": "passed",
+      "remoteEnforcement": "not reconfigured or claimed audited"
+    }
+  },
+  "initialFindings": [
+    {
+      "id": "CVE-2023-23924",
+      "severity": "CRITICAL",
+      "package": "dompdf/dompdf",
+      "installed": "v2.0.0",
+      "fixed": "2.0.2",
+      "file": "composer.lock",
+      "line": 86,
+      "cwe": [
+        "CWE-551",
+        "CWE-863"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2023-23924",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "v3.1.6"
+    },
+    {
+      "id": "CVE-2022-41343",
+      "severity": "HIGH",
+      "package": "dompdf/dompdf",
+      "installed": "v2.0.0",
+      "fixed": "2.0.1",
+      "file": "composer.lock",
+      "line": 86,
+      "cwe": [
+        "CWE-552"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2022-41343",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "v3.1.6"
+    },
+    {
+      "id": "CVE-2023-50262",
+      "severity": "HIGH",
+      "package": "dompdf/dompdf",
+      "installed": "v2.0.0",
+      "fixed": "2.0.4",
+      "file": "composer.lock",
+      "line": 86,
+      "cwe": [
+        "CWE-20",
+        "CWE-674"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2023-50262",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "v3.1.6"
+    },
+    {
+      "id": "CVE-2026-69246",
+      "severity": "HIGH",
+      "package": "guzzlehttp/guzzle",
+      "installed": "7.7.0",
+      "fixed": "7.15.2, 8.0.1",
+      "file": "composer.lock",
+      "line": 262,
+      "cwe": [
+        "CWE-180",
+        "CWE-436",
+        "CWE-918",
+        "CWE-941"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-69246",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "7.19.2"
+    },
+    {
+      "id": "GHSA-97m3-52wr-xvv2",
+      "severity": "CRITICAL",
+      "package": "phenx/php-svg-lib",
+      "installed": "0.4.1",
+      "fixed": "0.5.2",
+      "file": "composer.lock",
+      "line": 948,
+      "cwe": [],
+      "source": "https://github.com/advisories/GHSA-97m3-52wr-xvv2",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "replaced by dompdf/php-svg-lib"
+    },
+    {
+      "id": "CVE-2026-34084",
+      "severity": "CRITICAL",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.6.0, 3.10.4, 2.4.4, 2.1.15, 1.30.3",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-502",
+        "CWE-918"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-34084",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-45034",
+      "severity": "CRITICAL",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "1.30.5",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-502"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-45034",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-45048",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "1.29.1, 2.2.1, 2.1.1",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-611"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-45048",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-45290",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "2.3.0, 1.29.2, 2.1.1",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-36",
+        "CWE-918"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-45290",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-45293",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "2.3.0, 1.29.1, 2.1.1",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-611"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-45293",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-47873",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "1.29.4, 2.1.3, 2.3.2, 3.4.0",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-611"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-47873",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-48917",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "1.29.4, 2.1.3, 2.3.2, 3.4.0",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-611"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-48917",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-56365",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "3.7.0, 1.29.7, 2.1.6, 2.3.5",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-79"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-56365",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-56366",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "3.7.0, 1.29.7, 2.1.6, 2.3.5",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-79"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-56366",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-56408",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "3.7.0, 1.29.7, 2.1.6, 2.3.5",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-79"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-56408",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-56409",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "3.7.0, 1.29.7, 2.1.6, 2.3.5",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-79"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-56409",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2025-54370",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "3.10.0, 5.0.0, 1.30.0, 2.1.0, 2.1.12, 2.3.0, 2.4.0",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-918"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2025-54370",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-108358",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.10.0, 3.10.8, 2.4.8, 2.1.19, 1.30.7",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-611",
+        "CWE-776"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-108358",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-108359",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.10.0, 3.10.8, 2.4.8, 2.1.19, 1.30.7",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-400",
+        "CWE-789"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-108359",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-40863",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.7.0, 3.10.5, 2.4.5, 2.1.16, 1.30.6",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-770"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-40863",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-40902",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.7.0, 3.10.5, 2.4.5, 2.1.16, 1.30.4",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-770"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-40902",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-59931",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.8.1, 3.10.7, 2.4.7, 2.1.18, 1.30.6",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-918"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-59931",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-59932",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.8.1, 3.10.7, 2.4.7, 2.1.18, 1.30.6",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-400",
+        "CWE-409"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-59932",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2026-59933",
+      "severity": "HIGH",
+      "package": "phpoffice/phpspreadsheet",
+      "installed": "1.29.0",
+      "fixed": "5.8.1, 3.10.7, 2.4.7, 2.1.18, 1.30.6",
+      "file": "composer.lock",
+      "line": 1093,
+      "cwe": [
+        "CWE-400",
+        "CWE-835"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2026-59933",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "1.30.9"
+    },
+    {
+      "id": "CVE-2024-28859",
+      "severity": "CRITICAL",
+      "package": "swiftmailer/swiftmailer",
+      "installed": "v5.4.8",
+      "fixed": "6.0.0, 6.2.5",
+      "file": "composer.lock",
+      "line": 1614,
+      "cwe": [
+        "CWE-502"
+      ],
+      "source": "https://avd.aquasec.com/nvd/cve-2024-28859",
+      "confidence": "installed-version-confirmed; reachability-not-tested",
+      "status": "resolved",
+      "resolvedBy": "replaced by Symfony Mailer and compatibility adapter"
+    }
+  ],
+  "initialSourceFindings": [
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/PlaginsController.php",
+      "line": 479,
+      "endLine": 479,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/PlaginsController.php",
+      "line": 494,
+      "endLine": 494,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/PlaginsController.php",
+      "line": 1099,
+      "endLine": 1099,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/PlaginsController.php",
+      "line": 1111,
+      "endLine": 1111,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/PlaginsController.php",
+      "line": 1404,
+      "endLine": 1404,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89",
+        "CWE-22"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/PlaginsController.php",
+      "line": 1425,
+      "endLine": 1425,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89",
+        "CWE-22"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/controllers/admin/ProductController.php",
+      "line": 347,
+      "endLine": 347,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "false-positive",
+      "confidence": "allowlist-confirmed",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "dismissed-with-evidence",
+      "verification": "constant allowlist and bound parameters"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/views/itscenter/Cron/rss-content.php",
+      "line": 67,
+      "endLine": 67,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/views/itscenter/Cron/rss-content.php",
+      "line": 68,
+      "endLine": 68,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    },
+    {
+      "rule": "outputs.ecommerce-release.php-user-sql",
+      "file": "app/views/itscenter/Cron/rss-content.php",
+      "line": 69,
+      "endLine": 69,
+      "message": "Request data reaches SQL text rather than a bound parameter; inspect data flow.",
+      "severity": "HIGH",
+      "confidence": "unsafe-flow-confirmed; production-exploitability-not-tested",
+      "cwe": [
+        "CWE-89"
+      ],
+      "status": "resolved",
+      "verification": "parameterized SQL, typed inputs, CSRF, safe paths/network and CLI-only boundary; negative fixture tests passed"
+    }
+  ],
+  "residualRisks": [
+    "No production orders/mail/payments/stock tests performed",
+    "Metrika delivery/reports/custom goals and cabinet deduplication not verified",
+    "At-most-once claim can lose an event during an ambiguous delivery failure",
+    "Oversized purchases are rejected whole without truncation; transmission method pending agreement",
+    "Order creation merchandise total excludes delivery not charged by current checkout and subsequent manager changes",
+    "Third-party AST limitations and no full bundled npm transitive SBOM",
+    "Vendor directory rename is not a zero-downtime guarantee"
+  ]
+}

@@ -89,15 +89,16 @@
   }
 
   function loadPdfMake() {
-    if (window.pdfMake && window.pdfMake.vfs) return Promise.resolve();
+    if (window.pdfMake && (window.pdfMake.vfs || window.__itsPdfFontsReady)) return Promise.resolve();
     if (pdfMakePromise) return pdfMakePromise;
 
-    pdfMakePromise = loadScript('/js/pdfmake.js')
-      .then(function () { return loadScript('/js/vfs_fonts.js'); })
+    pdfMakePromise = loadScript('/js/pdfmake.js?v=0.2.23')
+      .then(function () { return loadScript('/js/vfs_fonts.js?v=0.2.23'); })
       .then(function () {
-        if (!window.pdfMake || !window.pdfMake.vfs) {
+        if (!window.pdfMake || (!window.pdfMake.vfs && typeof window.pdfMake.addVirtualFileSystem !== 'function')) {
           throw new Error('pdfMake загрузился без шрифтов');
         }
+        window.__itsPdfFontsReady = true;
       })
       .catch(function (error) {
         pdfMakePromise = null;

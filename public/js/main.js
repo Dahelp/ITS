@@ -850,6 +850,7 @@ document.addEventListener('click', function(e){
     success: function(res){
       var endpointStr=String(endpoint || '');
       var ctx=(data && data.ctx) ? String(data.ctx) : '';
+      if (window.ITSEcommerce) window.ITSEcommerce.operation(res);
       if (isCartTableHtml(res)) {
         if ($('#cartTableWrap').length) $('#cartTableWrap').html(res);
         syncAllFromCartTable();
@@ -1154,6 +1155,10 @@ document.addEventListener('click', function(e){
     $('[data-step]').hide();
     $('[data-step="'+step+'"]').show();
     setBadges(step);
+    if (!checkoutInitializing && qtyNow > 0 && window.ITSEcommerce) {
+      if (step === 2) window.ITSEcommerce.goalOnce('CHECKOUT_START');
+      if (step === 3) window.ITSEcommerce.goalOnce('CHECKOUT_CONTACTS');
+    }
 
     $('[data-step-field]').prop('required', false);
 
@@ -1652,6 +1657,7 @@ $('body').on('click', '.js-compare, .btn-comparison, .btn-comparison2', function
             var nowActive = !isActive;
 
             setCompareButtonState(product_id, nowActive);
+            if (window.ITSEcommerce) window.ITSEcommerce.goal(nowActive ? 'COMPARE_ADD' : 'COMPARE_REMOVE');
             updateComparisonCount(count);
 
             $('#comparison-' + product_id)
@@ -1707,6 +1713,7 @@ $('body').on('click', '.js-wishlist, .btn-wishlist, .btn-wishlist2', function (e
             var added = (res.state === 'added');
 
             setWishlistButtonState(product_id, added);
+            if (window.ITSEcommerce) window.ITSEcommerce.goal(added ? 'WISHLIST_ADD' : 'WISHLIST_REMOVE');
             if (window.GuestFavorites) window.GuestFavorites.refresh();
 
             $('#wishlist-' + product_id)

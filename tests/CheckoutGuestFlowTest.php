@@ -25,6 +25,7 @@ require dirname(__DIR__).'/app/services/CheckoutPayment.php';
 require dirname(__DIR__).'/app/services/CheckoutCompany.php';
 require dirname(__DIR__).'/app/services/CompanyCardData.php';
 require dirname(__DIR__).'/app/services/CheckoutPickup.php';
+require dirname(__DIR__).'/app/services/Ecommerce.php';
 require dirname(__DIR__).'/app/controllers/CartController.php';
 class Redirected extends \Exception {}
 function redirect($url=''){throw new Redirected($url);}

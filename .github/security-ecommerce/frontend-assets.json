@@ -1,0 +1,26 @@
+[
+  {
+    "integrity": "sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==",
+    "sha256": "42c9beb67d11f78edb63796d0d9bfb074d0fc1a20b47ad72fcb7fb0f3dc6a6fe",
+    "source": "https://registry.npmjs.org/jquery/-/jquery-3.8.0.tgz",
+    "name": "jquery",
+    "version": "3.8.0",
+    "path": "public/js/jquery-3.8.0.min.js"
+  },
+  {
+    "integrity": "sha512-A/IksoKb/ikOZH1edSDJ/2zBbqJKDghD4+fXn3rT7quvCJDlsZMs3NmIB3eajLMMFU9Bd3bZPVvlUMXhvFI+bQ==",
+    "sha256": "57a83e4242669e054e10a9bb40eba51c1062c1bf5bb4d7df42f55ea132ddc11d",
+    "source": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.2.23.tgz",
+    "name": "pdfmake",
+    "version": "0.2.23",
+    "path": "public/js/pdfmake.js"
+  },
+  {
+    "integrity": "sha512-A/IksoKb/ikOZH1edSDJ/2zBbqJKDghD4+fXn3rT7quvCJDlsZMs3NmIB3eajLMMFU9Bd3bZPVvlUMXhvFI+bQ==",
+    "sha256": "23e7c970fa9e75d296ea565939502a69ab2184cf40756c7d4670b6dabf470b58",
+    "source": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.2.23.tgz",
+    "name": "pdfmake",
+    "version": "0.2.23",
+    "path": "public/js/vfs_fonts.js"
+  }
+]

@@ -66,6 +66,10 @@ final class LeadForm
     {
         unset($_SESSION['lead_tokens'][$scope]);
         $_SESSION['lead_last_sent'] = time();
+        // Only called after a lead has been persisted; never treat it as a purchase.
+        try {
+            if (in_array($scope, ['callback','oneclick'], true)) $_SESSION['ecommerce_lead_goal'] = ['id'=>bin2hex(random_bytes(16)), 'name'=>$scope === 'oneclick' ? 'LEAD_ONECLICK' : 'LEAD_CALLBACK'];
+        } catch (\Throwable $e) { /* Analytics must not affect lead acceptance. */ }
     }
 
     /** Serialize the duplicate check and save across independent sessions. */

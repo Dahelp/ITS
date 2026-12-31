@@ -8,6 +8,11 @@ use ishop\App;
 use GuzzleHttp\Client;
 
 class CronController extends AppController {
+    public function __construct($route) {
+        // The admin interface and scheduler use run_task_cli.php; legacy HTTP execution is retired.
+        if (PHP_SAPI !== 'cli') throw new \RuntimeException('Задания запускаются через настроенный CLI.',410);
+        parent::__construct($route);
+    }
 
     public function emailsImapAction() { return "Задание выполнено!"; }
     public function refreshTovarsAction() { return "Задание выполнено!"; }

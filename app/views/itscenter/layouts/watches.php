@@ -98,7 +98,7 @@
 	<?php elseif(in_array($controller,['Cross','Technics'],true) && !empty($publicHeroPicture)): ?>
 	<?= \app\services\ProductImagePreload::render($publicHeroPicture) ?>
 	<?php endif; ?>
-	<?php if($usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
+	<?php if($usePublicAssets): ?><script defer src="/js/jquery-3.8.0.min.js"></script><?php endif; ?>
 	<?php if($controller!=='Product'): ?>
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= $catalogFonts || in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-400.woff2' : '/fonts/Roboto/Roboto-Regular.woff2' ?>">
 	<link rel="preload" as="font" type="font/woff2" crossorigin href="<?= $catalogFonts || in_array($controller,['Main','Cross','Technics'],true) ? '/fonts/site/roboto-public-700.woff2' : '/fonts/Roboto/Roboto-Bold.woff2' ?>">
@@ -377,7 +377,7 @@
 <script defer src="/js/lead-forms.js?v=<?= (int)filemtime(WWW . '/js/lead-forms.js') ?>"></script>
 <?php if($controller==='Product'): ?>
 <script type="application/json" id="product-core-assets"><?= json_encode([
-    '/js/jquery-1.11.0.min.js',
+    '/js/jquery-3.8.0.min.js',
     '/js/bootstrap.bundle.min.js',
     '/js/typeahead.bundle.js',
     '/js/guest-favorites.js?v='.(int)filemtime(WWW.'/js/guest-favorites.js'),
@@ -385,14 +385,14 @@
 ], JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP) ?></script>
 <script defer src="/js/product-late-assets.js?v=<?= (int)filemtime(WWW.'/js/product-late-assets.js') ?>"></script>
 <?php elseif($usePublicAssets || in_array($controller,['Category','Catalog'],true)): ?>
-<?php if(!$usePublicAssets): ?><script defer src="/js/jquery-1.11.0.min.js"></script><?php endif; ?>
+<?php if(!$usePublicAssets): ?><script defer src="/js/jquery-3.8.0.min.js"></script><?php endif; ?>
 <script defer src="/js/bootstrap.bundle.min.js"></script>
 <script defer src="/js/typeahead.bundle.js"></script>
 <?php if(in_array($controller,['Cross','Technics'],true)): ?>
 <script defer src="/js/jquery.flexslider.js"></script>
 <?php endif; ?>
 <?php else: ?>
-<script src="/js/jquery-1.11.0.min.js"></script>
+<script src="/js/jquery-3.8.0.min.js"></script>
 <script src="/js/bootstrap.bundle.min.js"></script>
 <script src="/public/adminlte/plugins/select2/js/select2.full.min.js"></script>
 <script src="/js/typeahead.bundle.js"></script>
@@ -415,6 +415,12 @@ window.APP_PATH = window.APP_CONFIG.path;
 <?php require __DIR__ . '/../partials/catalog-menu-shell.php'; ?>
 <?php if($controller!=='Product'): ?>
 <script<?= $usePublicAssets || in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/guest-favorites.js?v=<?= (int) @filemtime(WWW . '/js/guest-favorites.js') ?>"></script>
+<?php endif; ?>
+<?php if (!empty($_SESSION['ecommerce_lead_goal'])): ?>
+<script type="application/json" id="ecommerce-lead-goal"><?= \app\services\Ecommerce::json($_SESSION['ecommerce_lead_goal']) ?></script>
+<?php unset($_SESSION['ecommerce_lead_goal']); endif; ?>
+<script defer src="/js/ecommerce.js?v=<?= (int) @filemtime(WWW . '/js/ecommerce.js') ?>"></script>
+<?php if($controller!=='Product'): ?>
 <script<?= $usePublicAssets || in_array($controller,['Category','Catalog'],true) ? ' defer' : '' ?> src="/js/main.js?v=<?= (int) @filemtime(WWW . '/js/main.js') ?>"></script>
 <?php endif; ?>
 

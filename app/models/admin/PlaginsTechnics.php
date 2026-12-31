@@ -209,27 +209,22 @@ class PlaginsTechnics extends AppModel {
     }
 
 	public function uploadImgXml($img, $name, $wmax, $hmax, $wmaxmini, $hmaxmini){		
-        $exp = explode("/", $img);
-        $file_name = end($exp); //myimage.jpg
-		$ext = substr($file_name, -3);
-        $_FILES['fileprod']['name'] = md5($name).".$ext";
-		
-		$tmpdir = WWW . '/images/technics/tmp/'.$_FILES['fileprod']['name'].'';
-        $basedir = WWW . '/images/technics/baseimg/'.$_FILES['fileprod']['name'].'';
-		$minidir = WWW . '/images/technics/mini/'.$_FILES['fileprod']['name'].'';		
-
-        if (@copy($img, $tmpdir)) {		
-            
-            $_SESSION['single'] = $_FILES['fileprod']['name'];
-            
-				self::resize($tmpdir, $basedir, $wmax, $hmax, $ext);
-				self::resize($tmpdir, $minidir, $wmaxmini, $hmaxmini, $ext);				
-				@unlink($tmpdir);
-
-		}else{
-			$_SESSION['error'] = "не удалось скопировать $file_name...\n";
-		}
-		
+        if ((string)$img==='') return;
+        $tmp=null;
+        try {
+            $body=\app\services\SafeRemoteFile::fetch((string)$img,10485760);
+            $info=@getimagesizefromstring($body);
+            $types=[IMAGETYPE_JPEG=>'jpg',IMAGETYPE_PNG=>'png',IMAGETYPE_GIF=>'gif',IMAGETYPE_WEBP=>'webp'];
+            if (!$info || !isset($types[$info[2]]) || $info[0]<1 || $info[1]<1 || $info[0]*$info[1]>20000000) throw new \DomainException('Недопустимое изображение импорта.');
+            $ext=$types[$info[2]];$file=md5((string)$name).'.'.$ext;
+            $basedir=\app\services\AdminActionSecurity::imagePath(WWW,'technics','baseimg',$file);
+            $minidir=\app\services\AdminActionSecurity::imagePath(WWW,'technics','mini',$file);
+            $tmp=tempnam(sys_get_temp_dir(),'its-technics-');
+            if (!$tmp || file_put_contents($tmp,$body)!==strlen($body)) throw new \RuntimeException('Temporary image unavailable');
+            if (!self::resize($tmp,$basedir,(int)$wmax,(int)$hmax,$ext) || !self::resize($tmp,$minidir,(int)$wmaxmini,(int)$hmaxmini,$ext)) throw new \DomainException('Не удалось обработать изображение.');
+            $_SESSION['single']=$file;
+        } catch (\DomainException $e) {$_SESSION['error']=$e->getMessage();}
+        finally {if($tmp && is_file($tmp)) unlink($tmp);}
     }
 	
 	public function checkUnique(){

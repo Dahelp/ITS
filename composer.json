@@ -1,20 +1,23 @@
 {
   "autoload": {
+    "files": ["app/services/mail/SwiftCompatibility.php"],
     "psr-4": {
       "ishop\\": "vendor/ishop/core",
       "app\\": "app"
     }
   },
   "require": {
+    "php": "^8.2",
     "gabordemooij/redbean": "5.7.5",
     "vlucas/valitron": "^1.4",
-    "swiftmailer/swiftmailer": "^5.4",
+    "symfony/mailer": "^7.4",
+    "egulias/email-validator": "^4.0.6",
     "phpoffice/phpword": "1.4",
     "datatables/datatables": "^1.10",
     "datatables.net/editor-php": "^2.0",
-    "phpoffice/phpspreadsheet": "1.29",
-    "dompdf/dompdf": "^2.0",
+    "phpoffice/phpspreadsheet": "~1.30.7",
+    "dompdf/dompdf": "^3.1.6",
     "php-imap/php-imap": "^2.0",
-    "guzzlehttp/guzzle": "*"
+    "guzzlehttp/guzzle": "^7.15.2"
   }
 }

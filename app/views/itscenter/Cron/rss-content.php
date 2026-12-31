@@ -1,12 +1,19 @@
 <?php 
 
 use ishop\App;
+if (PHP_SAPI !== 'cli') throw new \RuntimeException('CLI only',410);
+$cronId=filter_var($_GET['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+if (!$cronId) throw new \InvalidArgumentException('Invalid cron identifier');
 $shop_name = \ishop\App::$app->getProperty('shop_name');
 $shop_description = \ishop\App::$app->getProperty('shop_description');
 $date = date("Y-m-d H:m");
 $date_update = date("Y-m-d H:i");
-$viewcrons = \R::findOne('cron', 'id = ?', [$_GET["id"]]);
-$fd = fopen("cron/".$viewcrons["url_download"]."", 'w+') or die("не удалось создать файл");
+$viewcrons = \R::findOne('cron', 'id = ?', [$cronId]);
+$feedName=(string)($viewcrons['url_download']??'');
+if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]*\.xml$/D',$feedName)) throw new \InvalidArgumentException('Invalid cron output filename');
+$feedDir=realpath('cron');
+if (!$feedDir || is_link($feedDir.DIRECTORY_SEPARATOR.$feedName)) throw new \RuntimeException('Cron output unavailable');
+$feedPath=$feedDir.DIRECTORY_SEPARATOR.$feedName;
     $text = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
         <rss xmlns:yandex=\"http://news.yandex.ru\"
         xmlns:media=\"http://search.yahoo.com/mrss/\"
@@ -59,16 +66,13 @@ $fd = fopen("cron/".$viewcrons["url_download"]."", 'w+') or die("не удало
 		}
 		$text.= "</channel>
 </rss>";
-fwrite($fd, $text);
-fclose($fd);
-
-$xcol = array_key_last($updt);
-if($xcol <= $cnt ){ 
-	\R::exec("UPDATE cron SET date_update = '".$date_update."' WHERE id = '".$_GET["id"]."'");
-	if($_SESSION['user']['id']) { \R::exec("INSERT INTO `admin_last_history`(`gh_id`, `ah_id`, `name_tbl`, `id_tbl`, `date_modified`, `customer_id`) VALUES ('2','49','cron','".$_GET["id"]."','".date('Y-m-d H:i:s')."','".$_SESSION['user']['id']."')"); }
-	else { \R::exec("INSERT INTO `admin_last_history`(`gh_id`, `ah_id`, `name_tbl`, `id_tbl`, `date_modified`, `customer_id`) VALUES ('2','51','cron','".$_GET["id"]."','".date('Y-m-d H:i:s')."','NULL')");  }
-}
+$feedTmp=tempnam($feedDir,'.rss-');
+try {if(!$feedTmp || file_put_contents($feedTmp,$text,LOCK_EX)!==strlen($text) || !chmod($feedTmp,is_file($feedPath)?fileperms($feedPath)&0777:0644) || !rename($feedTmp,$feedPath)) throw new \RuntimeException('Cron feed write failed');}
+finally {if($feedTmp && is_file($feedTmp)) unlink($feedTmp);}
+\R::exec('UPDATE cron SET date_update = ? WHERE id = ?',[$date_update,$cronId]);
+$actor=(int)($_SESSION['user']['id']??0);
+\R::exec('INSERT INTO admin_last_history (gh_id,ah_id,name_tbl,id_tbl,date_modified,customer_id) VALUES (?,?,?,?,?,?)',[2,$actor>0?49:51,'cron',$cronId,date('Y-m-d H:i:s'),$actor>0?$actor:null]);
 $_SESSION['success'] = 'Задание "'.$viewcrons["name"].'" выполнено!';
-redirect("".PATH."/admin/cron");
+// CLI runner owns its output; never emit an HTTP redirect from the scheduler.
 
 ?>

@@ -1,4 +1,5 @@
 <?php
+\app\services\Ecommerce::fragment();
 // AJAX state fragment; it is parsed by cart JS and is never opened as a dialog.
 $e=static fn($value)=>htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8');
 ?>

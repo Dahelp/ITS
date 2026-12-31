@@ -26,6 +26,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="admin-action-csrf" content="<?=htmlspecialchars(\app\services\AdminActionSecurity::token(),ENT_QUOTES,'UTF-8')?>">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?=$this->getMeta();?>  

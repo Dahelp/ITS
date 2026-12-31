@@ -19,6 +19,7 @@ class MediaController extends AppController
     /** Карта путей для секций */
     private function paths(string $section) : array
     {
+        \app\services\AdminActionSecurity::mediaSection($section);
         $w = rtrim(WWW, '/');
         switch ($section) {
             case 'product':
@@ -109,11 +110,13 @@ class MediaController extends AppController
     /** Безопасное удаление файла */
     private function rm(string $path) : void
     {
-        if ($path && is_file($path)) { @unlink($path); }
+        $base=realpath(WWW.'/images');$real=realpath($path);
+        if ($base && $real && !is_link($path) && str_starts_with(str_replace('\\','/',$real),rtrim(str_replace('\\','/',$base),'/').'/') && is_file($real)) unlink($real);
     }
 
     public function uploadAction()
 {
+    \app\services\AdminActionSecurity::check($_SERVER,$_SESSION,$_POST['_csrf']??null);
     // только JSON, без шаблонов
     $this->layout = false;
     if (property_exists($this, 'view')) { $this->view = false; }
@@ -124,6 +127,7 @@ class MediaController extends AppController
         }
 
         $section = (string)($_POST['section'] ?? $_GET['section'] ?? 'product');
+        \app\services\AdminActionSecurity::mediaSection($section);
         $mode    = (string)($_POST['mode']    ?? $_GET['mode']    ?? 'single');
 
         if (empty($_FILES['file'])) {
@@ -175,6 +179,7 @@ class MediaController extends AppController
 
     public function deleteAction()
 {
+    \app\services\AdminActionSecurity::check($_SERVER,$_SESSION,$_POST['_csrf']??null);
     // Только админ
     if (empty($_SESSION['user']['id']) || ($_SESSION['user']['groups'] ?? '') !== '1') {
         header('Content-Type: application/json; charset=UTF-8');
@@ -198,7 +203,7 @@ class MediaController extends AppController
         echo json_encode(['ok' => false, 'error' => 'no src']);
         exit;
     }
-    $src = basename($src);
+    if ($src !== basename($src) || preg_match('~[\\\\/:*?"<>|\x00-\x1f]~',$src) || !preg_match('/\.(?:jpe?g|png|gif|webp|avif|bmp)$/iD',$src)) throw new \InvalidArgumentException('Недопустимый путь изображения');
 
     $p    = $this->paths($section);
     $mode = $this->normalizeMode($modeIn);
@@ -287,7 +292,7 @@ class MediaController extends AppController
 
     } catch (\Throwable $e) {
         http_response_code(500);
-        echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
+        echo json_encode(['ok' => false, 'error' => 'Не удалось удалить изображение.']);
         exit;
     }
 }

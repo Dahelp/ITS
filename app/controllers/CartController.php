@@ -16,6 +16,7 @@ class CartController extends AppController {
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
         }
+        \app\services\Ecommerce::begin();
     }
 
     private function sessOpenRO()
@@ -731,6 +732,27 @@ class CartController extends AppController {
         $this->redirectCartView(303);
     }
 
+    public function ecommerceClaimAction(): void
+    {
+        $this->sessOpenRW();
+        header('Cache-Control: no-store');
+        header('Content-Type: application/json; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
+        $token = (string)($_SERVER['HTTP_X_ECOMMERCE_CLAIM'] ?? '');
+        $expected = (string)($_SESSION['checkout_result']['ecommerce_claim'] ?? '');
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || $expected === '' || !hash_equals($expected, $token)
+            || ($_COOKIE['cookie_accepted'] ?? '') !== 'true' || in_array($_COOKIE['analytics_consent'] ?? '', ['false','denied','0'], true)) {
+            http_response_code(403);
+            $this->sessClose();
+            exit;
+        }
+        $event = \app\services\Ecommerce::claimPurchase($token);
+        $this->sessClose();
+        if ($event) echo \app\services\Ecommerce::json($event);
+        else http_response_code(204);
+        exit;
+    }
+
     public function completeAction(): void
     {
         $this->sessOpenRW();
@@ -1071,6 +1093,7 @@ class CartController extends AppController {
         catch (\Throwable $e) { error_log('CR10: cannot issue setup link for order '.(int)$order_id); }
     }
     $_SESSION['checkout_result'] = ['order_id'=>(int)$order_id,'email'=>$user_email,'guest'=>!$isAuth,'new'=>$setupPending,'user_id'=>$setupPending?(int)$user_id:0,'checkout_mode'=>$checkoutMode,'sent'=>false,'time'=>time()];
+    $_SESSION['checkout_result']['ecommerce_claim'] = \app\services\Ecommerce::capturePurchase();
 
     // ========= Формирование данных для письма =========
     $ord   = \R::findOne('order', 'id = ?', [$order_id]);

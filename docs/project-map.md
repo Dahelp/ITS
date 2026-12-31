@@ -1,0 +1,26 @@
+# Карта проекта: проверенный участок аналитики
+
+Проверено 31.12.2026. Локальный HEAD: `54fad5308c699b448e8b3214bee4534f534f8a15`.
+Актуальный полученный master: `1edeaaba2dd2e981d6093742df0611fb06a740ad`.
+Это частичная карта по исходникам, семантический индекс не создавался. В рабочем дереве есть многочисленные посторонние изменения; они не входят в задачу.
+
+- PHP MVC: `app/controllers`, `app/models`, шаблоны `app/views/itscenter`; автозагрузка PSR-4 в `composer.json`, ядро `vendor/ishop/core`.
+- [Корзина и оформление](../app/controllers/CartController.php): серверная сессия, AJAX HTML-фрагменты, транзакция создания заказа, `/cart/complete`, POST `/cart/ecommerce-claim`.
+- [Модель корзины](../app/models/Cart.php): SKU/модификации, строки комплектов, промо, пересчёт количества и цен. [Order](../app/models/Order.php) сохраняет состав из серверной корзины.
+- [Серверная аналитика](../app/services/Ecommerce.php): разрешённые поля, разницы подтверждённых состояний, неизменяемый снимок покупки, одноразовая выдача под блокировкой сессии.
+- [Клиентская аналитика](../public/js/ecommerce.js): согласие, `dataLayer`, размеры пакетов, IntersectionObserver, контекст перехода, цели, получение покупки. [main.js](../public/js/main.js) подключает подтверждения AJAX и этапы оформления.
+- Общая карточка товара: [card.php](../app/widgets/product/card.php); адаптер комплекта: [Complete.php](../app/widgets/complete/Complete.php). Карточки товара и комплекта имеют отдельные данные `detail` в соответствующих `view.php`.
+- [LeadForm](../app/services/LeadForm.php): подтверждение сохранённой заявки; быстрый заказ является заявкой, а не покупкой. Содержимое форм в аналитику не передаётся.
+- Границы: [SessionPolicy](../app/services/SessionPolicy.php), [HtmlPageCache](../app/services/HtmlPageCache.php), [CheckoutPayment](../app/services/CheckoutPayment.php), [CheckoutAccount](../app/services/CheckoutAccount.php). `/cart/*` требует сессию; покупка выдаётся только в исходной сессии по непубличному проверяемому значению.
+- Проверки: `tests/EcommerceTest.php`, `tests/EcommerceTest.cjs`, `tests/EcommerceClaimTest.php`, `tests/EcommerceClaimTest.cjs`, существующие тесты корзины/оформления/заявок/избранного.
+- [Карта событий и ограничения](metrika-ecommerce.md), [отчёт безопасности](ecommerce-security-report.md), [правила публикации](deployment-protection.md).
+
+При следующем update сверять HEAD/master, diff и перечисленные исходники; эта карта не описывает остальные административные и интеграционные модули.
+
+## Согласованное исправление безопасности
+
+Кандидат в отдельном worktree на master 1edeaaba2: AdminActionSecurity (CSRF/пути), AdminCrossImport (параметры/транзакция), SafeRemoteFile (DNS/IP/TLS/XML), mail/SwiftCompatibility (Symfony Mailer), CronController и Cron/rss-content (CLI-only). PHP-зависимости требуют PHP 8.2.
+
+Публичный layout использует jQuery 3.8.0; PDFMake/шрифты 0.2.23 закреплены в .github/security-ecommerce/frontend-assets.json. Нативный ecommerce.js подключён и при отложенной загрузке Product.
+
+Ограниченный пакет, preflight, backup/rollback: .github/security-ecommerce. Режим audit|publish изолирован в существующем защищённом deploy-beget.yml. Основное дерево с пользовательскими изменениями не заменялось.

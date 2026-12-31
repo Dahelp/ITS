@@ -29,6 +29,7 @@
 				<a href="<?=ADMIN;?>/plagins/cross-export" class="btn btn-primary"><i class="fad fa-fw fa-file-csv"></i> Экспорт</a>
             </div>
 			<form method="post" action="<?=ADMIN;?>/plagins/cross-import-confirmation" role="form" data-toggle="validator">
+            <input type="hidden" name="_csrf" value="<?=htmlspecialchars(\app\services\AdminActionSecurity::token(),ENT_QUOTES,'UTF-8')?>">
             <div class="card">
 				<div class="card-header">
                     <h3 class="card-title">Подтвердить импорт</h3>

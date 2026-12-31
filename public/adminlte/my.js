@@ -390,6 +390,7 @@ $('#typeahead').closest('form').on('submit', function() {
         name: 'file', // поле файла
         data: {
           section: section,
+          _csrf: (document.querySelector('meta[name="admin-action-csrf"]') || {}).content || '',
           mode: mode,
           w: w, h: h, wmini: wmini, hmini: hmini
         },
@@ -456,6 +457,7 @@ $('#typeahead').closest('form').on('submit', function() {
 
     // отправка x-www-form-urlencoded
     function postForm(url, dataObj) {
+        dataObj._csrf = (document.querySelector('meta[name="admin-action-csrf"]') || {}).content || '';
         return fetch(url, {
         method: 'POST',
         credentials: 'same-origin',
@@ -508,7 +510,7 @@ $('#typeahead').closest('form').on('submit', function() {
         if (!confirm('Подтвердите удаление')) return;
 
         // собираем данные
-        var section = img.dataset.razdel || img.dataset.section || 'product';  // product|complete|review|...
+        var section = img.dataset.plagins || img.dataset.section || img.dataset.razdel || 'product';
         var id      = img.dataset.id ? parseInt(img.dataset.id, 10) : 0;
         var src     = img.dataset.src || img.getAttribute('data-src') || '';
         var mode    = img.dataset.mode || resolveModeByClass(img);
