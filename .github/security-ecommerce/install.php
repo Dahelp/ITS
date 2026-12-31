@@ -27,6 +27,12 @@ function releaseRemove(string $target,string $root):void{
  if(!$real||!$base||!str_starts_with(str_replace('\\','/',$real),rtrim(str_replace('\\','/',$base),'/').'/')||is_link($target))throw new RuntimeException('Unsafe staged removal');
  if(is_dir($target)){foreach(new FilesystemIterator($target,FilesystemIterator::SKIP_DOTS)as$item)releaseRemove($item->getPathname(),$root);rmdir($target);}else unlink($target);
 }
+function releaseRuntimeModes(string $target,string $live,int $fileMode,int $dirMode):void{
+ if(is_link($target)||is_link($live))throw new RuntimeException('Runtime symlink refused');
+ if(file_exists($live)&&fileowner($target)!==fileowner($live))throw new RuntimeException('Runtime owner differs; explicit hosting review required');
+ if(!chmod($target,file_exists($live)?fileperms($live)&0777:(is_dir($target)?$dirMode:$fileMode)))throw new RuntimeException('Runtime permissions failed');
+ if(is_dir($target))foreach(new FilesystemIterator($target,FilesystemIterator::SKIP_DOTS)as$item)releaseRuntimeModes($item->getPathname(),$live.'/'.$item->getFilename(),$fileMode,$dirMode);
+}
 function releaseRun(string $file):void{passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg($file),$code);if($code)throw new RuntimeException('Release test failed: '.basename($file));}
 function releaseLint(string $file):void{exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg($file).' 2>&1',$output,$code);if($code)throw new RuntimeException('Release PHP syntax check failed');}
 $before=[];$installed=[];$vendorMoved=false;$vendorInstalled=false;$stage=$package.'/stage-'.bin2hex(random_bytes(6));$backup=$package.'/backup';
@@ -49,12 +55,23 @@ try{
  foreach($expected as$name=>$version)if(!isset($versions[$name])||ltrim($versions[$name],'v')!==ltrim($version,'v'))throw new RuntimeException('Installed dependency drift: '.$name);
  foreach($versions as$name=>$version)if(!isset($expected[$name]))throw new RuntimeException('Unmanaged Composer package requires review: '.$name);
  mkdir($stage,0700,true);releaseCopy($site.'/vendor',$stage.'/vendor');
- $owned=[];foreach(array_merge($oldLock['packages'],$newLock['packages'])as$p){if(!preg_match('~^[a-z0-9_.-]+/[a-z0-9_.-]+$~D',$p['name']))throw new RuntimeException('Invalid package name');$owned[$p['name']]=true;}
- foreach(array_keys($owned)as$name)releaseRemove($stage.'/vendor/'.$name,$stage);
- releaseRemove($stage.'/vendor/composer',$stage);releaseCopy($package.'/dependencies/vendor',$stage.'/vendor');
+ $oldPackages=[];$newPackages=[];
+ foreach($oldLock['packages']as$p)$oldPackages[$p['name']]=$p;
+ foreach($newLock['packages']as$p)$newPackages[$p['name']]=$p;
+ $identity=static fn($p)=>[$p['version'],$p['source']['reference']??null,$p['dist']['reference']??null];
+ $changed=[];$preserved=[];
+ foreach(array_unique(array_merge(array_keys($oldPackages),array_keys($newPackages)))as$name){
+  if(!preg_match('~^[a-z0-9_.-]+/[a-z0-9_.-]+$~D',$name))throw new RuntimeException('Invalid package name');
+  if(isset($oldPackages[$name],$newPackages[$name])&&$identity($oldPackages[$name])===$identity($newPackages[$name])){$preserved[]=$name;continue;}
+  $changed[]=$name;releaseRemove($stage.'/vendor/'.$name,$stage);
+  if(isset($newPackages[$name]))releaseCopy($package.'/dependencies/vendor/'.$name,$stage.'/vendor/'.$name);
+ }
+ // Keep exact live bytes/configuration of unchanged packages, including existing compatibility patches.
+ foreach(['composer','bin','autoload.php']as$name){releaseRemove($stage.'/vendor/'.$name,$stage);if(file_exists($package.'/dependencies/vendor/'.$name))releaseCopy($package.'/dependencies/vendor/'.$name,$stage.'/vendor/'.$name);}
+ releaseRuntimeModes($stage.'/vendor',$site.'/vendor',fileperms($site.'/vendor/autoload.php')&0777,fileperms($site.'/vendor')&0777);
  releaseCopy($package.'/files/app',$stage.'/app');releaseCopy($package.'/tests',$stage.'/tests');
  releaseRun($stage.'/tests/DependencyCompatibilityTest.php');releaseRun($stage.'/tests/EcommerceTest.php');
- $report=['mode'=>$mode,'revision'=>$manifest['revision'],'checked_at'=>date(DATE_ATOM),'application_files'=>count($before),'dependency_files'=>count($hashes),'php'=>PHP_VERSION,'composer_php82'=>is_executable('/usr/local/bin/composer-php8.2')||is_executable('/usr/bin/composer-php8.2'),'writes'=>0,'tests'=>'passed'];
+ $report=['mode'=>$mode,'revision'=>$manifest['revision'],'checked_at'=>date(DATE_ATOM),'application_files'=>count($before),'dependency_files'=>count($hashes),'changed_packages'=>$changed,'preserved_packages'=>$preserved,'php'=>PHP_VERSION,'composer_php82'=>is_executable('/usr/local/bin/composer-php8.2')||is_executable('/usr/bin/composer-php8.2'),'writes'=>0,'tests'=>'passed'];
  if($mode==='audit'){file_put_contents($package.'/report.json',json_encode($report,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));echo json_encode($report).PHP_EOL;exit;}
  if(!is_dir($backup))mkdir($backup,0700,true);
  foreach($before as$path=>$v)if($v['hash']!==null)releaseCopy($site.'/'.$path,$backup.'/files/'.$path);

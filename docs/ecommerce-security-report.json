@@ -4,7 +4,7 @@
   "localOriginalHead": "54fad5308c699b448e8b3214bee4534f534f8a15",
   "releaseGate": "PASS_FOR_AUTHORIZED_SCOPE",
   "published": false,
-  "deploymentEvidence": "pending protected workflow audit and publish receipt",
+  "deploymentEvidence": "First release rolled back after HTTP 500; corrected installer awaits protected audit and HTTP-verified publish",
   "openHighCriticalWithinReviewedScope": 0,
   "authorization": "User explicitly approved dependency/admin/cron remediation, checks and publication",
   "tools": {
@@ -867,5 +867,134 @@
     "Order creation merchandise total excludes delivery not charged by current checkout and subsequent manager changes",
     "Third-party AST limitations and no full bundled npm transitive SBOM",
     "Vendor directory rename is not a zero-downtime guarantee"
+  ],
+  "releaseRecovery": {
+    "firstPublishRun": 53017248930,
+    "rollbackRun": 53018111799,
+    "siteRestored": true,
+    "sanitizedDiagnosis": "config/init.php:37 could not require vendor/autoload.php; failed file mode 0600 versus live 0700",
+    "fixes": [
+      "preserve runtime permissions and verify owner",
+      "preserve unchanged package patches/configuration",
+      "public HEAD health and automatic bounded rollback"
+    ]
+  },
+  "localRegressionCommands": [
+    {
+      "command": "node tests/SecurityHealthTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node tests/SecurityManifestTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "php tests/SecurityRemediationTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/DependencyCompatibilityTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CronFeedSecurityTest.php",
+      "exit": 0
+    },
+    {
+      "command": "node tests/EcommerceTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "php tests/EcommerceTest.php",
+      "exit": 0
+    },
+    {
+      "command": "node tests/EcommerceClaimTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node tests/CartResponseTest.js",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CartStateTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CartQuantityTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CartPromoTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CartClearTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CartRepeatTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/GuestCartReadTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CheckoutGuestFlowTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CheckoutPaymentTest.php",
+      "exit": 0
+    },
+    {
+      "command": "node tests/CheckoutProgressTest.js",
+      "exit": 0
+    },
+    {
+      "command": "node tests/CheckoutModeTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CheckoutAccountMailTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/OrderPaymentMailTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CheckoutCompanyTest.php",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CompanyCardDownloadTest.php",
+      "exit": 0
+    },
+    {
+      "command": "node tests/GuestFavoritesTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "php tests/LeadFormTest.php",
+      "exit": 0
+    },
+    {
+      "command": "node tests/LeadFormsClientTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "php tests/CompleteInventoryTest.php",
+      "exit": 0
+    },
+    {
+      "command": "node tests/PdfLazyAssetsTest.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node tests/DeploymentGuardTest.cjs",
+      "exit": 0
+    }
   ]
 }

@@ -690,6 +690,14 @@ jobs:
           node .github/scripts/require-current-master.cjs
           status=0
           ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "cd \"\$HOME/$release\" && tar -xzf package.tar.gz && php8.2 -d display_errors=stderr -d log_errors=0 install.php '${{ secrets.BEGET_PATH }}' '$SECURITY_ECOMMERCE_MODE'" || status=$?
+          if [ "$status" = 0 ] && [ "$SECURITY_ECOMMERCE_MODE" = publish ]; then
+            if ! node .github/security-ecommerce/health-check.cjs; then
+              node .github/scripts/require-current-master.cjs
+              ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "php8.2 -d display_errors=stderr -d log_errors=0 \"\$HOME/$release/rollback.php\" '${{ secrets.BEGET_PATH }}' '$release'"
+              node .github/security-ecommerce/health-check.cjs
+              status=1
+            fi
+          fi
           node .github/scripts/require-current-master.cjs
           mkdir -p /tmp/security-ecommerce-reports
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/report.json" /tmp/security-ecommerce-reports/report.json

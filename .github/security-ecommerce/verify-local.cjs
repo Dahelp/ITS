@@ -1,6 +1,7 @@
 const cp=require('node:child_process'),fs=require('node:fs');
 fs.mkdirSync('tmp',{recursive:true});
 const commands=[
+ ['node','tests/SecurityHealthTest.cjs'],
  ['node','tests/SecurityManifestTest.cjs'],
  ['php','tests/SecurityRemediationTest.php'],['php','tests/DependencyCompatibilityTest.php'],['php','tests/CronFeedSecurityTest.php'],
  ['node','tests/EcommerceTest.cjs'],['php','tests/EcommerceTest.php'],['node','tests/EcommerceClaimTest.cjs'],

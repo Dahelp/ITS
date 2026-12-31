@@ -24,3 +24,5 @@
 Публичный layout использует jQuery 3.8.0; PDFMake/шрифты 0.2.23 закреплены в .github/security-ecommerce/frontend-assets.json. Нативный ecommerce.js подключён и при отложенной загрузке Product.
 
 Ограниченный пакет, preflight, backup/rollback: .github/security-ecommerce. Режим audit|publish изолирован в существующем защищённом deploy-beget.yml. Основное дерево с пользовательскими изменениями не заменялось.
+
+Update выпуска: установщик сравнивает версии/source/dist refs и сохраняет неизменённые пакеты вместе с локальными patch/config; переносит live-права, проверяет владельца. health-check.cjs проверяет HEAD трёх фиксированных страниц; workflow вызывает приватный rollback.php при неуспехе. SecurityReleaseTest/HealthTest покрывают эти границы. Первый неуспешный HTTP-выпуск откачен; до повторной приёмки опубликована прежняя версия.
