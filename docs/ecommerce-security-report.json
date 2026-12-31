@@ -4,7 +4,7 @@
   "localOriginalHead": "54fad5308c699b448e8b3214bee4534f534f8a15",
   "releaseGate": "PASS_FOR_AUTHORIZED_SCOPE",
   "published": false,
-  "deploymentEvidence": "First release rolled back after HTTP 500; corrected installer awaits protected audit and HTTP-verified publish",
+  "deploymentEvidence": "Second release automatically rolled back after HTTP failure; three public pages restored to 200",
   "openHighCriticalWithinReviewedScope": 0,
   "authorization": "User explicitly approved dependency/admin/cron remediation, checks and publication",
   "tools": {
@@ -872,14 +872,22 @@
     "firstPublishRun": 53017248930,
     "rollbackRun": 53018111799,
     "siteRestored": true,
-    "sanitizedDiagnosis": "config/init.php:37 could not require vendor/autoload.php; failed file mode 0600 versus live 0700",
+    "sanitizedDiagnosis": "PHP could not require vendor/autoload.php from config/init.php:37 even after file mode/owner preservation; hosting filesystem boundary under investigation",
     "fixes": [
       "preserve runtime permissions and verify owner",
       "preserve unchanged package patches/configuration",
-      "public HEAD health and automatic bounded rollback"
-    ]
+      "public HEAD health and automatic bounded rollback",
+      "private staging within site filesystem",
+      "security context comparison when available",
+      "authenticated expiring web loader preflight before application writes"
+    ],
+    "secondPublishAndAutomaticRollbackRun": 53023398531
   },
   "localRegressionCommands": [
+    {
+      "command": "node tests/SecurityWebPreflightTest.cjs",
+      "exit": 0
+    },
     {
       "command": "node tests/SecurityHealthTest.cjs",
       "exit": 0
@@ -996,5 +1004,6 @@
       "command": "node tests/DeploymentGuardTest.cjs",
       "exit": 0
     }
-  ]
+  ],
+  "deploymentGate": "BLOCKED_PENDING_WEB_PREFLIGHT"
 }

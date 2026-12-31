@@ -17,4 +17,5 @@ file_put_contents($dest.'/dependency-hashes.json',json_encode($hashes,JSON_PRETT
 $manifest['revision']=getenv('GITHUB_SHA')?:$manifest['revision'];file_put_contents($dest.'/manifest.json',json_encode($manifest,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));copy(__DIR__.'/install.php',$dest.'/install.php');
 foreach(['DependencyCompatibilityTest.php','EcommerceTest.php']as$test)packageCopy($root.'/tests/'.$test,$dest.'/tests/'.$test);
 packageCopy(__DIR__.'/rollback.php',$dest.'/rollback.php');
+foreach(['web-preflight.php','web-preflight-template.php']as$file)packageCopy(__DIR__.'/'.$file,$dest.'/'.$file);
 echo 'Bounded package: '.count($manifest['files']).' application files; '.count($hashes)." dependency files\n";
