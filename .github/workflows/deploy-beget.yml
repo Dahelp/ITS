@@ -13,7 +13,7 @@ on:
         description: Audit or publish the bounded security and ecommerce release
         type: choice
         default: none
-        options: [none, audit, publish]
+        options: [none, audit, publish, rollback]
 
       heading_hierarchy_mode:
         description: Audit or publish only category and complete heading hierarchy
@@ -106,6 +106,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: inputs.security_ecommerce_mode != 'rollback'
     runs-on: ubuntu-latest
     environment: production
     env:
@@ -700,4 +701,50 @@ jobs:
         with:
           name: security-ecommerce-release-report
           path: /tmp/security-ecommerce-reports/report.json
+          retention-days: 30
+
+  rollback_security_ecommerce:
+    if: github.event_name == 'workflow_dispatch' && inputs.security_ecommerce_mode == 'rollback'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout rollback helper
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify current master for rollback
+        run: node .github/scripts/require-current-master.cjs
+      - name: Configure rollback SSH
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.PRODUCTION_SSH_KEY }}" > ~/.ssh/beget_deploy_key
+          chmod 600 ~/.ssh/beget_deploy_key
+          cp .github/production-known-hosts ~/.ssh/known_hosts
+          printf 'Host *\n  BatchMode yes\n  ConnectTimeout 25\n  StrictHostKeyChecking yes\n' > ~/.ssh/config
+      - name: Restore previous bounded security and ecommerce release
+        if: inputs.verify_only != true
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .github/scripts/require-current-master.cjs
+          release="security-ecommerce-recovery-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "umask 077; mkdir \"\$HOME/$release\""
+          node .github/scripts/require-current-master.cjs
+          scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/security-ecommerce/rollback.php "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/rollback.php"
+          node .github/scripts/require-current-master.cjs
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "php8.2 -d display_errors=stderr -d log_errors=0 \"\$HOME/$release/rollback.php\" '${{ secrets.BEGET_PATH }}' security-ecommerce-53017248930-1"
+          mkdir -p /tmp/security-rollback-report
+          scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/rollback-report.json" /tmp/security-rollback-report/report.json
+      - name: Save security rollback report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-ecommerce-rollback-report
+          path: /tmp/security-rollback-report/report.json
           retention-days: 30
