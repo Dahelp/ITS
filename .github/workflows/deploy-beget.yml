@@ -133,6 +133,15 @@ jobs:
           SECURITY_ECOMMERCE_INPUTS: ${{ toJSON(inputs) }}
         run: node .github/security-ecommerce/validate-mode.cjs
 
+      - name: Set PHP 8.2 for bounded security and ecommerce release
+        if: inputs.security_ecommerce_mode == 'audit' || inputs.security_ecommerce_mode == 'publish'
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2, pinned official commit
+        with:
+          php-version: '8.2'
+          extensions: curl, dom, fileinfo, gd, iconv, mbstring, simplexml, xml, xmlreader, xmlwriter, zip
+          coverage: none
+          tools: composer:2
+
       - name: Configure SSH
         shell: bash
         run: |
