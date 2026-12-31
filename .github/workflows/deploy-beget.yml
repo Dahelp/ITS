@@ -748,7 +748,7 @@ jobs:
           node .github/scripts/require-current-master.cjs
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" .github/security-ecommerce/rollback.php "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/rollback.php"
           node .github/scripts/require-current-master.cjs
-          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "php8.2 -d display_errors=stderr -d log_errors=0 \"\$HOME/$release/rollback.php\" '${{ secrets.BEGET_PATH }}' security-ecommerce-53023398531-1 '$SECURITY_RECOVERY_MODE'"
+          ssh -i ~/.ssh/beget_deploy_key -p "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}" "php8.2 -d display_errors=stderr -d log_errors=0 \"\$HOME/$release/rollback.php\" '${{ secrets.BEGET_PATH }}' security-ecommerce-53024741012-1 '$SECURITY_RECOVERY_MODE'"
           mkdir -p /tmp/security-rollback-report
           scp -i ~/.ssh/beget_deploy_key -P "${{ secrets.BEGET_PORT }}" "${{ secrets.BEGET_USER }}@${{ secrets.BEGET_HOST }}:$release/rollback-report.json" /tmp/security-rollback-report/report.json
       - name: Save security rollback report

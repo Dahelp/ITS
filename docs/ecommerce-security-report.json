@@ -1,10 +1,112 @@
 {
-  "generatedAt": "2026-12-31T18:16:53.326Z",
+  "generatedAt": "2026-12-31T19:26:01.536945+00:00",
   "baseRevision": "1edeaaba2dd2e981d6093742df0611fb06a740ad",
   "localOriginalHead": "54fad5308c699b448e8b3214bee4534f534f8a15",
   "releaseGate": "PASS_FOR_AUTHORIZED_SCOPE",
-  "published": false,
-  "deploymentEvidence": "Second release automatically rolled back after HTTP failure; three public pages restored to 200",
+  "published": true,
+  "deploymentEvidence": {
+    "auditRun": 53024499771,
+    "publishRun": 53024741012,
+    "url": "https://github.com/Dahelp/ITS/actions/runs/53024741012",
+    "receipt": {
+      "mode": "publish",
+      "revision": "bfcbd9bdc60ee299fba827b842ef05f4c4fe743f",
+      "checked_at": "2026-12-31T22:24:03+03:00",
+      "application_files": 33,
+      "dependency_files": 2771,
+      "changed_packages": [
+        "dompdf/dompdf",
+        "ezyang/htmlpurifier",
+        "guzzlehttp/guzzle",
+        "guzzlehttp/promises",
+        "guzzlehttp/psr7",
+        "maennchen/zipstream-php",
+        "masterminds/html5",
+        "myclabs/php-enum",
+        "phenx/php-font-lib",
+        "phenx/php-svg-lib",
+        "phpoffice/phpspreadsheet",
+        "psr/http-message",
+        "psr/simple-cache",
+        "sabberworm/php-css-parser",
+        "swiftmailer/swiftmailer",
+        "symfony/deprecation-contracts",
+        "symfony/polyfill-mbstring",
+        "composer/pcre",
+        "doctrine/lexer",
+        "dompdf/php-font-lib",
+        "dompdf/php-svg-lib",
+        "egulias/email-validator",
+        "psr/container",
+        "psr/event-dispatcher",
+        "psr/log",
+        "symfony/event-dispatcher",
+        "symfony/event-dispatcher-contracts",
+        "symfony/mailer",
+        "symfony/mime",
+        "symfony/polyfill-intl-idn",
+        "symfony/polyfill-intl-normalizer",
+        "symfony/polyfill-php80",
+        "symfony/service-contracts"
+      ],
+      "preserved_packages": [
+        "datatables.net/editor-php",
+        "datatables/datatables",
+        "gabordemooij/redbean",
+        "markbaker/complex",
+        "markbaker/matrix",
+        "php-imap/php-imap",
+        "phpoffice/math",
+        "phpoffice/phpword",
+        "psr/http-client",
+        "psr/http-factory",
+        "ralouphie/getallheaders",
+        "vlucas/valitron"
+      ],
+      "php": "8.2.37",
+      "composer_php82": true,
+      "writes": 33,
+      "tests": "passed",
+      "staging_inside_site": true,
+      "security_context_checked": false,
+      "web_loader_preflight": {
+        "passed": true,
+        "php": 80237,
+        "sapi": "apache2handler"
+      },
+      "published_at_moscow": "2026-12-31T22:24:04+03:00",
+      "backup_retained": true
+    },
+    "productionBrowser": [
+      {
+        "route": "/",
+        "status": 200,
+        "jquery": "3.8.0",
+        "ecommerce": true,
+        "heading": true,
+        "ecommerceScript": true,
+        "errors": []
+      },
+      {
+        "route": "/category/shiny-dlya-minipogruzchikov",
+        "status": 200,
+        "jquery": "3.8.0",
+        "ecommerce": true,
+        "heading": true,
+        "ecommerceScript": true,
+        "errors": []
+      },
+      {
+        "route": "/product/6-50-10-12pr-ttf-qh207-134a5-superguider-shina-dlya-vilochnogo-pogruzchika",
+        "status": 200,
+        "jquery": "3.8.0",
+        "ecommerce": true,
+        "heading": true,
+        "ecommerceScript": true,
+        "errors": []
+      }
+    ]
+  },
   "openHighCriticalWithinReviewedScope": 0,
   "authorization": "User explicitly approved dependency/admin/cron remediation, checks and publication",
   "tools": {
@@ -168,6 +270,18 @@
     },
     "tests": [
       {
+        "command": "node tests/SecurityWebPreflightTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/SecurityHealthTest.cjs",
+        "exit": 0
+      },
+      {
+        "command": "node tests/SecurityManifestTest.cjs",
+        "exit": 0
+      },
+      {
         "command": "php tests/SecurityRemediationTest.php",
         "exit": 0
       },
@@ -294,7 +408,7 @@
     ],
     "releaseRehearsal": {
       "passed": true,
-      "scope": "read-only audit, actual late rollback, publish, preserved core/unmanaged files, replay refusal"
+      "scope": "read-only application audit, private stage cleanup, actual late rollback, publish, preserved core/unmanaged files/unchanged library patches and configuration, replay refusal"
     },
     "workflow": {
       "yaml": "passed",
@@ -302,6 +416,12 @@
       "guard": "passed",
       "modeIsolation": "passed",
       "remoteEnforcement": "not reconfigured or claimed audited"
+    },
+    "installerSast": {
+      "files": 5,
+      "rules": 5,
+      "findings": 0,
+      "parseErrors": 0
     }
   },
   "initialFindings": [
@@ -881,7 +1001,9 @@
       "security context comparison when available",
       "authenticated expiring web loader preflight before application writes"
     ],
-    "secondPublishAndAutomaticRollbackRun": 53023398531
+    "secondPublishAndAutomaticRollbackRun": 53023398531,
+    "resolvedBy": "Staging inside private site/tmp and successful pre-write Apache loader preflight; final HTTP/browser checks passed",
+    "hostingSecurityContext": "metadata unavailable, not claimed checked"
   },
   "localRegressionCommands": [
     {
@@ -1005,5 +1127,7 @@
       "exit": 0
     }
   ],
-  "deploymentGate": "BLOCKED_PENDING_WEB_PREFLIGHT"
+  "deploymentGate": "PASS_WEB_AND_HTTP_VERIFIED",
+  "publishedRevision": "bfcbd9bdc60ee299fba827b842ef05f4c4fe743f",
+  "publishedAtMoscow": "2026-12-31T22:24:04+03:00"
 }
